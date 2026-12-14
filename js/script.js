@@ -88,8 +88,8 @@ const cakes = [
       ru: "Небольшой бенто-торт с индивидуальным оформлением. Цена — 3 000–4 000 драм.",
       en: "A small bento cake with custom decoration. Price: 3,000–4,000 AMD."
     },
-    price: 3000,
-    image: "images/bento.jpg",
+    price: 3000-5000,
+    image: "images/bento.png",
     badge: ""
   }
 ];
