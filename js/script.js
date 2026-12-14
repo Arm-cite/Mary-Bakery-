@@ -173,7 +173,7 @@ const mochiProducts = [
     },
     price: 2300,
     oldPrice: 3000,
-    image: "images/mochi-blueberry.jpg"
+    image: "images/blueberry.svg"
   },
   {
     id: "orange-mochi",
@@ -186,7 +186,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-orange.jpg"
+    image: "images/orange.svg"
   },
   {
     id: "caramel-mochi",
@@ -199,7 +199,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/mochi-caramel.jpg"
+    image: "images/caramel.svg"
   },
   {
     id: "frambini-mochi",
@@ -212,7 +212,7 @@ const mochiProducts = [
     },
     price: 2300,
     oldPrice: 3000,
-    image: "images/mochi-frambini.jpg"
+    image: "images/frambini.svg"
   },
   {
     id: "oreo-mochi",
@@ -225,7 +225,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-oreo.jpg"
+    image: "images/oreo.svg"
   },
   {
     id: "mango-maracuya-mochi",
@@ -238,7 +238,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-mango-maracuya.jpg"
+    image: "images/mango-maracuya.svg"
   },
   {
     id: "nutella-mochi",
@@ -251,7 +251,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-nutella.jpg"
+    image: "images/nutella.svg"
   },
   {
     id: "strawberry-mochi",
@@ -264,7 +264,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-strawberry.jpg"
+    image: "images/strawberry.svg"
   },
   {
     id: "raspberry-mochi",
@@ -277,7 +277,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-raspberry.jpg"
+    image: "images/raspberry.svg"
   },
   {
     id: "kinder-mochi",
@@ -290,7 +290,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-kinder.jpg"
+    image: "images/kinder.svg"
   },
   {
     id: "peanut-mochi",
@@ -303,7 +303,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/mochi-peanut.jpg"
+    image: "images/peanut.svg"
   },
   {
     id: "pistachio-mochi",
@@ -316,7 +316,7 @@ const mochiProducts = [
     },
     price: 2300,
     oldPrice: 3000,
-    image: "images/mochi-pistachio.jpg"
+    image: "images/pistachio.svg"
   },
   {
     id: "hazelnut-mochi",
@@ -329,7 +329,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/mochi-hazelnut.jpg"
+    image: "images/hazelnut.svg"
   },
   {
     id: "rafaello-mochi",
@@ -342,7 +342,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/mochi-raffaello.jpg"
+    image: "images/raffaello.svg"
   },
   {
     id: "coffee-mochi",
@@ -355,7 +355,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-coffee.jpg"
+    image: "images/coffee.svg"
   },
   {
     id: "lemon-mochi",
@@ -368,7 +368,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-lemon.jpg"
+    image: "images/lemon.svg"
   },
   {
     id: "mochi-box",
