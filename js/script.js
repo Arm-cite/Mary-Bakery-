@@ -305,7 +305,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/peanut.jpg"
+    image: "images/getnanush.jpg"
   },
   {
     id: "pistachio-mochi",
