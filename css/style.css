@@ -11,8 +11,9 @@
   /* a slightly darker beige, so small text stays readable */
   --beige-text: #7A6255;
   --line: rgba(73, 51, 45, .16);
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", system-ui, sans-serif;
+  /* Noto fonts are used for Armenian and Russian letters */
+  --serif: "Playfair Display", "Noto Serif Armenian", Georgia, serif;
+  --sans: "DM Sans", "Noto Sans", "Noto Sans Armenian", system-ui, sans-serif;
   --ease: cubic-bezier(.22, .7, .2, 1);
   --gutter: clamp(20px, 6vw, 88px);
 }
@@ -33,7 +34,7 @@ button, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 a { color: inherit; }
 [hidden] { display: none !important; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; }
 h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); color: var(--cherry); }
 :focus-visible { outline: 2px solid var(--cherry); outline-offset: 3px; }
 .hero :focus-visible { outline-color: var(--ivory); }
@@ -81,6 +82,10 @@ section { scroll-margin-top: 72px; }
 }
 .nav a:hover::after { transform: scaleX(1); }
 .header-actions { display: flex; align-items: center; gap: 4px; }
+.languages { display: flex; margin-right: 8px; }
+.languages button { min-width: 36px; height: 36px; padding: 0 6px; font-size: .76rem; font-weight: 600; opacity: .7; border-bottom: 1px solid transparent; }
+.languages button:hover, .languages button[aria-pressed="true"] { opacity: 1; }
+.languages button[aria-pressed="true"] { border-bottom-color: currentColor; }
 .cart-button { position: relative; width: 44px; height: 44px; display: grid; place-items: center; }
 .cart-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .cart-count {
@@ -263,7 +268,13 @@ section { scroll-margin-top: 72px; }
 /* ---------- Small phones ---------- */
 @media (max-width: 540px) {
   .grid { grid-template-columns: minmax(0, 1fr); max-width: 380px; }
-  .logo { font-size: 1rem; }
+  .button { letter-spacing: .06em; padding-inline: 14px; text-align: center; }
+  .header { padding: 0 14px; }
+  .logo { font-size: .84rem; letter-spacing: .08em; }
+  .languages { margin-right: 0; }
+  .languages button { min-width: 28px; padding: 0 3px; font-size: .7rem; }
+  .cart-button, .burger { width: 40px; }
+  .burger span { left: 9px; right: 9px; }
   .hero::before { inset: 84px 12px 12px; }
   .hero::after { inset: 90px 18px 18px; }
   .cart-item { grid-template-columns: 64px minmax(0, 1fr); }
