@@ -303,7 +303,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/pnduk.svg"
+    image: "images/peanut.svg"
   },
   {
     id: "pistachio-mochi",
@@ -329,7 +329,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/hazelnut.svg"
+    image: "images/pnduk.svg"
   },
   {
     id: "rafaello-mochi",
