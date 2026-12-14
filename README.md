@@ -42,9 +42,11 @@ Until a photo is added, an elegant drawing is shown instead.
 
 The products, **prices**, descriptions and About story are samples. Replace them with your real ones.
 
-## 3. Edit products
+## 3. Edit products and texts
 
-Open `js/script.js` with any text editor. At the top you will find:
+The site has three languages: **Armenian (main)**, Russian and English.
+
+Open `js/script.js`. At the top you will find:
 
 ```js
 const instagramUrl = "https://www.instagram.com/mary_.bakery_/";
@@ -52,14 +54,20 @@ const currency = "֏";
 const products = [ ... ];
 ```
 
-- Change `name`, `description`, `price` or `image` between the quotes.
-- `price` is a plain number: `18000`, not `"18 000"`.
+Each product has its texts in three languages:
+
+```js
+name: { hy: "Ելակով մոչի", ru: "Моти с клубникой", en: "Strawberry Mochi" },
+```
+
+- Change `hy`, `ru` and `en` between the quotes. `price` is a plain number: `18000`.
 - To add a product, copy one whole `{ ... },` block and give it a new `id`.
+- A new category also needs a line in `categoryNames`.
+- All other website texts are in `translations` (`hy`, `ru`, `en`) in the same file. Edit them there; the Armenian text in `index.html` is replaced by it.
+- To make another language the main one, change `defaultLanguage`.
 - Keep all quotes and commas. If the menu disappears, one is usually missing.
 
-`image` can also be a full web address starting with `https://`.
-
-The Instagram link also appears in `index.html`. The script replaces it with `instagramUrl`, so editing `script.js` is enough.
+The order message is written in the language the customer is using.
 
 ## 4. Test on your computer
 
