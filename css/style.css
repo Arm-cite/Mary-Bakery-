@@ -265,23 +265,216 @@ section { scroll-margin-top: 72px; }
   .contact-item + .contact-item { border-left: 0; border-top: 1px solid var(--line); }
 }
 
-/* ---------- Small phones ---------- */
+/* =========================================
+   MOBILE PRODUCT CAROUSEL
+   ========================================= */
+/* =========================================
+   SMALL PHONES — MOBILE RESPONSIVE
+   ========================================= */
+
 @media (max-width: 540px) {
-  .grid { grid-template-columns: minmax(0, 1fr); max-width: 380px; }
-  .button { letter-spacing: .06em; padding-inline: 14px; text-align: center; }
-  .header { padding: 0 14px; }
-  .logo { font-size: .84rem; letter-spacing: .08em; }
-  .languages { margin-right: 0; }
-  .languages button { min-width: 28px; padding: 0 3px; font-size: .7rem; }
-  .cart-button, .burger { width: 40px; }
-  .burger span { left: 9px; right: 9px; }
-  .hero::before { inset: 84px 12px 12px; }
-  .hero::after { inset: 90px 18px 18px; }
-  .cart-item { grid-template-columns: 64px minmax(0, 1fr); }
-  .thumb { width: 64px; height: 80px; }
-  .item-side { grid-column: 2; flex-direction: row; align-items: center; }
-  .modal-actions { grid-template-columns: 1fr; }
+
+  /* Product grid */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 380px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  /* Buttons */
+  .button {
+    letter-spacing: .06em;
+    padding-inline: 14px;
+    text-align: center;
+  }
+
+  /* Header */
+  .header {
+    padding: 0 14px;
+  }
+
+  .logo {
+    font-size: .84rem;
+    letter-spacing: .08em;
+  }
+
+  .languages {
+    margin-right: 0;
+  }
+
+  .languages button {
+    min-width: 28px;
+    padding: 0 3px;
+    font-size: .7rem;
+  }
+
+  .cart-button,
+  .burger {
+    width: 40px;
+  }
+
+  .burger span {
+    left: 9px;
+    right: 9px;
+  }
+
+  /* Hero */
+  .hero::before {
+    inset: 84px 12px 12px;
+  }
+
+  .hero::after {
+    inset: 90px 18px 18px;
+  }
+
+  /* Cart */
+  .cart-item {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .thumb {
+    width: 64px;
+    height: 80px;
+  }
+
+  .item-side {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* Modal */
+  .modal-actions {
+    grid-template-columns: 1fr;
+  }
+
 }
+
+/* =========================================
+   MOBILE PRODUCT CAROUSEL
+   ========================================= */
+
+@media (max-width: 820px) {
+
+  #productGrid {
+    display: block !important;
+    width: 100%;
+  }
+
+  .product-group {
+    display: block;
+    width: 100%;
+    margin: 0 0 38px;
+    overflow: hidden;
+  }
+
+  .product-group-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 18px 16px;
+  }
+
+  .product-group-heading h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: -.5px;
+  }
+
+  .product-group-heading span {
+    font-size: 11px;
+    opacity: .6;
+  }
+
+  .product-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 18px 16px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .product-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-track .card {
+    flex: 0 0 76%;
+    width: 76%;
+    max-width: 290px;
+    min-width: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    margin: 0;
+  }
+
+  .product-track .card-media {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-track .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-track .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .product-track .card-description {
+    flex: 1;
+  }
+
+  .product-track .card-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .product-track .button-full {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+}
+
+/* =========================================
+   DESKTOP — ORIGINAL GRID
+   ========================================= */
+
+@media (min-width: 821px) {
+
+  .product-group {
+    display: contents;
+  }
+
+  .product-group-heading {
+    display: none;
+  }
+
+  .product-track {
+    display: contents;
+  }
+
+}
+
+
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
