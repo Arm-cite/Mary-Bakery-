@@ -74,6 +74,24 @@ const products = [
     image: "images/blueberry.svg",
     badge:  "" 
   },
+   {
+    id: "rafaello-mochi",
+    name: { hy: "Մաչայով մոչի", ru: "Моти матча", en: "Matcha Mochi" },
+    category: "Mochi",
+    description: { hy: "Կանաչ թեյի նուրբ կրեմ՝ փափուկ մոչիի մեջ։", ru: "Деликатный крем из зелёного чая в мягкой оболочке моти.", en: "Delicate green tea cream in a pillowy mochi shell." },
+    price: 2500,
+    image: "images/rafaello.svg",
+    badge:  "" 
+  },
+    {
+    id: "nutella-mochi",
+    name: { hy: "Մաչայով մոչի", ru: "Моти матча", en: "Matcha Mochi" },
+    category: "Mochi",
+    description: { hy: "Կանաչ թեյի նուրբ կրեմ՝ փափուկ մոչիի մեջ։", ru: "Деликатный крем из зелёного чая в мягкой оболочке моти.", en: "Delicate green tea cream in a pillowy mochi shell." },
+    price: 2000,
+    image: "images/nutella.svg",
+    badge:  "" 
+  },
   {
     id: "raspberry-tart",
     name: { hy: "Ազնվամորիով տարտ", ru: "Тарт с малиной", en: "Raspberry Tart" },
@@ -83,6 +101,7 @@ const products = [
     image: "images/raspberry.jpg",
     badge: ""
   },
+   
   {
     id: "caramel-dessert",
     name: { hy: "Աղի կարամելով դեսերտ", ru: "Десерт с солёной карамелью", en: "Salted Caramel Cup" },
