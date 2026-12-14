@@ -342,7 +342,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/raffaello.svg"
+    image: "images/rafaello.svg"
   },
   {
     id: "coffee-mochi",
