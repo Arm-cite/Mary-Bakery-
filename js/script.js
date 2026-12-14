@@ -148,7 +148,7 @@ const mochiProducts = [
       en: "A smooth milk chocolate flavor with a delicate filling."
     },
     price: 1800,
-    image: "images/milky-way-mochi.svg"
+    image: "images/milkyway-mochi.svg"
   },
   {
     id: "m-and-ms-mochi",
