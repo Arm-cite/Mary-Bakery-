@@ -70,7 +70,7 @@ const products = [
     name: { hy: "Մաչայով մոչի", ru: "Моти матча", en: "Matcha Mochi" },
     category: "Mochi",
     description: { hy: "Կանաչ թեյի նուրբ կրեմ՝ փափուկ մոչիի մեջ։", ru: "Деликатный крем из зелёного чая в мягкой оболочке моти.", en: "Delicate green tea cream in a pillowy mochi shell." },
-    price: 1000,
+    price: 3000,
     image: "images/blueberry.svg",
     badge:  "" 
   },
