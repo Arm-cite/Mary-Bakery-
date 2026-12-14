@@ -76,7 +76,7 @@ const mochiProducts = [
       en: "Soft mochi with a delicious Mars-inspired chocolate and caramel filling."
     },
     price: 1800,
-    image: "images/mochi-mars.jpg"
+    image: "images/mars-mochi.jpg"
   },
   {
     id: "snickers-mochi",
@@ -88,7 +88,7 @@ const mochiProducts = [
       en: "A delicious combination of chocolate, caramel and peanuts."
     },
     price: 1800,
-    image: "images/mochi-snickers.jpg"
+    image: "images/snickers-mochi.jpg"
   },
   {
     id: "bounty-mochi",
@@ -100,7 +100,7 @@ const mochiProducts = [
       en: "A creamy coconut filling wrapped in soft mochi."
     },
     price: 1800,
-    image: "images/mochi-bounty.jpg"
+    image: "images/bounty-mochi.jpg"
   },
   {
     id: "kitkat-mochi",
@@ -112,7 +112,7 @@ const mochiProducts = [
       en: "A delightful chocolate and wafer combination in soft mochi."
     },
     price: 1800,
-    image: "images/mochi-kitkat.jpg"
+    image: "images/kitkat-mochi.jpg"
   },
   {
     id: "twix-mochi",
@@ -124,7 +124,7 @@ const mochiProducts = [
       en: "Caramel and chocolate filling with delicate wafer notes."
     },
     price: 1800,
-    image: "images/mochi-twix.jpg"
+    image: "images/twix-mochi.jpg"
   },
   {
     id: "babyfox-mochi",
@@ -136,7 +136,7 @@ const mochiProducts = [
       en: "Soft and delicate mochi with a sweet chocolate filling."
     },
     price: 1800,
-    image: "images/mochi-babyfox.jpg"
+    image: "images/babyfox-mochi.jpg"
   },
   {
     id: "milky-way-mochi",
@@ -148,7 +148,7 @@ const mochiProducts = [
       en: "A smooth milk chocolate flavor with a delicate filling."
     },
     price: 1800,
-    image: "images/mochi-milky-way.jpg"
+    image: "images/milky-way-mochi.jpg"
   },
   {
     id: "m-and-ms-mochi",
@@ -160,7 +160,7 @@ const mochiProducts = [
       en: "Chocolate mochi inspired by colorful M&M's candies."
     },
     price: 1800,
-    image: "images/mochi-m-and-ms.jpg"
+    image: "images/m-and-ms-mochi.jpg"
   },
   {
     id: "blueberry-mochi",
