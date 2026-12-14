@@ -266,7 +266,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/strawberry.jpg"
+    image: "images/strawbery.jpg"
   },
   {
     id: "raspberry-mochi",
