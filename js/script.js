@@ -47,7 +47,7 @@ const cakes = [
       en: "A delicate and unique Mochi Cake with 8 pieces."
     },
     price: 12000,
-    image: "images/mochi-cake.svg",
+    image: "images/mochi-cake.jpg",
     badge: {
       hy: "Հատուկ առաջարկ",
       ru: "Особое предложение",
