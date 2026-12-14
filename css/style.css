@@ -355,48 +355,48 @@ section { scroll-margin-top: 72px; }
    MOBILE PRODUCT CAROUSEL
    ========================================= */
 
+/* =========================================
+   MARY-BAKERY — MOBILE IMAGE & CARD UPDATE
+   Keep original brand colors and style
+   ========================================= */
+
 @media (max-width: 820px) {
 
+  /* Full-width product area */
   #productGrid {
     display: block !important;
-    width: 100%;
+    width: calc(100% + 2 * var(--gutter)) !important;
+    max-width: none !important;
+    margin-left: calc(-1 * var(--gutter)) !important;
+    text-align: left;
   }
 
+  /* Category section */
   .product-group {
-    display: block;
     width: 100%;
-    margin: 0 0 38px;
     overflow: hidden;
+    margin-bottom: 42px;
   }
 
   .product-group-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 0 18px 16px;
+    padding: 0 var(--gutter);
+    margin-bottom: 18px;
   }
 
   .product-group-heading h2 {
-    margin: 0;
-    font-size: 23px;
-    font-weight: 500;
-    letter-spacing: -.5px;
+    font-size: 25px;
   }
 
-  .product-group-heading span {
-    font-size: 11px;
-    opacity: .6;
-  }
-
+  /* Horizontal carousel */
   .product-track {
-    display: flex;
+    display: flex !important;
     flex-wrap: nowrap;
-    gap: 14px;
+    gap: 16px;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0 18px 16px;
+    padding: 0 var(--gutter) 18px;
     scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
+    scroll-padding-left: var(--gutter);
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -405,53 +405,91 @@ section { scroll-margin-top: 72px; }
     display: none;
   }
 
+  /* Product cards */
   .product-track .card {
-    flex: 0 0 76%;
-    width: 76%;
-    max-width: 290px;
+    flex: 0 0 82%;
+    width: 82%;
+    max-width: 330px;
     min-width: 0;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    height: auto;
     margin: 0;
+    scroll-snap-align: start;
   }
 
+  /* Consistent image frames */
   .product-track .card-media {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
+    border-radius: 150px 150px 3px 3px;
     overflow: hidden;
-    position: relative;
+    background: var(--cream);
   }
 
+  /* Show the complete product image */
   .product-track .card-media img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
+    padding: 10px;
   }
 
   .product-track .card-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  .product-track .card-description {
-    flex: 1;
+    padding-top: 15px;
   }
 
   .product-track .card-title {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 7px;
+    gap: 5px;
+  }
+
+  .product-track .card-title h3 {
+    font-size: 1.25rem;
+  }
+
+  .product-track .card-description {
+    font-size: .88rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
   }
 
   .product-track .button-full {
-    width: 100%;
-    margin-top: 12px;
+    min-height: 48px;
+    margin-top: 8px;
   }
 
+  /* Category filters */
+  .filters {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0 var(--gutter) 10px;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Smaller phones */
+@media (max-width: 380px) {
+  .product-track .card {
+    flex-basis: 86%;
+  }
+
+  .product-group-heading h2 {
+    font-size: 22px;
+  }
 }
 
 /* =========================================
