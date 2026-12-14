@@ -1,1597 +1,180 @@
-
-/* =========================================================
-   MARY-BAKERY — COMPLETE RESPONSIVE STYLE.CSS
-   Luxury Bakery Magazine
-   ========================================================= */
-
-/* ---------- BRAND SETTINGS ---------- */
-
-:root {
-  --cream: #F3E8D9;
-  --ivory: #FFFDF9;
-  --cherry: #6B302F;
-  --brown: #49332D;
-  --beige: #9B8172;
-  --beige-text: #7A6255;
-  --line: rgba(73, 51, 45, .16);
-
-  --serif: "Playfair Display", "Noto Serif Armenian", Georgia, serif;
-  --sans: "DM Sans", "Noto Sans", "Noto Sans Armenian", system-ui, sans-serif;
-
-  --ease: cubic-bezier(.22, .7, .2, 1);
-  --gutter: clamp(20px, 6vw, 88px);
-}
-
-/* ---------- RESET ---------- */
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--sans);
-  background: var(--ivory);
-  color: var(--brown);
-  line-height: 1.65;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-body.locked,
-body.nav-locked {
-  overflow: hidden;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-
-button {
-  cursor: pointer;
-  background: none;
-  border: 0;
-}
-
-a {
-  color: inherit;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-h1, h2, h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-h2 {
-  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
-  color: var(--cherry);
-}
-
-:focus-visible {
-  outline: 2px solid var(--cherry);
-  outline-offset: 3px;
-}
-
-.hero :focus-visible {
-  outline-color: var(--ivory);
-}
-
-section {
-  scroll-margin-top: 72px;
-}
-
-.hero {
-  scroll-margin-top: 0;
-}
-
-.skip-link {
-  position: fixed;
-  top: -60px;
-  left: 16px;
-  z-index: 100;
-  background: var(--ivory);
-  padding: 10px 16px;
-}
-
-.skip-link:focus {
-  top: 12px;
-}
-
-/* =========================================================
-   BUTTONS
-   ========================================================= */
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 50px;
-  padding: 12px 34px;
-  background: var(--cherry);
-  color: var(--ivory);
-  border: 1px solid var(--cherry);
-  font-family: var(--sans);
-  font-size: .76rem;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background .35s var(--ease),
-              color .35s var(--ease),
-              border-color .35s,
-              transform .2s;
-}
-
-.button:hover {
-  background: var(--brown);
-  border-color: var(--brown);
-}
-
-.button:active {
-  transform: scale(.98);
-}
-
-.button-outline {
-  background: transparent;
-  color: var(--cherry);
-}
-
-.button-outline:hover {
-  background: var(--cherry);
-  border-color: var(--cherry);
-  color: var(--ivory);
-}
-
-.button-light {
-  background: var(--ivory);
-  border-color: var(--ivory);
-  color: var(--cherry);
-}
-
-.button-light:hover {
-  background: transparent;
-  border-color: var(--ivory);
-  color: var(--ivory);
-}
-
-.button-full {
-  width: 100%;
-}
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-
-.header {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 30;
-  height: 76px;
-  padding: 0 var(--gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--ivory);
-  transition: background .4s, color .4s, box-shadow .4s;
-}
-
-.header.scrolled,
-.header.nav-open {
-  background: var(--ivory);
-  color: var(--brown);
-  box-shadow: 0 1px 0 var(--line);
-}
-
-.header.scrolled :focus-visible {
-  outline-color: var(--cherry);
-}
-
-.logo {
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  letter-spacing: .14em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.nav {
-  display: flex;
-  gap: 40px;
-}
-
-.nav a {
-  text-decoration: none;
-  font-size: .9rem;
-  position: relative;
-  padding: 6px 0;
-}
-
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .35s var(--ease);
-}
-
-.nav a:hover::after {
-  transform: scaleX(1);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.languages {
-  display: flex;
-  margin-right: 8px;
-}
-
-.languages button {
-  min-width: 36px;
-  height: 36px;
-  padding: 0 6px;
-  font-size: .76rem;
-  font-weight: 600;
-  opacity: .7;
-  border-bottom: 1px solid transparent;
-}
-
-.languages button:hover,
-.languages button[aria-pressed="true"] {
-  opacity: 1;
-}
-
-.languages button[aria-pressed="true"] {
-  border-bottom-color: currentColor;
-}
-
-.cart-button {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-}
-
-.cart-button svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-}
-
-.cart-count {
-  position: absolute;
-  top: 2px;
-  right: 0;
-  min-width: 19px;
-  height: 19px;
-  padding: 0 5px;
-  border-radius: 20px;
-  background: var(--cherry);
-  color: var(--ivory);
-  border: 1px solid var(--cream);
-  font-size: .65rem;
-  line-height: 17px;
-  text-align: center;
-}
-
-.burger {
-  display: none;
-  width: 44px;
-  height: 44px;
-  position: relative;
-}
-
-.burger span {
-  position: absolute;
-  left: 11px;
-  right: 11px;
-  height: 1px;
-  background: currentColor;
-  transition: transform .35s var(--ease), top .35s var(--ease);
-}
-
-.burger span:first-child {
-  top: 18px;
-}
-
-.burger span:last-child {
-  top: 26px;
-}
-
-.burger[aria-expanded="true"] span:first-child {
-  top: 22px;
-  transform: rotate(45deg);
-}
-
-.burger[aria-expanded="true"] span:last-child {
-  top: 22px;
-  transform: rotate(-45deg);
-}
-
-/* =========================================================
-   HERO
-   ========================================================= */
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 110px var(--gutter) 70px;
-  color: var(--ivory);
-  background: radial-gradient(
-    ellipse at 50% 30%,
-    #8a4643 0%,
-    var(--cherry) 45%,
-    #3c1d1d 100%
-  );
-}
-
-.hero-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  animation: slowZoom 14s var(--ease) both;
-}
-
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    rgba(38,18,16,.45),
-    rgba(38,18,16,.55)
-  );
-}
-
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  border: 1px solid rgba(243,232,217,.32);
-}
-
-.hero::before {
-  inset: 88px 24px 24px;
-}
-
-.hero::after {
-  inset: 96px 32px 32px;
-  border-color: rgba(243,232,217,.14);
-}
-
-.hero-content > * {
-  animation: rise 1s var(--ease) both;
-}
-
-.hero h1 {
-  font-size: clamp(2rem, 9.4vw, 8rem);
-  letter-spacing: .04em;
-}
-
-.hero-tagline {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.15rem, 2.6vw, 2rem);
-  color: var(--cream);
-  margin-top: 8px;
-  animation-delay: .15s !important;
-}
-
-.hero-text {
-  max-width: 420px;
-  margin: 26px auto 36px;
-  animation-delay: .3s !important;
-}
-
-.hero .button {
-  animation-delay: .45s !important;
-}
-
-/* =========================================================
-   SECTIONS
-   ========================================================= */
-
-.section {
-  padding: clamp(72px, 10vw, 136px) var(--gutter);
-}
-
-.section-head {
-  text-align: center;
-  max-width: 560px;
-  margin: 0 auto 44px;
-}
-
-.section-head p {
-  margin-top: 16px;
-  color: var(--beige-text);
-}
-
-.menu,
-.contact,
-.footer {
-  text-align: center;
-}
-
-/* ---------- FILTERS ---------- */
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 56px;
-}
-
-.filter {
-  min-height: 44px;
-  padding: 8px 24px;
-  border: 1px solid var(--line);
-  border-radius: 40px;
-  font-size: .88rem;
-  transition: background .3s, color .3s, border-color .3s;
-}
-
-.filter:hover {
-  border-color: var(--cherry);
-}
-
-.filter[aria-pressed="true"] {
-  background: var(--cherry);
-  border-color: var(--cherry);
-  color: var(--ivory);
-}
-
-/* =========================================================
-   PRODUCT GRID — DESKTOP
-   ========================================================= */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 56px 28px;
-  max-width: 1360px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  animation: rise .7s var(--ease) both;
-}
-
-/* Image frame */
-
-.media {
-  position: relative;
-  overflow: hidden;
-  background: var(--cream);
-}
-
-.card-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-radius: 150px 150px 3px 3px;
-  background: var(--cream);
-}
-
-/* All product images have equal dimensions */
-
-.card-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  object-position: center;
-  padding: 12px;
-  transition: transform .7s var(--ease);
-}
-
-.card:hover .card-media img {
-  transform: scale(1.045);
-}
-
-/* Image fallback */
-
-.fallback {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 24px;
-  text-align: center;
-  color: var(--cherry);
-  font-family: var(--serif);
-  font-style: italic;
-  background: radial-gradient(
-    circle at 50% 38%,
-    var(--ivory),
-    var(--cream) 62%,
-    #e7d5c0
-  );
-}
-
-.fallback svg {
-  width: 48%;
-  max-width: 130px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform .7s var(--ease);
-}
-
-.card:hover .card-media .fallback svg {
-  transform: translateY(-6px) scale(1.05);
-}
-
-/* Product badge */
-
-.badge {
-  position: absolute;
-  z-index: 2;
-  left: 14px;
-  bottom: 14px;
-  padding: 4px 14px;
-  background: var(--ivory);
-  color: var(--cherry);
-  font-size: .75rem;
-  font-weight: 500;
-}
-
-/* Product information */
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding-top: 18px;
-}
-
-.card-category {
-  font-size: .8rem;
-  color: var(--beige-text);
-}
-
-.card-title {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 10px;
-  margin: 4px 0 8px;
-}
-
-.card-title h3 {
-  font-size: 1.32rem;
-  min-width: 0;
-}
-
-.price {
-  color: var(--cherry);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.card-description {
-  font-size: .92rem;
-  color: var(--beige-text);
-  margin-bottom: 18px;
-  flex: 1;
-}
-
-/* =========================================================
-   PRODUCT GROUPS
-   ========================================================= */
-
-.product-group {
-  width: 100%;
-}
-
-.product-group-heading {
-  margin-bottom: 22px;
-}
-
-.product-group-heading h2 {
-  color: var(--cherry);
-}
-
-/* Desktop: all products in one clean grid */
-
-@media (min-width: 821px) {
-  .product-group {
-    display: contents;
-  }
-
-  .product-group-heading {
-    display: none;
-  }
-
-  .product-track {
-    display: contents;
-  }
-}
-
-/* =========================================================
-   ABOUT
-   ========================================================= */
-
-.about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: clamp(40px, 7vw, 120px);
-  padding: clamp(72px, 10vw, 136px) var(--gutter);
-  background: var(--cream);
-}
-
-.about-figure {
-  aspect-ratio: 4 / 5;
-  width: 100%;
-  max-width: 540px;
-  justify-self: center;
-  border-radius: 300px 300px 2px 2px;
-  overflow: hidden;
-  position: relative;
-}
-
-.about-figure .fallback {
-  background: var(--cherry);
-  color: var(--cream);
-}
-
-.fallback-monogram {
-  font-size: clamp(8rem, 16vw, 14rem);
-  line-height: 1;
-  font-style: normal;
-}
-
-.about-text {
-  max-width: 500px;
-}
-
-.about-text p {
-  margin-top: 20px;
-}
-
-.about-text .lead {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  line-height: 1.55;
-  margin-top: 30px;
-}
-
-.about-text .signature {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.25rem;
-  color: var(--cherry);
-  margin-top: 36px;
-}
-
-/* =========================================================
-   CONTACT
-   ========================================================= */
-
-.contact-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  max-width: 1000px;
-  margin: 0 auto 48px;
-  border-block: 1px solid var(--line);
-}
-
-.contact-item {
-  padding: 36px 24px;
-}
-
-.contact-item + .contact-item {
-  border-left: 1px solid var(--line);
-}
-
-.contact-item h3 {
-  font-size: 1.3rem;
-  margin-bottom: 10px;
-  color: var(--cherry);
-}
-
-.contact-item p {
-  color: var(--beige-text);
-  overflow-wrap: anywhere;
-}
-
-.contact-item a {
-  color: var(--brown);
-  text-underline-offset: 4px;
-}
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
-.footer {
-  background: var(--brown);
-  color: var(--cream);
-  padding: 56px var(--gutter);
-}
-
-.footer-small {
-  margin-top: 24px;
-  font-size: .8rem;
-  opacity: .7;
-}
-
-/* =========================================================
-   SCROLL ANIMATIONS
-   ========================================================= */
-
-.reveal {
-  transition: opacity .9s var(--ease),
-              transform .9s var(--ease);
-}
-
-.reveal.waiting:not(.visible) {
-  opacity: 0;
-  transform: translateY(28px);
-}
-
-/* =========================================================
-   CART DRAWER
-   ========================================================= */
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  background: rgba(45,25,20,.5);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .4s;
-}
-
-.overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.cart {
-  position: fixed;
-  top: 0;
-  right: 0;
-  z-index: 50;
-  width: min(440px, 100%);
-  height: 100vh;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background: var(--ivory);
-  transform: translateX(100%);
-  visibility: hidden;
-  transition: transform .45s var(--ease),
-              visibility 0s .45s;
-}
-
-.cart.open {
-  transform: none;
-  visibility: visible;
-  transition: transform .45s var(--ease);
-}
-
-.cart-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--line);
-}
-
-.cart-head h2 {
-  font-size: 1.6rem;
-}
-
-.close {
-  width: 44px;
-  height: 44px;
-  font-size: 1.8rem;
-  line-height: 1;
-  font-weight: 300;
-}
-
-.cart-empty {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px;
-  gap: 12px;
-  overflow-y: auto;
-}
-
-.cart-empty svg {
-  width: 140px;
-  fill: none;
-  stroke: var(--beige);
-  stroke-width: 1.3;
-  stroke-linecap: round;
-}
-
-.cart-empty h3 {
-  font-size: 1.5rem;
-}
-
-.cart-empty p {
-  color: var(--beige-text);
-  margin-bottom: 12px;
-}
-
-.cart-items {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  list-style: none;
-  padding: 0 24px;
-}
-
-.cart-item {
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) auto;
-  gap: 14px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.thumb {
-  width: 76px;
-  height: 94px;
-  border-radius: 40px 40px 2px 2px;
-  overflow: hidden;
-  position: relative;
-  background: var(--cream);
-}
-
-.thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.thumb .fallback {
-  padding: 8px;
-}
-
-.thumb .fallback svg {
-  width: 90%;
-}
-
-.item-info h3 {
-  font-size: 1rem;
-}
-
-.item-info p {
-  font-size: .82rem;
-  color: var(--beige-text);
-}
-
-.qty {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 8px;
-  border: 1px solid var(--line);
-}
-
-.qty button {
-  width: 36px;
-  height: 36px;
-}
-
-.qty button:hover {
-  background: var(--cream);
-}
-
-.qty span {
-  min-width: 30px;
-  text-align: center;
-  font-size: .9rem;
-}
-
-.item-side {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-end;
-  font-size: .9rem;
-}
-
-.remove {
-  font-size: .8rem;
-  color: var(--beige-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding: 8px 0;
-}
-
-.remove:hover {
-  color: var(--cherry);
-}
-
-.cart-foot {
-  padding: 20px 24px calc(20px + env(safe-area-inset-bottom));
-  background: var(--cream);
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-
-.row-total {
-  font-family: var(--serif);
-  font-size: 1.4rem;
-  color: var(--cherry);
-}
-
-.cart-note {
-  font-size: .78rem;
-  color: var(--brown);
-  margin: 6px 0 14px;
-}
-
-/* =========================================================
-   ORDER MODAL
-   ========================================================= */
-
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  overflow-y: auto;
-  padding: 16px;
-  background: rgba(45,25,20,.62);
-}
-
-.modal-box {
-  position: relative;
-  margin: auto;
-  width: min(520px, 100%);
-  background: var(--ivory);
-  padding: clamp(24px, 5vw, 44px);
-  animation: rise .45s var(--ease) both;
-}
-
-.modal-box h2 {
-  font-size: 2rem;
-  padding-right: 24px;
-}
-
-.modal-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-}
-
-.modal-status {
-  margin: 16px 0;
-  padding: 12px 16px;
-  background: var(--cream);
-  color: var(--cherry);
-  font-weight: 600;
-}
-
-.modal-status.error {
-  background: #fbe4df;
-}
-
-.modal ol {
-  padding-left: 20px;
-  margin-bottom: 18px;
-}
-
-.modal label {
-  display: block;
-  font-size: .8rem;
-  color: var(--beige-text);
-  margin-bottom: 6px;
-}
-
-.modal textarea {
-  width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  line-height: 1.5;
-  border: 1px solid var(--line);
-  background: #fff;
-  resize: vertical;
-}
-
-.modal-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.modal-actions .button {
-  padding-inline: 12px;
-  text-align: center;
-}
-
-/* =========================================================
-   TOAST
-   ========================================================= */
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  z-index: 45;
-  width: max-content;
-  max-width: calc(100% - 32px);
-  padding: 12px 22px;
-  background: var(--brown);
-  color: var(--ivory);
-  font-size: .88rem;
-  text-align: center;
-  opacity: 0;
-  transform: translate(-50%, 16px);
-  pointer-events: none;
-  transition: opacity .35s,
-              transform .35s var(--ease);
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-.modal:not([hidden]) ~ .toast {
-  z-index: 70;
-}
-
-/* =========================================================
-   ANIMATIONS
-   ========================================================= */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes slowZoom {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-/* =========================================================
-   LAPTOP
-   ========================================================= */
-
-@media (max-width: 1180px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 44px 22px;
-  }
-}
-
-/* =========================================================
-   TABLET
-   ========================================================= */
-
-@media (max-width: 820px) {
-
-  .burger {
-    display: block;
-  }
-
-  .nav {
-    position: fixed;
-    top: 76px;
-    left: 0;
-    right: 0;
-    height: calc(100vh - 76px);
-    height: calc(100dvh - 76px);
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 28px;
-    background: var(--ivory);
-    color: var(--brown);
-    overflow-y: auto;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-12px);
-    transition: opacity .35s,
-                transform .35s var(--ease),
-                visibility 0s .35s;
-  }
-
-  .nav.open {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: opacity .35s,
-                transform .35s var(--ease);
-  }
-
-  .nav a {
-    font-family: var(--serif);
-    font-size: 2rem;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 18px;
-  }
-
-  .about {
-    grid-template-columns: 1fr;
-  }
-
-  .about-figure {
-    max-width: 440px;
-  }
-
-  .about-text {
-    justify-self: center;
-  }
-
-  .contact-list {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-item + .contact-item {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .section {
-    padding-top: 80px;
-    padding-bottom: 80px;
-  }
-}
-
-/* =========================================================
-   MOBILE — MAIN PRODUCT IMPROVEMENT
-   ========================================================= */
-
-@media (max-width: 540px) {
-
-  :root {
-    --gutter: 18px;
-  }
-
-  body {
-    font-size: 14px;
-  }
-
-  /* Header */
-
-  .header {
-    height: 68px;
-    padding: 0 14px;
-  }
-
-  .logo {
-    font-size: .84rem;
-    letter-spacing: .08em;
-  }
-
-  .nav {
-    top: 68px;
-    height: calc(100vh - 68px);
-    height: calc(100dvh - 68px);
-  }
-
-  .languages {
-    margin-right: 0;
-  }
-
-  .languages button {
-    min-width: 28px;
-    padding: 0 3px;
-    font-size: .7rem;
-  }
-
-  .cart-button,
-  .burger {
-    width: 40px;
-  }
-
-  .burger span {
-    left: 9px;
-    right: 9px;
-  }
-
-  /* Hero */
-
-  .hero {
-    min-height: 88svh;
-    padding: 100px 20px 60px;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.5rem, 12vw, 4.5rem);
-  }
-
-  .hero::before {
-    inset: 78px 12px 12px;
-  }
-
-  .hero::after {
-    inset: 85px 18px 18px;
-  }
-
-  .hero-text {
-    font-size: .9rem;
-    margin: 20px auto 28px;
-  }
-
-  .button {
-    min-height: 46px;
-    letter-spacing: .07em;
-    padding: 11px 16px;
-    font-size: .7rem;
-  }
-
-  /* Sections */
-
-  .section {
-    padding: 68px var(--gutter);
-  }
-
-  .section-head {
-    margin-bottom: 30px;
-  }
-
-  .section-head h2 {
-    font-size: 2.1rem;
-  }
-
-  .section-head p {
-    font-size: .9rem;
-  }
-
-  /* Product area */
-
-  #productGrid {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    text-align: left;
-  }
-
-  /* Each category */
-
-  .product-group {
-    display: block !important;
-    width: 100%;
-    margin-bottom: 42px;
-  }
-
-  .product-group-heading {
-    display: block !important;
-    margin: 0 0 20px;
-    text-align: left;
-  }
-
-  .product-group-heading h2 {
-    font-size: 1.8rem;
-  }
-
-  /* Two products per row */
-
-  .product-track {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 28px 12px;
-    width: 100%;
-    overflow: visible;
-    padding: 0;
-    margin: 0;
-  }
-
-  .product-track .card {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
-    scroll-snap-align: unset;
-  }
-
-  /* Equal square product pictures */
-
-  .product-track .card-media {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    height: auto;
-    border-radius: 100px 100px 3px 3px;
-    overflow: hidden;
-    background: var(--cream);
-  }
-
-  .product-track .card-media img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    padding: 7px;
-  }
-
-  .product-track .card-body {
-    padding-top: 12px;
-  }
-
-  .product-track .card-category {
-    font-size: .7rem;
-    line-height: 1.4;
-  }
-
-  /* Product title and price */
-
-  .product-track .card-title {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 4px;
-    margin: 5px 0 7px;
-  }
-
-  .product-track .card-title h3 {
-    font-size: 1rem;
-    line-height: 1.35;
-  }
-
-  .product-track .price {
-    font-size: .88rem;
-  }
-
-  .product-track .card-description {
-    font-size: .78rem;
-    line-height: 1.55;
-    margin-bottom: 12px;
-  }
-
-  .product-track .button-full {
-    width: 100%;
-    min-height: 42px;
-    padding: 9px 6px;
-    font-size: .62rem;
-    letter-spacing: .04em;
-    margin-top: auto;
-  }
-
-  .product-track .badge {
-    left: 7px;
-    bottom: 7px;
-    padding: 3px 8px;
-    font-size: .63rem;
-  }
-
-  /* Filters */
-
-  .filters {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding: 0 0 10px;
-    margin: 0 0 30px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .filters::-webkit-scrollbar {
-    display: none;
-  }
-
-  .filter {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    min-height: 40px;
-    padding: 8px 17px;
-    font-size: .8rem;
-  }
-
-  /* About */
-
-  .about {
-    padding: 68px var(--gutter);
-    gap: 34px;
-  }
-
-  .about-figure {
-    width: 100%;
-    max-width: 340px;
-  }
-
-  .about-text .lead {
-    font-size: 1.15rem;
-  }
-
-  .about-text p {
-    font-size: .9rem;
-  }
-
-  /* Contact */
-
-  .contact-item {
-    padding: 26px 12px;
-  }
-
-  .contact-item h3 {
-    font-size: 1.15rem;
-  }
-
-  /* Footer */
-
-  .footer {
-    padding: 44px 20px;
-  }
-
-  /* Cart */
-
-  .cart-item {
-    grid-template-columns: 64px minmax(0, 1fr);
-  }
-
-  .thumb {
-    width: 64px;
-    height: 80px;
-  }
-
-  .item-side {
-    grid-column: 2;
-    flex-direction: row;
-    align-items: center;
-  }
-
-  /* Modal */
-
-  .modal {
-    padding: 10px;
-  }
-
-  .modal-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .modal-box {
-    padding: 26px 20px;
-  }
-}
-
-/* =========================================================
-   EXTRA SMALL PHONES
-   ========================================================= */
-
-@media (max-width: 380px) {
-
-  :root {
-    --gutter: 14px;
-  }
-
-  .header {
-    padding: 0 10px;
-  }
-
-  .logo {
-    font-size: .76rem;
-  }
-
-  .languages button {
-    min-width: 25px;
-    font-size: .65rem;
-  }
-
-  .product-track {
-    gap: 24px 9px;
-  }
-
-  .product-track .card-title h3 {
-    font-size: .91rem;
-  }
-
-  .product-track .price {
-    font-size: .82rem;
-  }
-
-  .product-track .card-description {
-    font-size: .74rem;
-  }
-
-  .product-track .button-full {
-    font-size: .57rem;
-    padding-inline: 3px;
-  }
-
-  .product-group-heading h2 {
-    font-size: 1.55rem;
-  }
-
-  .section-head h2 {
-    font-size: 1.85rem;
-  }
-}
-
-/* =========================================================
-   REDUCED MOTION / ACCESSIBILITY
-   ========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MARY-BAKERY — Քաղցրության արվեստը</title>
+  <meta name="description" content="MARY-BAKERY — տորթեր, մոչի և դեսերտներ։ Ընտրեք և պատվիրեք Instagram-ով։">
+  <meta name="theme-color" content="#F3E8D9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236B302F'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' fill='%23F3E8D9' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Armenian:wght@400;500;600&family=Noto+Serif+Armenian:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#menu" data-i18n="skip">Անցնել մենյուին</a>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <a href="#home" class="logo">MARY-BAKERY</a>
+
+    <nav class="nav" id="nav" aria-label="Գլխավոր ընտրացանկ" data-i18n-label="navLabel">
+      <a href="#home" data-i18n="navHome">Գլխավոր</a>
+      <a href="#menu" data-i18n="navMenu">Մենյու</a>
+      <a href="#about" data-i18n="navAbout">Մեր մասին</a>
+      <a href="#contact" data-i18n="navContact">Կապ</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="languages" id="languages" role="group" aria-label="Լեզու" data-i18n-label="language">
+        <button type="button" data-lang="hy" lang="hy" aria-pressed="true">ՀԱՅ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="false">РУ</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="cart-button" id="cartButton" type="button" aria-label="Open cart" aria-controls="cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Բացել ընտրացանկը" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HOME / HERO ========== -->
+    <section class="hero" id="home">
+      <!-- Background photo: replace images/hero.jpg. If missing, the dark cherry design stays. -->
+      <img class="hero-image" src="images/hero.jpg" alt="" data-fallback>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <h1>MARY-BAKERY</h1>
+        <p class="hero-tagline" data-i18n="tagline">Քաղցրության արվեստը</p>
+        <p class="hero-text" data-i18n="heroText">Տորթեր, մոչի և դեսերտներ այն պահերի համար, որոնք արժե վայելել առանց շտապելու։</p>
+        <a href="#menu" class="button button-light" data-i18n="shopNow">Գնել հիմա</a>
+      </div>
+    </section>
+
+    <!-- ========== MENU ========== -->
+    <section class="section menu" id="menu">
+      <div class="section-head reveal">
+        <h2 data-i18n="menuTitle">Մեր մենյուն</h2>
+        <p data-i18n="menuText">Ընտրեք ձեր սիրելի քաղցրավենիքը, ավելացրեք զամբյուղ և ուղարկեք պատվերը մեզ Instagram-ով։</p>
+      </div>
+
+      <!-- Filter buttons are created by script.js from the product categories -->
+      <div class="filters" id="filters" role="group" aria-label="Ֆիլտրել ըստ տեսակի" data-i18n-label="filterLabel"></div>
+
+      <!-- Product cards are created by script.js -->
+      <div class="grid" id="productGrid"></div>
+
+      <noscript><p class="noscript" data-i18n="noscript">Մենյուն տեսնելու համար միացրեք JavaScript-ը։</p></noscript>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about" id="about">
+      <!-- Story photo: add images/about.jpg -->
+      <figure class="about-figure media reveal">
+        <div class="fallback" aria-hidden="true">
+          <span class="fallback-monogram">M</span>
+          <span data-i18n="tagline">Քաղցրության արվեստը</span>
+        </div>
+        <img src="images/about.jpg" alt="MARY-BAKERY-ի խոհանոցում" data-i18n-alt="aboutAlt" loading="lazy" data-fallback>
+      </figure>
+
+      <div class="about-text reveal">
+        <h2 data-i18n="aboutTitle">Քաղցրությունը՝ որպես արվեստ</h2>
+        <p class="lead" data-i18n="aboutLead">MARY-BAKERY-ն սկսվեց մի պարզ համոզմունքից․ դեսերտը պետք է նվերի զգացողություն տա, նույնիսկ երբ այն գնում եք ձեզ համար։</p>
+        <p data-i18n="aboutText1">Մեզ համար կարևոր է ամբողջ պահը՝ առաջին փափուկ պատառը, համերի հավասարակշռությունը և վերևի նուրբ դետալը։ Ոչ մի ավելորդ բան, ոչ մի շտապողականություն։</p>
+        <p data-i18n="aboutText2">Լինի դա տոնական տորթ, թե մոչիի փոքրիկ տուփ սովորական երեքշաբթի օրվա համար, ուզում ենք, որ այն ձեր օրը մի փոքր ավելի առանձնահատուկ դարձնի։</p>
+        <p class="signature" data-i18n="signature">Սիրով՝ Mary-Bakery</p>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section contact" id="contact">
+      <div class="section-head reveal">
+        <h2 data-i18n="contactTitle">Գրեք մեզ</h2>
+        <p data-i18n="contactText">Պատվերների և հարցերի համար գրեք մեզ Instagram Direct։</p>
+      </div>
+
+      <div class="contact-list reveal">
+        <div class="contact-item">
+          <h3>Instagram</h3>
+          <p><a href="https://www.instagram.com/mary_.bakery_/" class="instagram-link" target="_blank" rel="noopener noreferrer">@mary_.bakery_</a></p>
+        </div>
+        <div class="contact-item">
+          <h3 data-i18n="howTitle">Ինչպես պատվիրել</h3>
+          <p data-i18n="howText">Լցրեք զամբյուղը, պատճենեք պատվերը և տեղադրեք այն մեր Direct-ում։</p>
+        </div>
+        <div class="contact-item">
+          <h3 data-i18n="detailsTitle">Մանրամասներ</h3>
+          <p data-i18n="detailsText">Առկայությունը, օրը, ստանալու կամ առաքման եղանակը և վճարումը հաստատում ենք նամակագրությամբ։</p>
+        </div>
+      </div>
+
+      <div class="contact-cta reveal">
+        <a href="https://www.instagram.com/mary_.bakery_/" class="button instagram-link" target="_blank" rel="noopener noreferrer" data-i18n="visit">Այցելել Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="logo">MARY-BAKERY</p>
+    <p data-i18n="tagline">Քաղցրության արվեստը</p>
+    <p class="footer-small">© <span id="year">2026</span> MARY-BAKERY</p>
+  </footer>
+
+  <!-- ========== CART DRAWER ========== -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" inert>
+    <div class="cart-head">
+      <h2 id="cartTitle" data-i18n="cartTitle">Ձեր զամբյուղը</h2>
+      <button type="button" class="close" id="cartClose" aria-label="Փակել զամբյուղը" data-i18n-label="closeCart">×</button>
+    </div>
+
+    <div class="cart-empty" id="cartEmpty">
+      <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M20 78h80M28 78V52c0-18 14-30 32-30s32 12 32 30v26"/><circle cx="60" cy="16" r="6"/><path d="M28 56c6 8 12 8 16 0 5 8 11 8 16 0 5 8 11 8 16 0 4 8 10 8 16 0"/></svg>
+      <h3 data-i18n="emptyTitle">Զամբյուղը դատարկ է</h3>
+      <p data-i18n="emptyText">Ավելացրեք որևէ քաղցր բան մեր մենյուից։</p>
+      <button type="button" class="button" id="browseButton" data-i18n="browse">Դիտել մենյուն</button>
+    </div>
+
+    <ul class="cart-items" id="cartItems"></ul>
+
+    <div class="cart-foot" id="cartFoot">
+      <div class="row"><span data-i18n="subtotal">Ենթագումար</span><span id="subtotal"></span></div>
+      <div class="row row-total"><span data-i18n="total">Ընդամենը</span><span id="total"></span></div>
+      <p class="cart-note" data-i18n="cartNote">Առաքումը, եթե անհրաժեշտ է, պայմանավորվում ենք Direct-ում, և այն ներառված չէ գումարի մեջ։</p>
+      <button type="button" class="button button-full" id="checkoutButton" data-i18n="checkout">Պատվիրել Instagram-ով</button>
+    </div>
+  </aside>
+
+  <!-- ========== ORDER WINDOW ========== -->
+  <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-box">
+      <button type="button" class="close modal-close" id="modalClose" aria-label="Փակել" data-i18n-label="close">×</button>
+      <h2 id="modalTitle" data-i18n="modalTitle">Մնաց վերջին քայլը</h2>
+      <p class="modal-status" id="modalStatus" role="status"></p>
+      <ol>
+        <li data-i18n-html="step1">Բացեք մեր Instagram-ի էջը և սեղմեք <strong>Message</strong>։</li>
+        <li data-i18n-html="step2"><strong>Տեղադրեք</strong> (Paste) պատվերը նամակի դաշտում։</li>
+        <li data-i18n-html="step3">Սեղմեք <strong>Send</strong>։ Մինչ այդ պատվերն ուղարկված չէ։</li>
+      </ol>
+      <label for="orderText" data-i18n="yourOrder">Ձեր պատվերը</label>
+      <textarea id="orderText" rows="8" readonly></textarea>
+      <div class="modal-actions">
+        <button type="button" class="button button-outline" id="copyAgain" data-i18n="copyOrder">Պատճենել պատվերը</button>
+        <a class="button instagram-link" id="openInstagram" href="https://www.instagram.com/mary_.bakery_/" target="_blank" rel="noopener noreferrer" data-i18n="openInstagram">Բացել Instagram-ը</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
