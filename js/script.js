@@ -13,54 +13,83 @@ const defaultLanguage = "hy";
 
 const cakes = [
   {
-    id: "chocolate-cake",
+    id: "mini-bento",
     name: {
-      hy: "Թավշյա շոկոլադե տորթ",
-      ru: "Бархатный шоколадный торт",
-      en: "Velvet Chocolate Cake"
+      hy: "Մինի բենտո տորթ",
+      ru: "Мини-бенто торт",
+      en: "Mini Bento Cake"
     },
     category: "Cakes",
     description: {
-      hy: "Կակաոյով հագեցած բիսկվիթ և մետաքսե մուգ շոկոլադի կրեմ։",
-      ru: "Насыщенный какао-бисквит с нежным кремом из тёмного шоколада.",
-      en: "Deep cocoa sponge layered with silky dark chocolate cream."
+      hy: "Փոքրիկ, նրբաճաշակ տորթ՝ պատրաստված սիրով։",
+      ru: "Небольшой изысканный торт, приготовленный с любовью.",
+      en: "A small, elegant cake made with love."
     },
-    price: 18000,
-    image: "images/chocolate.jpg",
-    badge: { hy: "Ֆիրմային", ru: "Фирменный", en: "Signature" }
+    price: 5000,
+    image: "images/mini-bento.jpg",
+    badge: {
+      hy: "Նորույթ",
+      ru: "Новинка",
+      en: "New"
+    }
   },
   {
-    id: "cherry-cake",
+    id: "mochi-cake",
     name: {
-      hy: "Մուգ բալով տորթ",
-      ru: "Торт с тёмной вишней",
-      en: "Dark Cherry Cake"
+      hy: "Mochi Cake",
+      ru: "Mochi Cake",
+      en: "Mochi Cake"
     },
     category: "Cakes",
     description: {
-      hy: "Շոկոլադե շերտեր, բալի կոմպոտ և թեթև վանիլային կրեմ։",
-      ru: "Шоколадные коржи, вишнёвое компоте и лёгкий ванильный крем.",
-      en: "Chocolate layers, cherry compote and light vanilla cream."
+      hy: "8 կտորից բաղկացած նուրբ և յուրահատուկ Mochi Cake։",
+      ru: "Нежный и необычный Mochi Cake из 8 кусочков.",
+      en: "A delicate and unique Mochi Cake with 8 pieces."
     },
-    price: 19000,
-    image: "images/cherry.jpg",
-    badge: ""
+    price: 12000,
+    image: "images/mochi-cake.jpg",
+    badge: {
+      hy: "Հատուկ առաջարկ",
+      ru: "Особое предложение",
+      en: "Special"
+    }
   },
   {
-    id: "vanilla-cake",
+    id: "frambini",
     name: {
-      hy: "Վանիլային ամպ տորթ",
-      ru: "Торт «Ванильное облако»",
-      en: "Vanilla Cloud Cake"
+      hy: "Ֆրամբինի",
+      ru: "Фрамбини",
+      en: "Frambini"
     },
     category: "Cakes",
     description: {
-      hy: "Օդային վանիլային բիսկվիթ և նուրբ մասկարպոնեի կրեմ։",
-      ru: "Воздушный ванильный бисквит с нежным кремом из маскарпоне.",
-      en: "Airy vanilla sponge with soft mascarpone frosting."
+      hy: "Ընտրեք ձեր նախընտրած չափը։ 5–7 անձ՝ 6,000 դրամ։ 10–13 անձ՝ 12,000 դրամ։ 18–20 անձ՝ 19,000 դրամ։",
+      ru: "Выберите подходящий размер. На 5–7 человек — 6 000 драм. На 10–13 человек — 12 000 драм. На 18–20 человек — 19 000 драм.",
+      en: "Choose your preferred size. Serves 5–7: 6,000 AMD. Serves 10–13: 12,000 AMD. Serves 18–20: 19,000 AMD."
     },
-    price: 16000,
-    image: "images/vanilla.jpg",
+    price: 6000,
+    image: "images/frambini.jpg",
+    badge: {
+      hy: "Ընտրեք չափը",
+      ru: "Выберите размер",
+      en: "Choose size"
+    }
+  },
+  {
+    id: "bento",
+    name: {
+      hy: "Bento",
+      ru: "Бенто",
+      en: "Bento"
+    },
+    category: "Cakes",
+    description: {
+      hy: "Անհատական ձևավորմամբ փոքրիկ բենտո տորթ։ Գինը՝ 3,000–4,000 դրամ։",
+      ru: "Небольшой бенто-торт с индивидуальным оформлением. Цена — 3 000–4 000 драм.",
+      en: "A small bento cake with custom decoration. Price: 3,000–4,000 AMD."
+    },
+    price: 3000,
+    image: "images/bento.jpg",
     badge: ""
   }
 ];
