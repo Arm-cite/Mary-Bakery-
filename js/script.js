@@ -61,8 +61,8 @@ const products = [
     name: { hy: "Ելակով մոչի", ru: "Моти с клубникой", en: "Strawberry Mochi" },
     category: "Mochi",
     description: { hy: "Նուրբ բրնձի խմոր, կրեմ և թարմ ելակ։", ru: "Нежное рисовое тесто, крем и свежая клубника.", en: "Tender rice dough around cream and fresh strawberry." },
-    price: 1100,
-    image: "images/strawberry.jpg",
+    price: 2000,
+    image: "images/strawberry.svg",
     badge: ""
   },
   {
