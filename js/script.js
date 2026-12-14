@@ -78,7 +78,7 @@ const mochiProducts = [
       en: "Soft mochi with a delicious Mars-inspired chocolate and caramel filling."
     },
     price: 1800,
-    image: "images/mars-mochi.svg"
+    image: "images/mars.jpg"
   },
   {
     id: "snickers-mochi",
@@ -90,7 +90,7 @@ const mochiProducts = [
       en: "A delicious combination of chocolate, caramel and peanuts."
     },
     price: 1800,
-    image: "images/snickers-mochi.svg"
+    image: "images/snickers.jpg"
   },
   {
     id: "bounty-mochi",
@@ -102,7 +102,7 @@ const mochiProducts = [
       en: "A creamy coconut filling wrapped in soft mochi."
     },
     price: 1800,
-    image: "images/bounty-mochi.svg"
+    image: "images/bounty.jpg"
   },
   {
     id: "kitkat-mochi",
@@ -162,7 +162,7 @@ const mochiProducts = [
       en: "Chocolate mochi inspired by colorful M&M's candies."
     },
     price: 1800,
-    image: "images/mms-mochi.svg"
+    image: "images/mms.jpg"
   },
   {
     id: "blueberry-mochi",
@@ -175,7 +175,7 @@ const mochiProducts = [
     },
     price: 2300,
     oldPrice: 3000,
-    image: "images/blueberry.svg"
+    image: "images/blueberry.jpg"
   },
   {
     id: "orange-mochi",
@@ -188,7 +188,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/orange.svg"
+    image: "images/orange.jpg"
   },
   {
     id: "caramel-mochi",
@@ -201,7 +201,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/caramel.svg"
+    image: "images/caramel.jpg"
   },
   {
     id: "frambini-mochi",
@@ -214,7 +214,7 @@ const mochiProducts = [
     },
     price: 2300,
     oldPrice: 3000,
-    image: "images/frambini.svg"
+    image: "images/frambini.jpg"
   },
   {
     id: "oreo-mochi",
@@ -227,7 +227,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/oreo.svg"
+    image: "images/oreo.jpg"
   },
   {
     id: "mango-maracuya-mochi",
@@ -240,7 +240,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mango-maracuya.svg"
+    image: "images/mango-maracuya.jpg"
   },
   {
     id: "nutella-mochi",
@@ -253,7 +253,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/nutella.svg"
+    image: "images/nutella.jpg"
   },
   {
     id: "strawberry-mochi",
@@ -266,7 +266,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/strawberry.svg"
+    image: "images/strawberry.jpg"
   },
   {
     id: "raspberry-mochi",
@@ -279,7 +279,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/aznvamori.svg"
+    image: "images/aznvamori.jpg"
   },
   {
     id: "kinder-mochi",
@@ -292,7 +292,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/kinder.svg"
+    image: "images/kinder.jpg"
   },
   {
     id: "peanut-mochi",
@@ -305,7 +305,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/peanut.svg"
+    image: "images/peanut.jpg"
   },
   {
     id: "pistachio-mochi",
@@ -318,7 +318,7 @@ const mochiProducts = [
     },
     price: 2300,
     oldPrice: 3000,
-    image: "images/pistachio.svg"
+    image: "images/pistachio.jpg"
   },
   {
     id: "hazelnut-mochi",
@@ -331,7 +331,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/pnduk.svg"
+    image: "images/pnduk.jpg"
   },
   {
     id: "rafaello-mochi",
@@ -344,7 +344,7 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/rafaello.svg"
+    image: "images/rafaello.jpg"
   },
   {
     id: "coffee-mochi",
@@ -357,7 +357,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/coffee.svg"
+    image: "images/coffee.jpg"
   },
   {
     id: "lemon-mochi",
@@ -370,7 +370,7 @@ const mochiProducts = [
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/lemon.svg"
+    image: "images/lemon.jpg"
   },
   {
     id: "mochi-box",
