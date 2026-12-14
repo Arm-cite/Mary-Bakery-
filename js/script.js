@@ -47,53 +47,328 @@ const products = [
     image: "images/vanilla.jpg",
     badge: ""
   },
+  
+const mochiProducts = [
   {
-    id: "mochi-box",
-    name: { hy: "Մոչիի հավաքածու", ru: "Набор моти", en: "Mochi Selection Box" },
+    id: "mars-mochi",
+    name: { hy: "Mars Մոչի", ru: "Моти Mars", en: "Mars Mochi" },
     category: "Mochi",
-    description: { hy: "Վեց փափուկ մոչի տարբեր համերով՝ պատրաստ նվիրելու։", ru: "Шесть нежных моти с разными вкусами — готовый подарок.", en: "Six soft mochi in assorted flavours, ready for gifting." },
-    price: 5400,
-    image: "images/mochi.jpg",
-    badge: { hy: "Նվեր", ru: "Подарок", en: "Gift" }
+    description: {
+      hy: "Նուրբ մոչի՝ Mars շոկոլադի համեղ միջուկով, կարամելով և շոկոլադով։",
+      ru: "Нежное моти с начинкой со вкусом шоколада Mars, карамели и шоколада.",
+      en: "Soft mochi filled with delicious Mars-inspired chocolate and caramel."
+    },
+    price: 1800,
+    image: "images/mochi-mars.jpg"
   },
   {
-    id: "strawberry-mochi",
-    name: { hy: "Ելակով մոչի", ru: "Моти с клубникой", en: "Strawberry Mochi" },
+    id: "snickers-mochi",
+    name: { hy: "Snickers Մոչի", ru: "Моти Snickers", en: "Snickers Mochi" },
     category: "Mochi",
-    description: { hy: "Նուրբ բրնձի խմոր, կրեմ և թարմ ելակ։", ru: "Нежное рисовое тесто, крем и свежая клубника.", en: "Tender rice dough around cream and fresh strawberry." },
-    price: 2000,
-    image: "images/strawberry.svg",
-    badge: ""
+    description: {
+      hy: "Շոկոլադային մոչի՝ գետնանուշի, կարամելի և շոկոլադի համադրությամբ։",
+      ru: "Шоколадное моти с арахисом, карамелью и шоколадной начинкой.",
+      en: "Chocolate mochi with a delicious combination of peanuts and caramel."
+    },
+    price: 1800,
+    image: "images/mochi-snickers.jpg"
+  },
+  {
+    id: "bounty-mochi",
+    name: { hy: "Bounty Մոչի", ru: "Моти Bounty", en: "Bounty Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Նուրբ կոկոսային միջուկ՝ պատված փափուկ մոչի խմորով։",
+      ru: "Нежная кокосовая начинка в мягком тесте моти.",
+      en: "Soft mochi filled with a rich and creamy coconut center."
+    },
+    price: 1800,
+    image: "images/mochi-bounty.jpg"
+  },
+  {
+    id: "kitkat-mochi",
+    name: { hy: "KitKat Մոչի", ru: "Моти KitKat", en: "KitKat Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Շոկոլադի և վաֆլիի համադրություն՝ մոչիի նուրբ հյուսվածքով։",
+      ru: "Сочетание шоколада и вафель в нежной текстуре моти.",
+      en: "A delightful chocolate and wafer combination in soft mochi."
+    },
+    price: 1800,
+    image: "images/mochi-kitkat.jpg"
+  },
+  {
+    id: "twix-mochi",
+    name: { hy: "Twix Մոչի", ru: "Моти Twix", en: "Twix Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Համեղ կարամելային և շոկոլադային միջուկ՝ վաֆլիի նուրբ համով։",
+      ru: "Вкусная карамельно-шоколадная начинка с нежными вафельными нотками.",
+      en: "Delicious caramel and chocolate filling with delicate wafer notes."
+    },
+    price: 1800,
+    image: "images/mochi-twix.jpg"
+  },
+  {
+    id: "babyfox-mochi",
+    name: { hy: "Baby Fox Մոչի", ru: "Моти Baby Fox", en: "Baby Fox Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Շոկոլադային քաղցր միջուկով փափուկ և նուրբ մոչի։",
+      ru: "Мягкое и нежное моти со сладкой шоколадной начинкой.",
+      en: "Soft and delicate mochi with a sweet chocolate filling."
+    },
+    price: 1800,
+    image: "images/mochi-babyfox.jpg"
+  },
+  {
+    id: "milky-way-mochi",
+    name: { hy: "Milky Way Մոչի", ru: "Моти Milky Way", en: "Milky Way Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Թեթև, կաթնային և շոկոլադային համ՝ քնքուշ միջուկով։",
+      ru: "Лёгкий молочно-шоколадный вкус с нежной начинкой.",
+      en: "A light, creamy milk chocolate flavor with a delicate filling."
+    },
+    price: 1800,
+    image: "images/mochi-milky-way.jpg"
+  },
+  {
+    id: "m-and-ms-mochi",
+    name: { hy: "M&M's Մոչի", ru: "Моти M&M's", en: "M&M's Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Գունավոր M&M's կոնֆետների ոգեշնչմամբ շոկոլադային մոչի։",
+      ru: "Шоколадное моти, вдохновлённое яркими конфетами M&M's.",
+      en: "Chocolate mochi inspired by colorful M&M's candies."
+    },
+    price: 1800,
+    image: "images/mochi-m-and-ms.jpg"
   },
   {
     id: "blueberry-mochi",
-    name: { hy: "Մաչայով մոչի", ru: "Моти матча", en: "Matcha Mochi" },
+    name: { hy: "Հապալաս Մոչի", ru: "Черничное моти", en: "Blueberry Mochi" },
     category: "Mochi",
-    description: { hy: "Կանաչ թեյի նուրբ կրեմ՝ փափուկ մոչիի մեջ։", ru: "Деликатный крем из зелёного чая в мягкой оболочке моти.", en: "Delicate green tea cream in a pillowy mochi shell." },
-    price: 3000,
-    image: "images/blueberry.svg",
-    badge:  "" 
-  },
-   {
-    id: "rafaello-mochi",
-    name: { hy: "Մաչայով մոչի", ru: "Моти матча", en: "Matcha Mochi" },
-    category: "Mochi",
-    description: { hy: "Կանաչ թեյի նուրբ կրեմ՝ փափուկ մոչիի մեջ։", ru: "Деликатный крем из зелёного чая в мягкой оболочке моти.", en: "Delicate green tea cream in a pillowy mochi shell." },
-    price: 2500,
-    image: "images/rafaello.svg",
-    badge:  "" 
-  },
-    {
-    id: "nutella-mochi",
-    name: { hy: "Մաչայով մոչի", ru: "Моти матча", en: "Matcha Mochi" },
-    category: "Mochi",
-    description: { hy: "Կանաչ թեյի նուրբ կրեմ՝ փափուկ մոչիի մեջ։", ru: "Деликатный крем из зелёного чая в мягкой оболочке моти.", en: "Delicate green tea cream in a pillowy mochi shell." },
-    price: 2000,
-    image: "images/nutella.svg",
-    badge:  "" 
+    description: {
+      hy: "Մրգային և նուրբ հապալասային միջուկ՝ թեթև քաղցրությամբ։",
+      ru: "Нежная черничная начинка с лёгкой фруктовой сладостью.",
+      en: "Delicate blueberry filling with a light fruity sweetness."
+    },
+    price: 2300,
+    oldPrice: 3000,
+    image: "images/mochi-blueberry.jpg"
   },
   {
-    id: "raspberry-tart",
+    id: "orange-mochi",
+    name: { hy: "Նարինջ Մոչի", ru: "Апельсиновое моти", en: "Orange Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Թարմացնող նարնջային համ՝ քաղցր և թեթև ցիտրուսային միջուկով։",
+      ru: "Освежающий апельсиновый вкус со сладкой цитрусовой начинкой.",
+      en: "Refreshing orange flavor with a sweet citrus filling."
+    },
+    price: 1500,
+    oldPrice: 2000,
+    image: "images/mochi-orange.jpg"
+  },
+  {
+    id: "caramel-mochi",
+    name: { hy: "Կարամել Մոչի", ru: "Карамельное моти", en: "Caramel Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Հարուստ կարամելային միջուկ՝ մեղմ և քաղցր համով։",
+      ru: "Насыщенная карамельная начинка с мягким сладким вкусом.",
+      en: "Rich caramel filling with a smooth and sweet flavor."
+    },
+    price: 1900,
+    oldPrice: 2500,
+    image: "images/mochi-caramel.jpg"
+  },
+  {
+    id: "raspberry-mochi",
+    name: { hy: "Ֆրամբինի Մոչի", ru: "Моти Фрамбини", en: "Frambini Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Հատապտղային նուրբ միջուկ՝ հաճելի քաղցրաթթվային համով։",
+      ru: "Нежная ягодная начинка с приятным сладко-кислым вкусом.",
+      en: "Delicate berry filling with a lovely sweet and tangy taste."
+    },
+    price: 2300,
+    oldPrice: 3000,
+    image: "images/mochi-frambini.jpg"
+  },
+  {
+    id: "oreo-mochi",
+    name: { hy: "Oreo Մոչի", ru: "Моти Oreo", en: "Oreo Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Սիրված Oreo թխվածքաբլիթի շոկոլադային և կրեմային համադրություն։",
+      ru: "Любимое сочетание шоколадного печенья Oreo и нежного крема.",
+      en: "A favorite combination of Oreo chocolate cookies and creamy filling."
+    },
+    price: 1500,
+    oldPrice: 2000,
+    image: "images/mochi-oreo.jpg"
+  },
+  {
+    id: "mango-maracuya-mochi",
+    name: { hy: "Մանգո Մարակույա Մոչի", ru: "Моти Манго-Маракуйя", en: "Mango Maracuya Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Արևադարձային մանգոյի և մարակույայի թարմ ու մրգային համադրություն։",
+      ru: "Тропическое сочетание сочного манго и маракуйи.",
+      en: "A tropical combination of juicy mango and maracuya."
+    },
+    price: 1500,
+    oldPrice: 2000,
+    image: "images/mochi-mango-maracuya.jpg"
+  },
+  {
+    id: "nutella-mochi",
+    name: { hy: "Nutella Մոչի", ru: "Моти Nutella", en: "Nutella Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Փափուկ մոչի՝ հարուստ շոկոլադա-պնդուկային Nutella միջուկով։",
+      ru: "Мягкое моти с насыщенной шоколадно-ореховой начинкой Nutella.",
+      en: "Soft mochi filled with rich chocolate hazelnut Nutella."
+    },
+    price: 1500,
+    oldPrice: 2000,
+    image: "images/mochi-nutella.jpg"
+  },
+  {
+    id: "strawberry-mochi",
+    name: { hy: "Ելակ Մոչի", ru: "Клубничное моти", en: "Strawberry Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Քաղցր և նուրբ ելակային միջուկ՝ մրգային հաճելի բույրով։",
+      ru: "Сладкая и нежная клубничная начинка с приятным фруктовым ароматом.",
+      en: "Sweet and delicate strawberry filling with a lovely fruity aroma."
+    },
+    price: 1500,
+    oldPrice: 2000,
+    image: "images/mochi-strawberry.jpg"
+  },
+  {
+    id: "blackberry-mochi",
+    name: { hy: "Ազնվամորի Մոչի", ru: "Малиновое моти", en: "Raspberry Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Ազնվամորու արտահայտիչ հատապտղային համ՝ նուրբ միջուկով։",
+      ru: "Яркий малиновый ягодный вкус с нежной начинкой.",
+      en: "A vibrant raspberry flavor with a soft and delicate filling."
+    },
+    price: 1500,
+    oldPrice: 2000,
+    image: "images/mochi-raspberry.jpg"
+  },
+  {
+    id: "kinder-mochi",
+    name: { hy: "Kinder Մոչի", ru: "Моти Kinder", en: "Kinder Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Կաթնային կրեմի և շոկոլադի նուրբ ու սիրված համադրություն։",
+      ru: "Нежное и любимое сочетание молочного крема и шоколада.",
+      en: "A beloved combination of smooth milk cream and chocolate."
+    },
+    price: 1500,
+    oldPrice: 2000,
+    image: "images/mochi-kinder.jpg"
+  },
+  {
+    id: "peanut-mochi",
+    name: { hy: "Գետնանուշ Մոչի", ru: "Моти с арахисом", en: "Peanut Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Համեղ գետնանուշային միջուկ՝ հարուստ և հաճելի համով։",
+      ru: "Вкусная арахисовая начинка с насыщенным приятным вкусом.",
+      en: "Delicious peanut filling with a rich and satisfying flavor."
+    },
+    price: 1900,
+    oldPrice: 2500,
+    image: "images/mochi-peanut.jpg"
+  },
+  {
+    id: "pistachio-mochi",
+    name: { hy: "Պիստակ Մոչի", ru: "Фисташковое моти", en: "Pistachio Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Նուրբ և հարուստ պիստակային կրեմ՝ յուրահատուկ ընկուզային համով։",
+      ru: "Нежный насыщенный фисташковый крем с особенным ореховым вкусом.",
+      en: "Rich and delicate pistachio cream with a distinctive nutty flavor."
+    },
+    price: 2300,
+    oldPrice: 3000,
+    image: "images/mochi-pistachio.svg"
+  },
+  {
+    id: "hazelnut-mochi",
+    name: { hy: "Պնդուկ Մոչի", ru: "Моти с фундуком", en: "Hazelnut Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Նուրբ պնդուկային միջուկ՝ մեղմ քաղցրությամբ և ընկուզային բույրով։",
+      ru: "Нежная начинка с фундуком, мягкой сладостью и ореховым ароматом.",
+      en: "Delicate hazelnut filling with gentle sweetness and a nutty aroma."
+    },
+    price: 1900,
+    oldPrice: 2500,
+    image: "images/mochi-hazelnut.svg"
+  },
+  {
+    id: "rafaello-mochi",
+    name: { hy: "Raffaello Մոչի", ru: "Моти Raffaello", en: "Raffaello Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Կոկոսի և նուրբ կրեմի համադրություն՝ Raffaello-ի ոգեշնչմամբ։",
+      ru: "Сочетание кокоса и нежного крема в стиле Raffaello.",
+      en: "A coconut and creamy filling inspired by the classic Raffaello taste."
+    },
+    price: 1900,
+    oldPrice: 2500,
+    image: "images/mochi-raffaello.svg"
+  },
+  {
+    id: "coffee-mochi",
+    name: { hy: "Սուրճ Մոչի", ru: "Кофейное моти", en: "Coffee Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Սուրճի հարուստ բույրով և նուրբ կրեմային միջուկով մոչի։",
+      ru: "Моти с насыщенным кофейным ароматом и нежной кремовой начинкой.",
+      en: "Mochi with a rich coffee aroma and delicate creamy filling."
+    },
+    price: 1500,
+    oldPrice: 2000,
+    image: "images/mochi-coffee.svg"
+  },
+  {
+    id: "lemon-mochi",
+    name: { hy: "Կիտրոն Մոչի", ru: "Лимонное моти", en: "Lemon Mochi" },
+    category: "Mochi",
+    description: {
+      hy: "Թեթև և թարմացնող կիտրոնային միջուկ՝ հաճելի ցիտրուսային համով։",
+      ru: "Лёгкая освежающая лимонная начинка с приятным цитрусовым вкусом.",
+      en: "Light and refreshing lemon filling with a pleasant citrus taste."
+    },
+    price: 1500,
+    oldPrice: 2000,
+    image: "images/mochi-lemon.jpg"
+  },
+  {
+    id: "mochi-box",
+    name: { hy: "Mochi Box · 12 հատ", ru: "Набор Mochi · 12 шт.", en: "Mochi Box · 12 Pieces" },
+    category: "Mochi",
+    description: {
+      hy: "12 հատ նուրբ մոչի՝ տարբեր համերով։ Գեղեցիկ տուփ՝ նվիրելու կամ սիրելիների հետ կիսվելու համար։",
+      ru: "12 нежных моти с разными вкусами. Красивая коробка для подарка или приятного угощения.",
+      en: "12 soft mochi in assorted flavors. A beautiful box to gift or share with someone special."
+    },
+    price: 9500,
+    image: "images/mochi-box.jpg"
+  }
+];
+
+
+   { id: "raspberry-tart",
     name: { hy: "Ազնվամորիով տարտ", ru: "Тарт с малиной", en: "Raspberry Tart" },
     category: "Desserts",
     description: { hy: "Կարագային խմոր, վանիլային կրեմ և հյութեղ ազնվամորի։", ru: "Песочное тесто, ванильный крем и яркая малина.", en: "Buttery pastry, vanilla custard and bright raspberries." },
