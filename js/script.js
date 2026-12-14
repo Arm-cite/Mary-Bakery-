@@ -15,9 +15,9 @@ const cakes = [
   {
     id: "mini-bento",
     name: {
-      hy: "Մինի բենտո տորթ",
-      ru: "Мини-бенто торт",
-      en: "Mini Bento Cake"
+      hy: "Մուսային տորթ",
+      ru: "Муссовый торт",
+      en: "Mousse Cake"
     },
     category: "Cakes",
     description: {
