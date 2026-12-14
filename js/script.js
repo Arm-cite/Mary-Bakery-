@@ -66,13 +66,13 @@ const products = [
     badge: ""
   },
   {
-    id: "matcha-mochi",
+    id: "blueberry-mochi",
     name: { hy: "Մաչայով մոչի", ru: "Моти матча", en: "Matcha Mochi" },
     category: "Mochi",
     description: { hy: "Կանաչ թեյի նուրբ կրեմ՝ փափուկ մոչիի մեջ։", ru: "Деликатный крем из зелёного чая в мягкой оболочке моти.", en: "Delicate green tea cream in a pillowy mochi shell." },
     price: 1000,
-    image: "images/matcha.jpg",
-    badge: { hy: "Նոր", ru: "Новинка", en: "New" }
+    image: "images/blueberry.svg",
+    badge:  "" 
   },
   {
     id: "raspberry-tart",
