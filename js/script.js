@@ -1,62 +1,79 @@
+
 /* =========================================================
-   MARY-BAKERY — script.js
-   Edit PART 1 (settings and products) and the website texts below it.
+   MARY-BAKERY — COMPLETE SCRIPT.JS
    ========================================================= */
 
-/* ---------- PART 1: EDIT THESE ---------- */
+/* ---------- SETTINGS ---------- */
 
-// Your Instagram profile link
 const instagramUrl = "https://www.instagram.com/mary_.bakery_/";
-
-// Currency sign shown after every price (for example "֏", "$", "€")
 const currency = "֏";
+const defaultLanguage = "hy";
 
-/*
-  PRODUCTS
-  id          must be different for every product (no spaces)
-  category    the filter buttons are built from these names
-  price       number only, no sign and no spaces (18000, not "18 000")
-  image       path to your photo inside the images folder
-  badge       optional small label, use "" for none
-*/
-const products = [
+/* ---------- PRODUCTS ---------- */
+
+const cakes = [
   {
     id: "chocolate-cake",
-    name: { hy: "Թավշյա շոկոլադե տորթ", ru: "Бархатный шоколадный торт", en: "Velvet Chocolate Cake" },
+    name: {
+      hy: "Թավշյա շոկոլադե տորթ",
+      ru: "Бархатный шоколадный торт",
+      en: "Velvet Chocolate Cake"
+    },
     category: "Cakes",
-    description: { hy: "Կակաոյով հագեցած բիսկվիթ և մետաքսե մուգ շոկոլադի կրեմ։", ru: "Насыщенный какао-бисквит с шёлковым кремом из тёмного шоколада.", en: "Deep cocoa sponge layered with silky dark chocolate cream." },
+    description: {
+      hy: "Կակաոյով հագեցած բիսկվիթ և մետաքսե մուգ շոկոլադի կրեմ։",
+      ru: "Насыщенный какао-бисквит с нежным кремом из тёмного шоколада.",
+      en: "Deep cocoa sponge layered with silky dark chocolate cream."
+    },
     price: 18000,
     image: "images/chocolate.jpg",
     badge: { hy: "Ֆիրմային", ru: "Фирменный", en: "Signature" }
   },
   {
     id: "cherry-cake",
-    name: { hy: "Մուգ բալով տորթ", ru: "Торт с тёмной вишней", en: "Dark Cherry Cake" },
+    name: {
+      hy: "Մուգ բալով տորթ",
+      ru: "Торт с тёмной вишней",
+      en: "Dark Cherry Cake"
+    },
     category: "Cakes",
-    description: { hy: "Շոկոլադե շերտեր, բալի կոմպոտ և թեթև վանիլային կրեմ։", ru: "Шоколадные коржи, вишнёвое компоте и лёгкий ванильный крем.", en: "Chocolate layers, cherry compote and light vanilla cream." },
+    description: {
+      hy: "Շոկոլադե շերտեր, բալի կոմպոտ և թեթև վանիլային կրեմ։",
+      ru: "Шоколадные коржи, вишнёвое компоте и лёгкий ванильный крем.",
+      en: "Chocolate layers, cherry compote and light vanilla cream."
+    },
     price: 19000,
     image: "images/cherry.jpg",
     badge: ""
   },
   {
     id: "vanilla-cake",
-    name: { hy: "Վանիլային ամպ տորթ", ru: "Торт «Ванильное облако»", en: "Vanilla Cloud Cake" },
+    name: {
+      hy: "Վանիլային ամպ տորթ",
+      ru: "Торт «Ванильное облако»",
+      en: "Vanilla Cloud Cake"
+    },
     category: "Cakes",
-    description: { hy: "Օդային վանիլային բիսկվիթ և նուրբ մասկարպոնեի կրեմ։", ru: "Воздушный ванильный бисквит с нежным кремом из маскарпоне.", en: "Airy vanilla sponge with soft mascarpone frosting." },
+    description: {
+      hy: "Օդային վանիլային բիսկվիթ և նուրբ մասկարպոնեի կրեմ։",
+      ru: "Воздушный ванильный бисквит с нежным кремом из маскарпоне.",
+      en: "Airy vanilla sponge with soft mascarpone frosting."
+    },
     price: 16000,
     image: "images/vanilla.jpg",
     badge: ""
-  },
-  
+  }
+];
+
 const mochiProducts = [
   {
     id: "mars-mochi",
     name: { hy: "Mars Մոչի", ru: "Моти Mars", en: "Mars Mochi" },
     category: "Mochi",
     description: {
-      hy: "Նուրբ մոչի՝ Mars շոկոլադի համեղ միջուկով, կարամելով և շոկոլադով։",
-      ru: "Нежное моти с начинкой со вкусом шоколада Mars, карамели и шоколада.",
-      en: "Soft mochi filled with delicious Mars-inspired chocolate and caramel."
+      hy: "Փափուկ մոչի՝ Mars-ի շոկոլադի և կարամելի համադրությամբ։",
+      ru: "Нежное моти с шоколадом и карамелью в стиле Mars.",
+      en: "Soft mochi with a delicious Mars-inspired chocolate and caramel filling."
     },
     price: 1800,
     image: "images/mochi-mars.jpg"
@@ -66,9 +83,9 @@ const mochiProducts = [
     name: { hy: "Snickers Մոչի", ru: "Моти Snickers", en: "Snickers Mochi" },
     category: "Mochi",
     description: {
-      hy: "Շոկոլադային մոչի՝ գետնանուշի, կարամելի և շոկոլադի համադրությամբ։",
-      ru: "Шоколадное моти с арахисом, карамелью и шоколадной начинкой.",
-      en: "Chocolate mochi with a delicious combination of peanuts and caramel."
+      hy: "Շոկոլադի, կարամելի և գետնանուշի համեղ համադրություն։",
+      ru: "Вкусное сочетание шоколада, карамели и арахиса.",
+      en: "A delicious combination of chocolate, caramel and peanuts."
     },
     price: 1800,
     image: "images/mochi-snickers.jpg"
@@ -78,9 +95,9 @@ const mochiProducts = [
     name: { hy: "Bounty Մոչի", ru: "Моти Bounty", en: "Bounty Mochi" },
     category: "Mochi",
     description: {
-      hy: "Նուրբ կոկոսային միջուկ՝ պատված փափուկ մոչի խմորով։",
+      hy: "Նուրբ կոկոսային միջուկ՝ փափուկ մոչիի մեջ։",
       ru: "Нежная кокосовая начинка в мягком тесте моти.",
-      en: "Soft mochi filled with a rich and creamy coconut center."
+      en: "A creamy coconut filling wrapped in soft mochi."
     },
     price: 1800,
     image: "images/mochi-bounty.jpg"
@@ -102,9 +119,9 @@ const mochiProducts = [
     name: { hy: "Twix Մոչի", ru: "Моти Twix", en: "Twix Mochi" },
     category: "Mochi",
     description: {
-      hy: "Համեղ կարամելային և շոկոլադային միջուկ՝ վաֆլիի նուրբ համով։",
-      ru: "Вкусная карамельно-шоколадная начинка с нежными вафельными нотками.",
-      en: "Delicious caramel and chocolate filling with delicate wafer notes."
+      hy: "Կարամելային և շոկոլադային միջուկ՝ վաֆլիի նուրբ համով։",
+      ru: "Карамельно-шоколадная начинка с нежными вафельными нотками.",
+      en: "Caramel and chocolate filling with delicate wafer notes."
     },
     price: 1800,
     image: "images/mochi-twix.jpg"
@@ -115,7 +132,7 @@ const mochiProducts = [
     category: "Mochi",
     description: {
       hy: "Շոկոլադային քաղցր միջուկով փափուկ և նուրբ մոչի։",
-      ru: "Мягкое и нежное моти со сладкой шоколадной начинкой.",
+      ru: "Мягкое моти со сладкой шоколадной начинкой.",
       en: "Soft and delicate mochi with a sweet chocolate filling."
     },
     price: 1800,
@@ -126,9 +143,9 @@ const mochiProducts = [
     name: { hy: "Milky Way Մոչի", ru: "Моти Milky Way", en: "Milky Way Mochi" },
     category: "Mochi",
     description: {
-      hy: "Թեթև, կաթնային և շոկոլադային համ՝ քնքուշ միջուկով։",
-      ru: "Лёгкий молочно-шоколадный вкус с нежной начинкой.",
-      en: "A light, creamy milk chocolate flavor with a delicate filling."
+      hy: "Կաթնային և շոկոլադային նուրբ համ՝ քնքուշ միջուկով։",
+      ru: "Нежный молочно-шоколадный вкус с мягкой начинкой.",
+      en: "A smooth milk chocolate flavor with a delicate filling."
     },
     price: 1800,
     image: "images/mochi-milky-way.jpg"
@@ -138,7 +155,7 @@ const mochiProducts = [
     name: { hy: "M&M's Մոչի", ru: "Моти M&M's", en: "M&M's Mochi" },
     category: "Mochi",
     description: {
-      hy: "Գունավոր M&M's կոնֆետների ոգեշնչմամբ շոկոլադային մոչի։",
+      hy: "Շոկոլադային մոչի՝ գունավոր M&M's կոնֆետների ոգեշնչմամբ։",
       ru: "Шоколадное моти, вдохновлённое яркими конфетами M&M's.",
       en: "Chocolate mochi inspired by colorful M&M's candies."
     },
@@ -150,8 +167,8 @@ const mochiProducts = [
     name: { hy: "Հապալաս Մոչի", ru: "Черничное моти", en: "Blueberry Mochi" },
     category: "Mochi",
     description: {
-      hy: "Մրգային և նուրբ հապալասային միջուկ՝ թեթև քաղցրությամբ։",
-      ru: "Нежная черничная начинка с лёгкой фруктовой сладостью.",
+      hy: "Նուրբ հապալասային միջուկ՝ հաճելի մրգային քաղցրությամբ։",
+      ru: "Нежная черничная начинка с приятной фруктовой сладостью.",
       en: "Delicate blueberry filling with a light fruity sweetness."
     },
     price: 2300,
@@ -163,9 +180,9 @@ const mochiProducts = [
     name: { hy: "Նարինջ Մոչի", ru: "Апельсиновое моти", en: "Orange Mochi" },
     category: "Mochi",
     description: {
-      hy: "Թարմացնող նարնջային համ՝ քաղցր և թեթև ցիտրուսային միջուկով։",
-      ru: "Освежающий апельсиновый вкус со сладкой цитрусовой начинкой.",
-      en: "Refreshing orange flavor with a sweet citrus filling."
+      hy: "Թարմացնող նարնջային միջուկ՝ թեթև ցիտրուսային համով։",
+      ru: "Освежающая апельсиновая начинка с цитрусовым вкусом.",
+      en: "Refreshing orange filling with a delicate citrus taste."
     },
     price: 1500,
     oldPrice: 2000,
@@ -185,12 +202,12 @@ const mochiProducts = [
     image: "images/mochi-caramel.jpg"
   },
   {
-    id: "raspberry-mochi",
+    id: "frambini-mochi",
     name: { hy: "Ֆրամբինի Մոչի", ru: "Моти Фрамбини", en: "Frambini Mochi" },
     category: "Mochi",
     description: {
       hy: "Հատապտղային նուրբ միջուկ՝ հաճելի քաղցրաթթվային համով։",
-      ru: "Нежная ягодная начинка с приятным сладко-кислым вкусом.",
+      ru: "Нежная ягодная начинка с приятным кисло-сладким вкусом.",
       en: "Delicate berry filling with a lovely sweet and tangy taste."
     },
     price: 2300,
@@ -202,8 +219,8 @@ const mochiProducts = [
     name: { hy: "Oreo Մոչի", ru: "Моти Oreo", en: "Oreo Mochi" },
     category: "Mochi",
     description: {
-      hy: "Սիրված Oreo թխվածքաբլիթի շոկոլադային և կրեմային համադրություն։",
-      ru: "Любимое сочетание шоколадного печенья Oreo и нежного крема.",
+      hy: "Oreo թխվածքաբլիթի շոկոլադային և կրեմային համադրություն։",
+      ru: "Сочетание шоколадного печенья Oreo и нежного крема.",
       en: "A favorite combination of Oreo chocolate cookies and creamy filling."
     },
     price: 1500,
@@ -215,7 +232,7 @@ const mochiProducts = [
     name: { hy: "Մանգո Մարակույա Մոչի", ru: "Моти Манго-Маракуйя", en: "Mango Maracuya Mochi" },
     category: "Mochi",
     description: {
-      hy: "Արևադարձային մանգոյի և մարակույայի թարմ ու մրգային համադրություն։",
+      hy: "Արևադարձային մանգոյի և մարակույայի մրգային համադրություն։",
       ru: "Тропическое сочетание сочного манго и маракуйи.",
       en: "A tropical combination of juicy mango and maracuya."
     },
@@ -228,9 +245,9 @@ const mochiProducts = [
     name: { hy: "Nutella Մոչի", ru: "Моти Nutella", en: "Nutella Mochi" },
     category: "Mochi",
     description: {
-      hy: "Փափուկ մոչի՝ հարուստ շոկոլադա-պնդուկային Nutella միջուկով։",
-      ru: "Мягкое моти с насыщенной шоколадно-ореховой начинкой Nutella.",
-      en: "Soft mochi filled with rich chocolate hazelnut Nutella."
+      hy: "Շոկոլադա-պնդուկային Nutella միջուկ՝ փափուկ մոչիի մեջ։",
+      ru: "Шоколадно-ореховая начинка Nutella в мягком тесте моти.",
+      en: "Rich chocolate hazelnut Nutella filling wrapped in soft mochi."
     },
     price: 1500,
     oldPrice: 2000,
@@ -241,22 +258,22 @@ const mochiProducts = [
     name: { hy: "Ելակ Մոչի", ru: "Клубничное моти", en: "Strawberry Mochi" },
     category: "Mochi",
     description: {
-      hy: "Քաղցր և նուրբ ելակային միջուկ՝ մրգային հաճելի բույրով։",
-      ru: "Сладкая и нежная клубничная начинка с приятным фруктовым ароматом.",
-      en: "Sweet and delicate strawberry filling with a lovely fruity aroma."
+      hy: "Քաղցր ելակային միջուկ՝ հաճելի մրգային բույրով։",
+      ru: "Сладкая клубничная начинка с приятным фруктовым ароматом.",
+      en: "Sweet strawberry filling with a lovely fruity aroma."
     },
     price: 1500,
     oldPrice: 2000,
     image: "images/mochi-strawberry.jpg"
   },
   {
-    id: "blackberry-mochi",
+    id: "raspberry-mochi",
     name: { hy: "Ազնվամորի Մոչի", ru: "Малиновое моти", en: "Raspberry Mochi" },
     category: "Mochi",
     description: {
-      hy: "Ազնվամորու արտահայտիչ հատապտղային համ՝ նուրբ միջուկով։",
-      ru: "Яркий малиновый ягодный вкус с нежной начинкой.",
-      en: "A vibrant raspberry flavor with a soft and delicate filling."
+      hy: "Ազնվամորու արտահայտիչ համ՝ նուրբ հատապտղային միջուկով։",
+      ru: "Яркий малиновый вкус с нежной ягодной начинкой.",
+      en: "A vibrant raspberry flavor with a soft berry filling."
     },
     price: 1500,
     oldPrice: 2000,
@@ -267,9 +284,9 @@ const mochiProducts = [
     name: { hy: "Kinder Մոչի", ru: "Моти Kinder", en: "Kinder Mochi" },
     category: "Mochi",
     description: {
-      hy: "Կաթնային կրեմի և շոկոլադի նուրբ ու սիրված համադրություն։",
-      ru: "Нежное и любимое сочетание молочного крема и шоколада.",
-      en: "A beloved combination of smooth milk cream and chocolate."
+      hy: "Կաթնային կրեմի և շոկոլադի նուրբ համադրություն։",
+      ru: "Нежное сочетание молочного крема и шоколада.",
+      en: "A delicious combination of smooth milk cream and chocolate."
     },
     price: 1500,
     oldPrice: 2000,
@@ -280,9 +297,9 @@ const mochiProducts = [
     name: { hy: "Գետնանուշ Մոչի", ru: "Моти с арахисом", en: "Peanut Mochi" },
     category: "Mochi",
     description: {
-      hy: "Համեղ գետնանուշային միջուկ՝ հարուստ և հաճելի համով։",
-      ru: "Вкусная арахисовая начинка с насыщенным приятным вкусом.",
-      en: "Delicious peanut filling with a rich and satisfying flavor."
+      hy: "Գետնանուշային միջուկ՝ հարուստ ընկուզային համով։",
+      ru: "Арахисовая начинка с насыщенным ореховым вкусом.",
+      en: "A rich peanut filling with a delicious nutty flavor."
     },
     price: 1900,
     oldPrice: 2500,
@@ -293,26 +310,26 @@ const mochiProducts = [
     name: { hy: "Պիստակ Մոչի", ru: "Фисташковое моти", en: "Pistachio Mochi" },
     category: "Mochi",
     description: {
-      hy: "Նուրբ և հարուստ պիստակային կրեմ՝ յուրահատուկ ընկուզային համով։",
-      ru: "Нежный насыщенный фисташковый крем с особенным ореховым вкусом.",
-      en: "Rich and delicate pistachio cream with a distinctive nutty flavor."
+      hy: "Նուրբ պիստակային կրեմ՝ յուրահատուկ ընկուզային համով։",
+      ru: "Нежный фисташковый крем с особенным ореховым вкусом.",
+      en: "Delicate pistachio cream with a distinctive nutty flavor."
     },
     price: 2300,
     oldPrice: 3000,
-    image: "images/mochi-pistachio.svg"
+    image: "images/mochi-pistachio.jpg"
   },
   {
     id: "hazelnut-mochi",
     name: { hy: "Պնդուկ Մոչի", ru: "Моти с фундуком", en: "Hazelnut Mochi" },
     category: "Mochi",
     description: {
-      hy: "Նուրբ պնդուկային միջուկ՝ մեղմ քաղցրությամբ և ընկուզային բույրով։",
-      ru: "Нежная начинка с фундуком, мягкой сладостью и ореховым ароматом.",
-      en: "Delicate hazelnut filling with gentle sweetness and a nutty aroma."
+      hy: "Պնդուկային նուրբ միջուկ՝ մեղմ քաղցրությամբ։",
+      ru: "Нежная начинка с фундуком и мягкой сладостью.",
+      en: "Delicate hazelnut filling with a gentle sweetness."
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/mochi-hazelnut.svg"
+    image: "images/mochi-hazelnut.jpg"
   },
   {
     id: "rafaello-mochi",
@@ -325,29 +342,29 @@ const mochiProducts = [
     },
     price: 1900,
     oldPrice: 2500,
-    image: "images/mochi-raffaello.svg"
+    image: "images/mochi-raffaello.jpg"
   },
   {
     id: "coffee-mochi",
     name: { hy: "Սուրճ Մոչի", ru: "Кофейное моти", en: "Coffee Mochi" },
     category: "Mochi",
     description: {
-      hy: "Սուրճի հարուստ բույրով և նուրբ կրեմային միջուկով մոչի։",
-      ru: "Моти с насыщенным кофейным ароматом и нежной кремовой начинкой.",
-      en: "Mochi with a rich coffee aroma and delicate creamy filling."
+      hy: "Սուրճի հարուստ բույրով և նուրբ կրեմային միջուկով։",
+      ru: "Насыщенный кофейный аромат и нежная кремовая начинка.",
+      en: "Rich coffee aroma with a delicate creamy filling."
     },
     price: 1500,
     oldPrice: 2000,
-    image: "images/mochi-coffee.svg"
+    image: "images/mochi-coffee.jpg"
   },
   {
     id: "lemon-mochi",
     name: { hy: "Կիտրոն Մոչի", ru: "Лимонное моти", en: "Lemon Mochi" },
     category: "Mochi",
     description: {
-      hy: "Թեթև և թարմացնող կիտրոնային միջուկ՝ հաճելի ցիտրուսային համով։",
-      ru: "Лёгкая освежающая лимонная начинка с приятным цитрусовым вкусом.",
-      en: "Light and refreshing lemon filling with a pleasant citrus taste."
+      hy: "Թարմացնող կիտրոնային միջուկ՝ հաճելի ցիտրուսային համով։",
+      ru: "Освежающая лимонная начинка с приятным цитрусовым вкусом.",
+      en: "Refreshing lemon filling with a pleasant citrus taste."
     },
     price: 1500,
     oldPrice: 2000,
@@ -358,48 +375,56 @@ const mochiProducts = [
     name: { hy: "Mochi Box · 12 հատ", ru: "Набор Mochi · 12 шт.", en: "Mochi Box · 12 Pieces" },
     category: "Mochi",
     description: {
-      hy: "12 հատ նուրբ մոչի՝ տարբեր համերով։ Գեղեցիկ տուփ՝ նվիրելու կամ սիրելիների հետ կիսվելու համար։",
-      ru: "12 нежных моти с разными вкусами. Красивая коробка для подарка или приятного угощения.",
-      en: "12 soft mochi in assorted flavors. A beautiful box to gift or share with someone special."
+      hy: "12 հատ նուրբ մոչի՝ տարբեր համերով։ Հիանալի տարբերակ՝ նվիրելու կամ կիսվելու համար։",
+      ru: "12 нежных моти с разными вкусами. Отличный вариант для подарка или угощения.",
+      en: "12 soft mochi in assorted flavors. Perfect for gifting or sharing."
     },
     price: 9500,
     image: "images/mochi-box.jpg"
   }
 ];
 
-
-   { id: "raspberry-tart",
+const desserts = [
+  {
+    id: "raspberry-tart",
     name: { hy: "Ազնվամորիով տարտ", ru: "Тарт с малиной", en: "Raspberry Tart" },
     category: "Desserts",
-    description: { hy: "Կարագային խմոր, վանիլային կրեմ և հյութեղ ազնվամորի։", ru: "Песочное тесто, ванильный крем и яркая малина.", en: "Buttery pastry, vanilla custard and bright raspberries." },
+    description: {
+      hy: "Կարագային խմոր, վանիլային կրեմ և հյութեղ ազնվամորի։",
+      ru: "Песочное тесто, ванильный крем и яркая малина.",
+      en: "Buttery pastry, vanilla custard and bright raspberries."
+    },
     price: 2400,
     image: "images/raspberry.jpg",
     badge: ""
   },
-   
   {
     id: "caramel-dessert",
     name: { hy: "Աղի կարամելով դեսերտ", ru: "Десерт с солёной карамелью", en: "Salted Caramel Cup" },
     category: "Desserts",
-    description: { hy: "Կրեմի, թխվածքաբլիթի փշրանքի և աղի կարամելի շերտեր։", ru: "Слои крема, бисквитной крошки и солёной карамели.", en: "Layers of cream, biscuit crumb and salted caramel." },
+    description: {
+      hy: "Կրեմի, թխվածքաբլիթի փշրանքի և աղի կարամելի շերտեր։",
+      ru: "Слои крема, бисквитной крошки и солёной карамели.",
+      en: "Layers of cream, biscuit crumb and salted caramel."
+    },
     price: 2200,
     image: "images/caramel.jpg",
     badge: ""
   }
 ];
 
-/* ---------- WEBSITE TEXTS in 3 languages ---------- */
+const products = [...cakes, ...mochiProducts, ...desserts];
 
-// "hy" = Armenian, "ru" = Russian, "en" = English
-const defaultLanguage = "hy";
+/* ---------- CATEGORY NAMES ---------- */
 
-// Names of the categories in each language
 const categoryNames = {
   All: { hy: "Բոլորը", ru: "Все", en: "All" },
   Cakes: { hy: "Տորթեր", ru: "Торты", en: "Cakes" },
   Mochi: { hy: "Մոչի", ru: "Моти", en: "Mochi" },
   Desserts: { hy: "Դեսերտներ", ru: "Десерты", en: "Desserts" }
 };
+
+/* ---------- WEBSITE TRANSLATIONS ---------- */
 
 const translations = {
   hy: {
@@ -422,11 +447,11 @@ const translations = {
     filterLabel: "Ֆիլտրել ըստ տեսակի",
     noscript: "Մենյուն տեսնելու համար միացրեք JavaScript-ը։",
     addToCart: "Ավելացնել զամբյուղ",
-    aboutTitle: "Քաղցրությունը՝ որպես արվեստ",
-    aboutLead: "MARY-BAKERY-ն սկսվեց մի պարզ համոզմունքից․ դեսերտը պետք է նվերի զգացողություն տա, նույնիսկ երբ այն գնում եք ձեզ համար։",
-    aboutText1: "Մեզ համար կարևոր է ամբողջ պահը՝ առաջին փափուկ պատառը, համերի հավասարակշռությունը և վերևի նուրբ դետալը։ Ոչ մի ավելորդ բան, ոչ մի շտապողականություն։",
-    aboutText2: "Լինի դա տոնական տորթ, թե մոչիի փոքրիկ տուփ սովորական երեքշաբթի օրվա համար, ուզում ենք, որ այն ձեր օրը մի փոքր ավելի առանձնահատուկ դարձնի։",
-    signature: "Սիրով՝ Mary-Bakery",
+    aboutTitle: "Մեր պատմությունը ❤️",
+    aboutLead: "Մանկուց շատ եմ սիրել խոհանոցում նոր բաներ ստեղծել, հատկապես՝ տորթեր ու քաղցրավենիք պատրաստել։ Դա միշտ եղել է իմ ամենասիրելի զբաղմունքներից մեկը։ Երբ մտքումս ծնվեց սեփական փոքրիկ գործը ստեղծելու գաղափարը, մտքերս անընդհատ պտտվում էին տորթերի ու քաղցր աշխարհի շուրջ։",
+    aboutText1: "Սկզբում մտածում էի՝ արդյո՞ք կկարողանամ համատեղել այս ամենը երեխաներիս խնամքի և առօրյա պարտականությունների հետ։ Այսօր ես այստեղ եմ՝ պատրաստելով պատվերները երբեմն ուշ գիշերներին, երբեմն էլ՝ փոքրիկիս գրկում։ Որովհետև այս գործն ինձ համար պարզապես աշխատանք չէ։ Այն մի բան է, որն իսկապես սիրում եմ և որի մեջ դնում եմ իմ սիրտն ու հոգին։",
+    aboutText2: "Հավատում եմ, որ դժվարություններից չվախենալն ու չհանձնվելն են մեզ հասցնում մեր երազանքների իրականացմանը։ Mary Sweet House-ը պարզապես տորթերի մասին չէ։ Այն իմ սիրո, աշխատասիրության, համառության և մի փոքրիկ երազանքի պատմությունն է։ Ես ուզում եմ, որ մի օր երեխաներս հպարտությամբ ասեն՝ մայրիկը երազանք ուներ և ամեն ինչ արեց այն իրականություն դարձնելու համար։",
+    signature: "Իմ պատրաստած յուրաքանչյուր տորթի մեջ իմ մի փոքրիկ մասնիկն է՝ իմ սերը, իմ ժամանակը, իմ ջանքերն ու իմ մեծ երազանքը։ Շնորհակալ եմ բոլոր նրանց, ովքեր վստահում են ինձ և իրենց գեղեցիկ առիթների մի փոքրիկ մասնիկը դարձնում իմը։ Սա դեռ միայն սկիզբն է… ❤️",
     aboutAlt: "MARY-BAKERY-ի խոհանոցում",
     contactTitle: "Գրեք մեզ",
     contactText: "Պատվերների և հարցերի համար գրեք մեզ Instagram Direct։",
@@ -454,7 +479,7 @@ const translations = {
     openInstagram: "Բացել Instagram-ը",
     copying: "Պատվերը պատճենվում է…",
     copied: "Պատվերը պատճենվել է։ Տեղադրեք այն Instagram Direct-ում։",
-    copyFailed: "Ավտոմատ պատճենումը չստացվեց։ Սեղմած պահեք ներքևի տեքստը, ընտրեք ամբողջը և պատճենեք։",
+    copyFailed: "Ավտոմատ պատճենումը չստացվեց։ Սեղմած պահեք ներքևի տեքստը և պատճենեք։",
     copiedToast: "Պատվերը պատճենվեց",
     added: "{name}՝ ավելացվեց զամբյուղ",
     addLabel: "Ավելացնել զամբյուղ՝ {name}",
@@ -464,11 +489,12 @@ const translations = {
     increase: "Ավելացնել՝ {name}",
     remove: "Հեռացնել",
     removeLabel: "Հեռացնել՝ {name}",
-    greeting: "Բարև MARY-BAKERY, ուզում եմ պատվիրել՝",
+    greeting: "Բարև MARY-BAKERY, ուզում եմ պատվիրել:"
   },
+
   ru: {
     title: "MARY-BAKERY — Искусство сладости",
-    metaDescription: "MARY-BAKERY — торты, моти и десерты. Выбирайте и заказывайте через Instagram.",
+    metaDescription: "MARY-BAKERY — торты, моти и десерты. Заказывайте через Instagram.",
     skip: "Перейти к меню",
     navHome: "Главная",
     navMenu: "Меню",
@@ -486,11 +512,11 @@ const translations = {
     filterLabel: "Фильтр по категориям",
     noscript: "Чтобы увидеть меню, включите JavaScript.",
     addToCart: "В корзину",
-    aboutTitle: "Сладость как искусство",
-    aboutLead: "MARY-BAKERY началась с простого убеждения: десерт должен ощущаться как подарок, даже если вы покупаете его для себя.",
-    aboutText1: "Нам важен весь момент: мягкий первый кусочек, баланс вкуса, тонкая деталь сверху. Ничего кричащего, никакой спешки.",
-    aboutText2: "Будь то торт к празднику или маленькая коробочка моти в обычный вторник — мы хотим, чтобы день стал чуть особеннее.",
-    signature: "С любовью, Mary-Bakery",
+    aboutTitle: "Наша история ❤️",
+    aboutLead: "С самого детства я любила создавать что-то новое на кухне, особенно готовить торты и сладости. Это всегда было одним из моих любимых занятий. Когда у меня появилась мечта создать своё маленькое дело, мои мысли постоянно возвращались к тортам и сладкому миру.",
+    aboutText1: "Сначала я сомневалась, смогу ли совмещать любимое дело с заботой о детях и повседневными обязанностями. Сегодня я здесь: готовлю заказы иногда поздними ночами, а иногда — с малышом на руках. Потому что для меня это не просто работа. Это дело, которое я искренне люблю и в которое вкладываю своё сердце и душу.",
+    aboutText2: "Я верю, что именно смелость перед трудностями и умение не сдаваться помогают нам осуществлять мечты. Mary Sweet House — это не просто торты. Это история моей любви, трудолюбия, настойчивости и одной маленькой мечты. Я хочу, чтобы однажды мои дети с гордостью сказали: мама мечтала и сделала всё, чтобы воплотить свою мечту в жизнь.",
+    signature: "В каждом приготовленном мной торте есть частичка меня — моя любовь, моё время, мои старания и моя большая мечта. Спасибо всем, кто доверяет мне и становится частью моей истории. Это только начало… ❤️",
     aboutAlt: "На кухне MARY-BAKERY",
     contactTitle: "Напишите нам",
     contactText: "Заказы и вопросы — в Instagram Direct.",
@@ -518,7 +544,7 @@ const translations = {
     openInstagram: "Открыть Instagram",
     copying: "Копируем заказ…",
     copied: "Заказ скопирован. Вставьте его в Instagram Direct.",
-    copyFailed: "Не удалось скопировать автоматически. Удерживайте текст ниже, выделите всё и скопируйте.",
+    copyFailed: "Не удалось скопировать автоматически. Выделите текст ниже и скопируйте его.",
     copiedToast: "Заказ скопирован",
     added: "{name}: добавлено в корзину",
     addLabel: "Добавить в корзину: {name}",
@@ -528,17 +554,18 @@ const translations = {
     increase: "Увеличить: {name}",
     remove: "Удалить",
     removeLabel: "Удалить: {name}",
-    greeting: "Здравствуйте, MARY-BAKERY! Хочу заказать:",
+    greeting: "Здравствуйте, MARY-BAKERY! Хочу заказать:"
   },
+
   en: {
     title: "MARY-BAKERY — The Art of Sweetness",
-    metaDescription: "MARY-BAKERY — cakes, mochi and desserts. Choose your sweets and order through Instagram.",
+    metaDescription: "MARY-BAKERY — cakes, mochi and desserts. Order through Instagram.",
     skip: "Skip to menu",
     navHome: "Home",
     navMenu: "Menu",
     navAbout: "About",
     navContact: "Contact",
-    navLabel: "Main",
+    navLabel: "Main navigation",
     language: "Language",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -550,11 +577,11 @@ const translations = {
     filterLabel: "Filter by category",
     noscript: "Please enable JavaScript to see the menu.",
     addToCart: "Add to Cart",
-    aboutTitle: "Sweetness, treated as an art",
-    aboutLead: "MARY-BAKERY began with a simple belief: a dessert should feel like a gift, even when you buy it for yourself.",
-    aboutText1: "We care about the whole moment — the soft first bite, the balance of flavour, the quiet detail on top. Nothing loud, nothing rushed.",
-    aboutText2: "Whether it is a cake for a celebration or a little box of mochi for an ordinary Tuesday, we want it to make the day feel a bit more special.",
-    signature: "With love, Mary-Bakery",
+    aboutTitle: "Our Story ❤️",
+    aboutLead: "Since childhood, I have loved creating something new in the kitchen, especially making cakes and sweets. It has always been one of my favourite things to do. When the idea of starting my own little business came to life, my thoughts kept returning to cakes and the wonderful world of sweets.",
+    aboutText1: "At first, I wondered whether I could balance this dream with raising my children and managing everyday responsibilities. Today, I am here, preparing orders sometimes late at night and sometimes with my little one in my arms. Because this is more than just a job to me. It is something I truly love, something I put my heart and soul into.",
+    aboutText2: "I believe that facing difficulties with courage and never giving up are what bring us closer to our dreams. Mary Sweet House is not simply about cakes. It is a story of love, hard work, determination and one little dream. I hope that one day my children will proudly say: Mom had a dream, and she did everything she could to make it come true.",
+    signature: "Every cake I make carries a little piece of me — my love, my time, my effort and my biggest dream. Thank you to everyone who trusts me and becomes part of my story. This is only the beginning… ❤️",
     aboutAlt: "Inside the MARY-BAKERY kitchen",
     contactTitle: "Say hello",
     contactText: "Orders and questions are welcome in Instagram Direct.",
@@ -582,7 +609,7 @@ const translations = {
     openInstagram: "Open Instagram",
     copying: "Copying your order…",
     copied: "Your order is copied. Paste it into Instagram Direct.",
-    copyFailed: "Automatic copy did not work. Press and hold the order below, select all and copy it.",
+    copyFailed: "Automatic copy did not work. Select and copy the order below.",
     copiedToast: "Order copied",
     added: "{name} added to your cart",
     addLabel: "Add {name} to cart",
@@ -592,11 +619,11 @@ const translations = {
     increase: "Increase {name}",
     remove: "Remove",
     removeLabel: "Remove {name}",
-    greeting: "Hello MARY-BAKERY! I would like to order:",
+    greeting: "Hello MARY-BAKERY! I would like to order:"
   }
 };
 
-/* ---------- PART 2: WEBSITE LOGIC (no need to edit) ---------- */
+/* ---------- MAIN SETTINGS ---------- */
 
 const STORAGE_KEY = "mary-bakery-cart";
 const LANGUAGE_KEY = "mary-bakery-language";
@@ -604,60 +631,91 @@ const MAX_QTY = 99;
 
 const $ = (selector) => document.querySelector(selector);
 
-// Makes text safe to place inside HTML
 const escapeHtml = (text) =>
   String(text).replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c])
+  );
 
-const formatPrice = (value) =>
-  `${Number(value).toLocaleString(language === "en" ? "en-US" : "ru-RU")} ${currency}`;
-const findProduct = (id) => products.find((product) => product.id === id);
+let language = defaultLanguage;
+let activeCategory = "All";
 
-/* --- Language --- */
 function loadLanguage() {
   try {
     const saved = localStorage.getItem(LANGUAGE_KEY);
     if (Object.prototype.hasOwnProperty.call(translations, saved)) return saved;
-  } catch (error) {
-    // Storage is blocked: use the default language
-  }
+  } catch (error) {}
   return defaultLanguage;
 }
 
-let language = loadLanguage();
-let activeCategory = "All";
+language = loadLanguage();
 
-// Returns a website text and fills in {name}, {price}, {count}
+const local = (value) =>
+  value && typeof value === "object"
+    ? value[language] || value[defaultLanguage]
+    : value;
+
+const categoryName = (category) =>
+  local(categoryNames[category] || category);
+
+const formatPrice = (value) =>
+  `${Number(value).toLocaleString(language === "en" ? "en-US" : "ru-RU")} ${currency}`;
+
+const findProduct = (id) =>
+  products.find((product) => product.id === id);
+
 function t(key, values = {}) {
-  let text = translations[language][key];
+  let text = translations[language][key] || "";
   Object.entries(values).forEach(([name, value]) => {
     text = text.replace(`{${name}}`, () => value);
   });
   return text;
 }
 
-// Picks the right language from { hy, ru, en }. Plain text is returned as it is
-const local = (value) =>
-  value && typeof value === "object" ? value[language] || value[defaultLanguage] : value;
-
-const categoryName = (category) => local(categoryNames[category] || category);
+/* ---------- LANGUAGE ---------- */
 
 function applyLanguage() {
   document.documentElement.lang = language;
   document.title = t("title");
-  $('meta[name="description"]').content = t("metaDescription");
 
-  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  // data-i18n-html is only for our own texts above that contain <strong>
-  document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
-  document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
-  document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
-  document.querySelectorAll("[data-lang]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+  const meta = $('meta[name="description"]');
+  if (meta) meta.content = t("metaDescription");
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
   });
 
-  $("#burger").setAttribute("aria-label",
-    t($("#nav").classList.contains("open") ? "closeMenu" : "openMenu"));
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+
+  document.querySelectorAll("[data-i18n-label]").forEach((el) => {
+    el.setAttribute("aria-label", t(el.dataset.i18nLabel));
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    el.alt = t(el.dataset.i18nAlt);
+  });
+
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.lang === language)
+    );
+  });
+
+  const burger = $("#burger");
+  if (burger) {
+    burger.setAttribute(
+      "aria-label",
+      t($("#nav").classList.contains("open") ? "closeMenu" : "openMenu")
+    );
+  }
 
   renderFilters();
   renderProducts(activeCategory);
@@ -665,63 +723,62 @@ function applyLanguage() {
 }
 
 function setLanguage(value) {
+  if (!translations[value]) return;
   language = value;
-  try { localStorage.setItem(LANGUAGE_KEY, value); } catch (error) { /* not saved */ }
+
+  try {
+    localStorage.setItem(LANGUAGE_KEY, value);
+  } catch (error) {}
+
   applyLanguage();
 }
 
-/* --- Drawings shown when a photo is missing --- */
+/* ---------- IMAGE FALLBACKS ---------- */
+
 const artwork = {
   Cakes: '<svg viewBox="0 0 100 100"><path d="M18 82h64M24 82V52h52v30M24 62c6 7 11 7 17 0 6 7 12 7 18 0 6 7 11 7 17 0M36 52V38M50 52V34M64 52V38M50 30c-4-4-2-8 0-12 2 4 4 8 0 12Z"/></svg>',
   Mochi: '<svg viewBox="0 0 100 100"><path d="M14 74c0-20 12-30 26-30s26 10 26 30c-10 7-42 7-52 0ZM54 50c4-8 11-12 18-12 12 0 20 10 20 28-6 5-18 7-28 5"/><path d="M26 58c3-4 7-6 11-7"/></svg>',
   Desserts: '<svg viewBox="0 0 100 100"><path d="M26 42h48l-8 40H34l-8-40ZM24 42c0-10 10-12 14-10 1-10 23-10 24 0 5-2 14 0 14 10M50 24v-8M31 60h38"/></svg>'
 };
 
-/* --- Image fallback: a missing photo is removed so the drawing shows --- */
 function setupImageFallbacks(root) {
   root.querySelectorAll("img[data-fallback]").forEach((img) => {
     const remove = () => img.remove();
-    if (img.complete && img.naturalWidth === 0) remove();
-    else img.addEventListener("error", remove, { once: true });
+
+    if (img.complete && img.naturalWidth === 0) {
+      remove();
+    } else {
+      img.addEventListener("error", remove, { once: true });
+    }
   });
 }
 
-/* --- Cart data (only id and quantity are saved) --- */
-function loadCart() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (!Array.isArray(saved)) return [];
-    return saved.filter((item) =>
-      item && findProduct(item.id) && Number.isInteger(item.qty) && item.qty > 0);
-  } catch (error) {
-    return [];
-  }
-}
+/* ---------- FILTERS ---------- */
 
-function saveCart() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-  } catch (error) {
-    // Storage can be blocked (private mode). The cart still works until refresh.
-  }
-}
-
-let cart = loadCart();
-
-const cartTotal = () =>
-  cart.reduce((sum, item) => sum + findProduct(item.id).price * item.qty, 0);
-
-/* --- Menu and filters --- */
 function renderFilters() {
+  const filters = $("#filters");
+  if (!filters) return;
+
   const categories = ["All", ...new Set(products.map((p) => p.category))];
-  $("#filters").innerHTML = categories.map((category) => `
-    <button type="button" class="filter" data-category="${escapeHtml(category)}"
-      aria-pressed="${category === activeCategory}">${escapeHtml(categoryName(category))}</button>`).join("");
+
+  filters.innerHTML = categories.map((category) => `
+    <button type="button" class="filter"
+      data-category="${escapeHtml(category)}"
+      aria-pressed="${category === activeCategory}">
+      ${escapeHtml(categoryName(category))}
+    </button>
+  `).join("");
 }
+
+/* ---------- PRODUCT CARDS ---------- */
 
 function renderProducts(category = "All") {
   const grid = $("#productGrid");
-  const list = category === "All" ? products : products.filter((p) => p.category === category);
+  if (!grid) return;
+
+  const list = category === "All"
+    ? products
+    : products.filter((p) => p.category === category);
 
   grid.innerHTML = list.map((product, index) => `
     <article class="card" style="animation-delay:${index * 70}ms">
@@ -730,68 +787,150 @@ function renderProducts(category = "All") {
           ${artwork[product.category] || artwork.Desserts}
           <span>${escapeHtml(local(product.name))}</span>
         </div>
-        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(local(product.name))}" loading="lazy" data-fallback>
-        ${product.badge ? `<span class="badge">${escapeHtml(local(product.badge))}</span>` : ""}
+
+        <img
+          src="${escapeHtml(product.image)}"
+          alt="${escapeHtml(local(product.name))}"
+          loading="lazy"
+          data-fallback
+        >
+
+        ${product.badge
+          ? `<span class="badge">${escapeHtml(local(product.badge))}</span>`
+          : ""}
       </div>
+
       <div class="card-body">
-        <p class="card-category">${escapeHtml(categoryName(product.category))}</p>
+        <p class="card-category">
+          ${escapeHtml(categoryName(product.category))}
+        </p>
+
         <div class="card-title">
           <h3>${escapeHtml(local(product.name))}</h3>
-          <span class="price">${formatPrice(product.price)}</span>
+
+          <span class="price">
+            ${product.oldPrice
+              ? `<del class="old-price">${formatPrice(product.oldPrice)}</del>`
+              : ""}
+            <strong>${formatPrice(product.price)}</strong>
+          </span>
         </div>
-        <p class="card-description">${escapeHtml(local(product.description))}</p>
-        <button type="button" class="button button-outline button-full"
+
+        <p class="card-description">
+          ${escapeHtml(local(product.description))}
+        </p>
+
+        <button type="button"
+          class="button button-outline button-full"
           data-add="${escapeHtml(product.id)}"
-          aria-label="${escapeHtml(t("addLabel", { name: local(product.name) }))}">${t("addToCart")}</button>
+          aria-label="${escapeHtml(t("addLabel", { name: local(product.name) }))}">
+          ${t("addToCart")}
+        </button>
       </div>
-    </article>`).join("");
+    </article>
+  `).join("");
 
   setupImageFallbacks(grid);
 }
 
-/* --- Cart drawer content --- */
+/* ---------- CART ---------- */
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    if (!Array.isArray(saved)) return [];
+
+    return saved.filter((item) =>
+      item &&
+      findProduct(item.id) &&
+      Number.isInteger(item.qty) &&
+      item.qty > 0
+    );
+  } catch (error) {
+    return [];
+  }
+}
+
+let cart = loadCart();
+
+function saveCart() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  } catch (error) {}
+}
+
+const cartTotal = () =>
+  cart.reduce((sum, item) =>
+    sum + findProduct(item.id).price * item.qty, 0
+  );
+
 function renderCart() {
   const list = $("#cartItems");
+  if (!list) return;
 
   list.innerHTML = cart.map(({ id, qty }) => {
     const p = findProduct(id);
     const name = local(p.name);
     const label = (key) => escapeHtml(t(key, { name }));
+
     return `
       <li class="cart-item">
         <div class="thumb media">
-          <div class="fallback" aria-hidden="true">${artwork[p.category] || artwork.Desserts}</div>
+          <div class="fallback" aria-hidden="true">
+            ${artwork[p.category] || artwork.Desserts}
+          </div>
           <img src="${escapeHtml(p.image)}" alt="" data-fallback>
         </div>
+
         <div class="item-info">
           <h3>${escapeHtml(name)}</h3>
           <p>${t("each", { price: formatPrice(p.price) })}</p>
+
           <div class="qty">
-            <button type="button" data-action="decrease" data-id="${escapeHtml(id)}" aria-label="${label("decrease")}">−</button>
+            <button type="button" data-action="decrease"
+              data-id="${escapeHtml(id)}"
+              aria-label="${label("decrease")}">−</button>
+
             <span>${qty}</span>
-            <button type="button" data-action="increase" data-id="${escapeHtml(id)}" aria-label="${label("increase")}">+</button>
+
+            <button type="button" data-action="increase"
+              data-id="${escapeHtml(id)}"
+              aria-label="${label("increase")}">+</button>
           </div>
         </div>
+
         <div class="item-side">
           <strong>${formatPrice(p.price * qty)}</strong>
-          <button type="button" class="remove" data-action="remove" data-id="${escapeHtml(id)}" aria-label="${label("removeLabel")}">${t("remove")}</button>
+          <button type="button" class="remove"
+            data-action="remove"
+            data-id="${escapeHtml(id)}"
+            aria-label="${label("removeLabel")}">
+            ${t("remove")}
+          </button>
         </div>
-      </li>`;
+      </li>
+    `;
   }).join("");
 
   setupImageFallbacks(list);
 
   const count = cart.reduce((sum, item) => sum + item.qty, 0);
+
   $("#cartCount").textContent = count;
   $("#cartButton").setAttribute("aria-label", t("openCart", { count }));
   $("#subtotal").textContent = formatPrice(cartTotal());
   $("#total").textContent = formatPrice(cartTotal());
+
   $("#cartEmpty").hidden = count > 0;
   list.hidden = count === 0;
   $("#cartFoot").hidden = count === 0;
 }
 
 function changeCart(id, action) {
+  const product = findProduct(id);
+  if (!product) return;
+
   let item = cart.find((entry) => entry.id === id);
 
   if (action === "add" || action === "increase") {
@@ -804,89 +943,122 @@ function changeCart(id, action) {
   }
 
   cart = cart.filter((entry) => entry.qty > 0);
+
   saveCart();
   renderCart();
 }
 
-/* --- Opening and closing panels --- */
+/* ---------- PANELS ---------- */
+
 let lastFocus = null;
 
-// While a panel is open, the page behind it cannot be clicked or tabbed into
 function setPageInert(value) {
-  ["#header", "main", ".footer"].forEach((s) => { $(s).inert = value; });
+  ["#header", "main", ".footer"].forEach((selector) => {
+    const element = $(selector);
+    if (element) element.inert = value;
+  });
+
   document.body.classList.toggle("locked", value);
 }
 
 function openCart() {
   closeNav();
+
   lastFocus = document.activeElement;
   $("#cart").inert = false;
   $("#cart").classList.add("open");
   $("#overlay").classList.add("open");
+
   setPageInert(true);
   $("#cartClose").focus();
 }
 
 function closeCart() {
   if (!$("#cart").classList.contains("open")) return;
+
   $("#cart").classList.remove("open");
   $("#cart").inert = true;
   $("#overlay").classList.remove("open");
+
   setPageInert(false);
-  if (lastFocus) lastFocus.focus({ preventScroll: true });
+
+  if (lastFocus) {
+    lastFocus.focus({ preventScroll: true });
+  }
 }
 
 function closeNav() {
   $("#nav").classList.remove("open");
   $("#header").classList.remove("nav-open");
+
   $("#burger").setAttribute("aria-expanded", "false");
   $("#burger").setAttribute("aria-label", t("openMenu"));
+
   document.body.classList.remove("nav-locked");
 }
 
 function toggleNav() {
   const open = !$("#nav").classList.contains("open");
+
   if (!open) return closeNav();
+
   $("#nav").classList.add("open");
   $("#header").classList.add("nav-open");
+
   $("#burger").setAttribute("aria-expanded", "true");
   $("#burger").setAttribute("aria-label", t("closeMenu"));
+
   document.body.classList.add("nav-locked");
 }
 
-/* --- Instagram checkout --- */
+/* ---------- INSTAGRAM ORDER ---------- */
+
 function buildOrderText() {
   const lines = cart.map(({ id, qty }, index) => {
     const p = findProduct(id);
+
     return `${index + 1}. ${local(p.name)}\n   ${qty} × ${formatPrice(p.price)} = ${formatPrice(p.price * qty)}`;
   });
+
   return `${t("greeting")}\n\n${lines.join("\n")}\n\n${t("total")}: ${formatPrice(cartTotal())}`;
 }
 
-// Copies with a hidden text box. It works instantly, inside the click itself
 function copyWithSelection(text) {
   const previous = document.activeElement;
   const area = document.createElement("textarea");
+
   area.value = text;
   area.setAttribute("readonly", "");
   area.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+
   document.body.appendChild(area);
   area.focus({ preventScroll: true });
   area.select();
   area.setSelectionRange(0, text.length);
+
   let success = false;
-  try { success = document.execCommand("copy"); } catch (error) { success = false; }
+
+  try {
+    success = document.execCommand("copy");
+  } catch (error) {
+    success = false;
+  }
+
   area.remove();
+
   if (previous) previous.focus({ preventScroll: true });
+
   return success;
 }
 
-// Try the instant method first (before Instagram takes the focus), then the modern one
 function copyText(text) {
   if (copyWithSelection(text)) return Promise.resolve(true);
+
   if (navigator.clipboard) {
-    return navigator.clipboard.writeText(text).then(() => true, () => false);
+    return navigator.clipboard.writeText(text)
+      .then(() => true, () => false);
   }
+
   return Promise.resolve(false);
 }
 
@@ -897,42 +1069,58 @@ function showCopyResult(success) {
 
 function checkout() {
   if (!cart.length) return;
+
   const text = buildOrderText();
   $("#orderText").value = text;
 
-  // Both calls happen directly inside the click, so the browser allows them
   const copying = copyText(text);
+
   window.open(instagramUrl, "_blank", "noopener,noreferrer");
 
   closeCart();
+
   lastFocus = $("#cartButton");
   setPageInert(true);
+
   $("#modalStatus").textContent = t("copying");
   $("#orderModal").hidden = false;
   $("#modalClose").focus();
+
   copying.then(showCopyResult);
 }
 
 function closeModal() {
   if ($("#orderModal").hidden) return;
+
   $("#orderModal").hidden = true;
   setPageInert(false);
-  if (lastFocus) lastFocus.focus({ preventScroll: true });
+
+  if (lastFocus) {
+    lastFocus.focus({ preventScroll: true });
+  }
 }
 
-/* --- Small message at the bottom of the screen --- */
+/* ---------- TOAST ---------- */
+
 let toastTimer;
+
 function showToast(message) {
   const toast = $("#toast");
   toast.textContent = message;
   toast.classList.add("show");
+
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2200);
 }
 
-/* --- Gentle fade-in while scrolling --- */
+/* ---------- REVEAL ANIMATION ---------- */
+
 function setupReveal() {
   if (!("IntersectionObserver" in window)) return;
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -948,39 +1136,55 @@ function setupReveal() {
   });
 }
 
-/* --- Start --- */
+/* ---------- START WEBSITE ---------- */
+
 function init() {
   applyLanguage();
   setupImageFallbacks(document);
   setupReveal();
 
   $("#year").textContent = new Date().getFullYear();
-  document.querySelectorAll(".instagram-link").forEach((link) => { link.href = instagramUrl; });
+
+  document.querySelectorAll(".instagram-link").forEach((link) => {
+    link.href = instagramUrl;
+  });
 
   $("#filters").addEventListener("click", (event) => {
     const button = event.target.closest(".filter");
     if (!button) return;
+
     activeCategory = button.dataset.category;
-    document.querySelectorAll(".filter").forEach((f) =>
-      f.setAttribute("aria-pressed", String(f === button)));
+
+    document.querySelectorAll(".filter").forEach((filter) => {
+      filter.setAttribute("aria-pressed", String(filter === button));
+    });
+
     renderProducts(activeCategory);
   });
 
   $("#productGrid").addEventListener("click", (event) => {
     const button = event.target.closest("[data-add]");
     if (!button) return;
-    changeCart(button.dataset.add, "add");
-    showToast(t("added", { name: local(findProduct(button.dataset.add).name) }));
+
+    const id = button.dataset.add;
+    changeCart(id, "add");
+
+    showToast(t("added", {
+      name: local(findProduct(id).name)
+    }));
   });
 
   $("#cartItems").addEventListener("click", (event) => {
     const button = event.target.closest("[data-action]");
     if (!button) return;
+
     const { id, action } = button.dataset;
+
     changeCart(id, action);
-    // Keep keyboard focus inside the cart after the list is redrawn
+
     const again = [...document.querySelectorAll("#cartItems [data-action]")]
       .find((b) => b.dataset.id === id && b.dataset.action === action);
+
     (again || $("#cartClose")).focus();
   });
 
@@ -992,45 +1196,61 @@ function init() {
   $("#cartButton").addEventListener("click", openCart);
   $("#cartClose").addEventListener("click", closeCart);
   $("#overlay").addEventListener("click", closeCart);
+
   $("#browseButton").addEventListener("click", () => {
     closeCart();
     $("#menu").scrollIntoView();
   });
 
   $("#checkoutButton").addEventListener("click", checkout);
+
   $("#copyAgain").addEventListener("click", () => {
     copyText($("#orderText").value).then((success) => {
       showCopyResult(success);
       if (success) showToast(t("copiedToast"));
     });
   });
+
   $("#modalClose").addEventListener("click", closeModal);
+
   $("#orderModal").addEventListener("click", (event) => {
     if (event.target === $("#orderModal")) closeModal();
   });
 
   $("#burger").addEventListener("click", toggleNav);
+
   $("#nav").addEventListener("click", (event) => {
     if (event.target.closest("a")) closeNav();
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+
     closeModal();
     closeCart();
     closeNav();
   });
 
-  const onScroll = () => $("#header").classList.toggle("scrolled", window.scrollY > 40);
+  const onScroll = () => {
+    $("#header").classList.toggle("scrolled", window.scrollY > 40);
+  };
+
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  window.matchMedia("(min-width: 821px)").addEventListener("change", closeNav);
+  window.matchMedia("(min-width: 821px)")
+    .addEventListener("change", closeNav);
 
-  // Keep the cart the same if the site is open in two tabs
   window.addEventListener("storage", (event) => {
-    if (event.key === STORAGE_KEY) { cart = loadCart(); renderCart(); }
-    if (event.key === LANGUAGE_KEY) { language = loadLanguage(); applyLanguage(); }
+    if (event.key === STORAGE_KEY) {
+      cart = loadCart();
+      renderCart();
+    }
+
+    if (event.key === LANGUAGE_KEY) {
+      language = loadLanguage();
+      applyLanguage();
+    }
   });
 }
 
