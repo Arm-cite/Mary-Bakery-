@@ -628,6 +628,24 @@ section {
   flex: 1;
 }
 
+/* Remove rounded product image background */
+
+.product-track .card-media {
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.product-track .card-media img {
+  border-radius: 0 !important;
+  background: transparent !important;
+  object-fit: contain;
+  padding: 0;
+}
+
+.product-track .card-media .fallback {
+  border-radius: 0 !important;
+}
+
 /* =========================================================
    PRODUCT GROUPS
    ========================================================= */
