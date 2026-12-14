@@ -26,7 +26,7 @@ const cakes = [
       en: "A small, elegant cake made with love."
     },
     price: 5000,
-    image: "images/mini-bento.jpg",
+    image: "images/moos.png",
     badge: {
       hy: "Նորույթ",
       ru: "Новинка",
@@ -47,7 +47,7 @@ const cakes = [
       en: "A delicate and unique Mochi Cake with 8 pieces."
     },
     price: 12000,
-    image: "images/mochi-cake.jpg",
+    image: "images/mochi-cake.svg",
     badge: {
       hy: "Հատուկ առաջարկ",
       ru: "Особое предложение",
