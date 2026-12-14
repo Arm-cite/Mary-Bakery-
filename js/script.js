@@ -1,6 +1,6 @@
 /* =========================================================
    MARY-BAKERY — script.js
-   You only need to edit PART 1 (settings and products).
+   Edit PART 1 (settings and products) and the website texts below it.
    ========================================================= */
 
 /* ---------- PART 1: EDIT THESE ---------- */
@@ -22,81 +22,290 @@ const currency = "֏";
 const products = [
   {
     id: "chocolate-cake",
-    name: "Velvet Chocolate Cake",
+    name: { hy: "Թավշյա շոկոլադե տորթ", ru: "Бархатный шоколадный торт", en: "Velvet Chocolate Cake" },
     category: "Cakes",
-    description: "Deep cocoa sponge layered with silky dark chocolate cream.",
+    description: { hy: "Կակաոյով հագեցած բիսկվիթ և մետաքսե մուգ շոկոլադի կրեմ։", ru: "Насыщенный какао-бисквит с шёлковым кремом из тёмного шоколада.", en: "Deep cocoa sponge layered with silky dark chocolate cream." },
     price: 18000,
     image: "images/chocolate.jpg",
-    badge: "Signature"
+    badge: { hy: "Ֆիրմային", ru: "Фирменный", en: "Signature" }
   },
   {
     id: "cherry-cake",
-    name: "Dark Cherry Cake",
+    name: { hy: "Մուգ բալով տորթ", ru: "Торт с тёмной вишней", en: "Dark Cherry Cake" },
     category: "Cakes",
-    description: "Chocolate layers, cherry compote and light vanilla cream.",
+    description: { hy: "Շոկոլադե շերտեր, բալի կոմպոտ և թեթև վանիլային կրեմ։", ru: "Шоколадные коржи, вишнёвое компоте и лёгкий ванильный крем.", en: "Chocolate layers, cherry compote and light vanilla cream." },
     price: 19000,
     image: "images/cherry.jpg",
     badge: ""
   },
   {
     id: "vanilla-cake",
-    name: "Vanilla Cloud Cake",
+    name: { hy: "Վանիլային ամպ տորթ", ru: "Торт «Ванильное облако»", en: "Vanilla Cloud Cake" },
     category: "Cakes",
-    description: "Airy vanilla sponge with soft mascarpone frosting.",
+    description: { hy: "Օդային վանիլային բիսկվիթ և նուրբ մասկարպոնեի կրեմ։", ru: "Воздушный ванильный бисквит с нежным кремом из маскарпоне.", en: "Airy vanilla sponge with soft mascarpone frosting." },
     price: 16000,
     image: "images/vanilla.jpg",
     badge: ""
   },
   {
     id: "mochi-box",
-    name: "Mochi Selection Box",
+    name: { hy: "Մոչիի հավաքածու", ru: "Набор моти", en: "Mochi Selection Box" },
     category: "Mochi",
-    description: "Six soft mochi in assorted flavours, ready for gifting.",
+    description: { hy: "Վեց փափուկ մոչի տարբեր համերով՝ պատրաստ նվիրելու։", ru: "Шесть нежных моти с разными вкусами — готовый подарок.", en: "Six soft mochi in assorted flavours, ready for gifting." },
     price: 5400,
     image: "images/mochi.jpg",
-    badge: "Gift"
+    badge: { hy: "Նվեր", ru: "Подарок", en: "Gift" }
   },
   {
     id: "strawberry-mochi",
-    name: "Strawberry Mochi",
+    name: { hy: "Ելակով մոչի", ru: "Моти с клубникой", en: "Strawberry Mochi" },
     category: "Mochi",
-    description: "Tender rice dough around cream and fresh strawberry.",
+    description: { hy: "Նուրբ բրնձի խմոր, կրեմ և թարմ ելակ։", ru: "Нежное рисовое тесто, крем и свежая клубника.", en: "Tender rice dough around cream and fresh strawberry." },
     price: 1100,
     image: "images/strawberry.jpg",
     badge: ""
   },
   {
     id: "matcha-mochi",
-    name: "Matcha Mochi",
+    name: { hy: "Մաչայով մոչի", ru: "Моти матча", en: "Matcha Mochi" },
     category: "Mochi",
-    description: "Delicate green tea cream in a pillowy mochi shell.",
+    description: { hy: "Կանաչ թեյի նուրբ կրեմ՝ փափուկ մոչիի մեջ։", ru: "Деликатный крем из зелёного чая в мягкой оболочке моти.", en: "Delicate green tea cream in a pillowy mochi shell." },
     price: 1000,
     image: "images/matcha.jpg",
-    badge: "New"
+    badge: { hy: "Նոր", ru: "Новинка", en: "New" }
   },
   {
     id: "raspberry-tart",
-    name: "Raspberry Tart",
+    name: { hy: "Ազնվամորիով տարտ", ru: "Тарт с малиной", en: "Raspberry Tart" },
     category: "Desserts",
-    description: "Buttery pastry, vanilla custard and bright raspberries.",
+    description: { hy: "Կարագային խմոր, վանիլային կրեմ և հյութեղ ազնվամորի։", ru: "Песочное тесто, ванильный крем и яркая малина.", en: "Buttery pastry, vanilla custard and bright raspberries." },
     price: 2400,
     image: "images/raspberry.jpg",
     badge: ""
   },
   {
     id: "caramel-dessert",
-    name: "Salted Caramel Cup",
+    name: { hy: "Աղի կարամելով դեսերտ", ru: "Десерт с солёной карамелью", en: "Salted Caramel Cup" },
     category: "Desserts",
-    description: "Layers of cream, biscuit crumb and salted caramel.",
+    description: { hy: "Կրեմի, թխվածքաբլիթի փշրանքի և աղի կարամելի շերտեր։", ru: "Слои крема, бисквитной крошки и солёной карамели.", en: "Layers of cream, biscuit crumb and salted caramel." },
     price: 2200,
     image: "images/caramel.jpg",
     badge: ""
   }
 ];
 
+/* ---------- WEBSITE TEXTS in 3 languages ---------- */
+
+// "hy" = Armenian, "ru" = Russian, "en" = English
+const defaultLanguage = "hy";
+
+// Names of the categories in each language
+const categoryNames = {
+  All: { hy: "Բոլորը", ru: "Все", en: "All" },
+  Cakes: { hy: "Տորթեր", ru: "Торты", en: "Cakes" },
+  Mochi: { hy: "Մոչի", ru: "Моти", en: "Mochi" },
+  Desserts: { hy: "Դեսերտներ", ru: "Десерты", en: "Desserts" }
+};
+
+const translations = {
+  hy: {
+    title: "MARY-BAKERY — Քաղցրության արվեստը",
+    metaDescription: "MARY-BAKERY — տորթեր, մոչի և դեսերտներ։ Ընտրեք և պատվիրեք Instagram-ով։",
+    skip: "Անցնել մենյուին",
+    navHome: "Գլխավոր",
+    navMenu: "Մենյու",
+    navAbout: "Մեր մասին",
+    navContact: "Կապ",
+    navLabel: "Գլխավոր ընտրացանկ",
+    language: "Լեզու",
+    openMenu: "Բացել ընտրացանկը",
+    closeMenu: "Փակել ընտրացանկը",
+    tagline: "Քաղցրության արվեստը",
+    heroText: "Տորթեր, մոչի և դեսերտներ այն պահերի համար, որոնք արժե վայելել առանց շտապելու։",
+    shopNow: "Գնել հիմա",
+    menuTitle: "Մեր մենյուն",
+    menuText: "Ընտրեք ձեր սիրելի քաղցրավենիքը, ավելացրեք զամբյուղ և ուղարկեք պատվերը մեզ Instagram-ով։",
+    filterLabel: "Ֆիլտրել ըստ տեսակի",
+    noscript: "Մենյուն տեսնելու համար միացրեք JavaScript-ը։",
+    addToCart: "Ավելացնել զամբյուղ",
+    aboutTitle: "Քաղցրությունը՝ որպես արվեստ",
+    aboutLead: "MARY-BAKERY-ն սկսվեց մի պարզ համոզմունքից․ դեսերտը պետք է նվերի զգացողություն տա, նույնիսկ երբ այն գնում եք ձեզ համար։",
+    aboutText1: "Մեզ համար կարևոր է ամբողջ պահը՝ առաջին փափուկ պատառը, համերի հավասարակշռությունը և վերևի նուրբ դետալը։ Ոչ մի ավելորդ բան, ոչ մի շտապողականություն։",
+    aboutText2: "Լինի դա տոնական տորթ, թե մոչիի փոքրիկ տուփ սովորական երեքշաբթի օրվա համար, ուզում ենք, որ այն ձեր օրը մի փոքր ավելի առանձնահատուկ դարձնի։",
+    signature: "Սիրով՝ Mary-Bakery",
+    aboutAlt: "MARY-BAKERY-ի խոհանոցում",
+    contactTitle: "Գրեք մեզ",
+    contactText: "Պատվերների և հարցերի համար գրեք մեզ Instagram Direct։",
+    howTitle: "Ինչպես պատվիրել",
+    howText: "Լցրեք զամբյուղը, պատճենեք պատվերը և տեղադրեք այն մեր Direct-ում։",
+    detailsTitle: "Մանրամասներ",
+    detailsText: "Առկայությունը, օրը, ստանալու կամ առաքման եղանակը և վճարումը հաստատում ենք նամակագրությամբ։",
+    visit: "Այցելել Instagram",
+    cartTitle: "Ձեր զամբյուղը",
+    closeCart: "Փակել զամբյուղը",
+    emptyTitle: "Զամբյուղը դատարկ է",
+    emptyText: "Ավելացրեք որևէ քաղցր բան մեր մենյուից։",
+    browse: "Դիտել մենյուն",
+    subtotal: "Ենթագումար",
+    total: "Ընդամենը",
+    cartNote: "Առաքումը, եթե անհրաժեշտ է, պայմանավորվում ենք Direct-ում, և այն ներառված չէ գումարի մեջ։",
+    checkout: "Պատվիրել Instagram-ով",
+    modalTitle: "Մնաց վերջին քայլը",
+    close: "Փակել",
+    step1: "Բացեք մեր Instagram-ի էջը և սեղմեք <strong>Message</strong>։",
+    step2: "<strong>Տեղադրեք</strong> (Paste) պատվերը նամակի դաշտում։",
+    step3: "Սեղմեք <strong>Send</strong>։ Մինչ այդ պատվերն ուղարկված չէ։",
+    yourOrder: "Ձեր պատվերը",
+    copyOrder: "Պատճենել պատվերը",
+    openInstagram: "Բացել Instagram-ը",
+    copying: "Պատվերը պատճենվում է…",
+    copied: "Պատվերը պատճենվել է։ Տեղադրեք այն Instagram Direct-ում։",
+    copyFailed: "Ավտոմատ պատճենումը չստացվեց։ Սեղմած պահեք ներքևի տեքստը, ընտրեք ամբողջը և պատճենեք։",
+    copiedToast: "Պատվերը պատճենվեց",
+    added: "{name}՝ ավելացվեց զամբյուղ",
+    addLabel: "Ավելացնել զամբյուղ՝ {name}",
+    openCart: "Բացել զամբյուղը, ապրանքներ՝ {count}",
+    each: "Հատը՝ {price}",
+    decrease: "Պակասեցնել՝ {name}",
+    increase: "Ավելացնել՝ {name}",
+    remove: "Հեռացնել",
+    removeLabel: "Հեռացնել՝ {name}",
+    greeting: "Բարև MARY-BAKERY, ուզում եմ պատվիրել՝",
+  },
+  ru: {
+    title: "MARY-BAKERY — Искусство сладости",
+    metaDescription: "MARY-BAKERY — торты, моти и десерты. Выбирайте и заказывайте через Instagram.",
+    skip: "Перейти к меню",
+    navHome: "Главная",
+    navMenu: "Меню",
+    navAbout: "О нас",
+    navContact: "Контакты",
+    navLabel: "Основная навигация",
+    language: "Язык",
+    openMenu: "Открыть меню",
+    closeMenu: "Закрыть меню",
+    tagline: "Искусство сладости",
+    heroText: "Торты, моти и десерты для мгновений, которыми хочется насладиться не спеша.",
+    shopNow: "Заказать",
+    menuTitle: "Наше меню",
+    menuText: "Выберите любимые сладости, добавьте их в корзину и отправьте заказ нам в Instagram.",
+    filterLabel: "Фильтр по категориям",
+    noscript: "Чтобы увидеть меню, включите JavaScript.",
+    addToCart: "В корзину",
+    aboutTitle: "Сладость как искусство",
+    aboutLead: "MARY-BAKERY началась с простого убеждения: десерт должен ощущаться как подарок, даже если вы покупаете его для себя.",
+    aboutText1: "Нам важен весь момент: мягкий первый кусочек, баланс вкуса, тонкая деталь сверху. Ничего кричащего, никакой спешки.",
+    aboutText2: "Будь то торт к празднику или маленькая коробочка моти в обычный вторник — мы хотим, чтобы день стал чуть особеннее.",
+    signature: "С любовью, Mary-Bakery",
+    aboutAlt: "На кухне MARY-BAKERY",
+    contactTitle: "Напишите нам",
+    contactText: "Заказы и вопросы — в Instagram Direct.",
+    howTitle: "Как заказать",
+    howText: "Соберите корзину, скопируйте заказ и вставьте его в наш Direct.",
+    detailsTitle: "Детали",
+    detailsText: "Наличие, дату, самовывоз или доставку и оплату подтверждаем в переписке.",
+    visit: "Наш Instagram",
+    cartTitle: "Ваша корзина",
+    closeCart: "Закрыть корзину",
+    emptyTitle: "Корзина пока пуста",
+    emptyText: "Добавьте что-нибудь сладкое из меню.",
+    browse: "Смотреть меню",
+    subtotal: "Сумма",
+    total: "Итого",
+    cartNote: "Доставка, если нужна, обсуждается в Direct и не входит в сумму.",
+    checkout: "Заказать в Instagram",
+    modalTitle: "Остался последний шаг",
+    close: "Закрыть",
+    step1: "Откройте наш профиль Instagram и нажмите <strong>Message</strong>.",
+    step2: "<strong>Вставьте</strong> заказ в чат.",
+    step3: "Нажмите <strong>Send</strong>. Пока вы этого не сделаете, заказ не отправлен.",
+    yourOrder: "Ваш заказ",
+    copyOrder: "Скопировать заказ",
+    openInstagram: "Открыть Instagram",
+    copying: "Копируем заказ…",
+    copied: "Заказ скопирован. Вставьте его в Instagram Direct.",
+    copyFailed: "Не удалось скопировать автоматически. Удерживайте текст ниже, выделите всё и скопируйте.",
+    copiedToast: "Заказ скопирован",
+    added: "{name}: добавлено в корзину",
+    addLabel: "Добавить в корзину: {name}",
+    openCart: "Открыть корзину, товаров: {count}",
+    each: "{price} за шт.",
+    decrease: "Уменьшить: {name}",
+    increase: "Увеличить: {name}",
+    remove: "Удалить",
+    removeLabel: "Удалить: {name}",
+    greeting: "Здравствуйте, MARY-BAKERY! Хочу заказать:",
+  },
+  en: {
+    title: "MARY-BAKERY — The Art of Sweetness",
+    metaDescription: "MARY-BAKERY — cakes, mochi and desserts. Choose your sweets and order through Instagram.",
+    skip: "Skip to menu",
+    navHome: "Home",
+    navMenu: "Menu",
+    navAbout: "About",
+    navContact: "Contact",
+    navLabel: "Main",
+    language: "Language",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    tagline: "The Art of Sweetness",
+    heroText: "Cakes, mochi and desserts for the moments worth slowing down for.",
+    shopNow: "Shop Now",
+    menuTitle: "The Menu",
+    menuText: "Choose your favourites, add them to your cart and send your order to us on Instagram.",
+    filterLabel: "Filter by category",
+    noscript: "Please enable JavaScript to see the menu.",
+    addToCart: "Add to Cart",
+    aboutTitle: "Sweetness, treated as an art",
+    aboutLead: "MARY-BAKERY began with a simple belief: a dessert should feel like a gift, even when you buy it for yourself.",
+    aboutText1: "We care about the whole moment — the soft first bite, the balance of flavour, the quiet detail on top. Nothing loud, nothing rushed.",
+    aboutText2: "Whether it is a cake for a celebration or a little box of mochi for an ordinary Tuesday, we want it to make the day feel a bit more special.",
+    signature: "With love, Mary-Bakery",
+    aboutAlt: "Inside the MARY-BAKERY kitchen",
+    contactTitle: "Say hello",
+    contactText: "Orders and questions are welcome in Instagram Direct.",
+    howTitle: "How to order",
+    howText: "Fill your cart, copy the order and paste it into our Direct.",
+    detailsTitle: "Details",
+    detailsText: "We confirm availability, date, pickup or delivery and payment in chat.",
+    visit: "Visit our Instagram",
+    cartTitle: "Your Cart",
+    closeCart: "Close cart",
+    emptyTitle: "Your cart is waiting",
+    emptyText: "Add something sweet from the menu.",
+    browse: "Browse the menu",
+    subtotal: "Subtotal",
+    total: "Total",
+    cartNote: "Delivery, if needed, is agreed in Direct and is not included.",
+    checkout: "Order via Instagram",
+    modalTitle: "One last step",
+    close: "Close",
+    step1: "Open our Instagram profile and tap <strong>Message</strong>.",
+    step2: "<strong>Paste</strong> your order into the chat.",
+    step3: "Press <strong>Send</strong>. Your order is not sent until you do.",
+    yourOrder: "Your order",
+    copyOrder: "Copy order",
+    openInstagram: "Open Instagram",
+    copying: "Copying your order…",
+    copied: "Your order is copied. Paste it into Instagram Direct.",
+    copyFailed: "Automatic copy did not work. Press and hold the order below, select all and copy it.",
+    copiedToast: "Order copied",
+    added: "{name} added to your cart",
+    addLabel: "Add {name} to cart",
+    openCart: "Open cart, {count} items",
+    each: "{price} each",
+    decrease: "Decrease {name}",
+    increase: "Increase {name}",
+    remove: "Remove",
+    removeLabel: "Remove {name}",
+    greeting: "Hello MARY-BAKERY! I would like to order:",
+  }
+};
+
 /* ---------- PART 2: WEBSITE LOGIC (no need to edit) ---------- */
 
 const STORAGE_KEY = "mary-bakery-cart";
+const LANGUAGE_KEY = "mary-bakery-language";
 const MAX_QTY = 99;
 
 const $ = (selector) => document.querySelector(selector);
@@ -106,8 +315,66 @@ const escapeHtml = (text) =>
   String(text).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const formatPrice = (value) => `${Number(value).toLocaleString("en-US")} ${currency}`;
+const formatPrice = (value) =>
+  `${Number(value).toLocaleString(language === "en" ? "en-US" : "ru-RU")} ${currency}`;
 const findProduct = (id) => products.find((product) => product.id === id);
+
+/* --- Language --- */
+function loadLanguage() {
+  try {
+    const saved = localStorage.getItem(LANGUAGE_KEY);
+    if (Object.prototype.hasOwnProperty.call(translations, saved)) return saved;
+  } catch (error) {
+    // Storage is blocked: use the default language
+  }
+  return defaultLanguage;
+}
+
+let language = loadLanguage();
+let activeCategory = "All";
+
+// Returns a website text and fills in {name}, {price}, {count}
+function t(key, values = {}) {
+  let text = translations[language][key];
+  Object.entries(values).forEach(([name, value]) => {
+    text = text.replace(`{${name}}`, () => value);
+  });
+  return text;
+}
+
+// Picks the right language from { hy, ru, en }. Plain text is returned as it is
+const local = (value) =>
+  value && typeof value === "object" ? value[language] || value[defaultLanguage] : value;
+
+const categoryName = (category) => local(categoryNames[category] || category);
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.title = t("title");
+  $('meta[name="description"]').content = t("metaDescription");
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  // data-i18n-html is only for our own texts above that contain <strong>
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+  });
+
+  $("#burger").setAttribute("aria-label",
+    t($("#nav").classList.contains("open") ? "closeMenu" : "openMenu"));
+
+  renderFilters();
+  renderProducts(activeCategory);
+  renderCart();
+}
+
+function setLanguage(value) {
+  language = value;
+  try { localStorage.setItem(LANGUAGE_KEY, value); } catch (error) { /* not saved */ }
+  applyLanguage();
+}
 
 /* --- Drawings shown when a photo is missing --- */
 const artwork = {
@@ -153,9 +420,9 @@ const cartTotal = () =>
 /* --- Menu and filters --- */
 function renderFilters() {
   const categories = ["All", ...new Set(products.map((p) => p.category))];
-  $("#filters").innerHTML = categories.map((category, index) => `
+  $("#filters").innerHTML = categories.map((category) => `
     <button type="button" class="filter" data-category="${escapeHtml(category)}"
-      aria-pressed="${index === 0}">${escapeHtml(category)}</button>`).join("");
+      aria-pressed="${category === activeCategory}">${escapeHtml(categoryName(category))}</button>`).join("");
 }
 
 function renderProducts(category = "All") {
@@ -167,21 +434,21 @@ function renderProducts(category = "All") {
       <div class="card-media media">
         <div class="fallback" aria-hidden="true">
           ${artwork[product.category] || artwork.Desserts}
-          <span>${escapeHtml(product.name)}</span>
+          <span>${escapeHtml(local(product.name))}</span>
         </div>
-        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" data-fallback>
-        ${product.badge ? `<span class="badge">${escapeHtml(product.badge)}</span>` : ""}
+        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(local(product.name))}" loading="lazy" data-fallback>
+        ${product.badge ? `<span class="badge">${escapeHtml(local(product.badge))}</span>` : ""}
       </div>
       <div class="card-body">
-        <p class="card-category">${escapeHtml(product.category)}</p>
+        <p class="card-category">${escapeHtml(categoryName(product.category))}</p>
         <div class="card-title">
-          <h3>${escapeHtml(product.name)}</h3>
+          <h3>${escapeHtml(local(product.name))}</h3>
           <span class="price">${formatPrice(product.price)}</span>
         </div>
-        <p class="card-description">${escapeHtml(product.description)}</p>
+        <p class="card-description">${escapeHtml(local(product.description))}</p>
         <button type="button" class="button button-outline button-full"
           data-add="${escapeHtml(product.id)}"
-          aria-label="Add ${escapeHtml(product.name)} to cart">Add to Cart</button>
+          aria-label="${escapeHtml(t("addLabel", { name: local(product.name) }))}">${t("addToCart")}</button>
       </div>
     </article>`).join("");
 
@@ -194,7 +461,8 @@ function renderCart() {
 
   list.innerHTML = cart.map(({ id, qty }) => {
     const p = findProduct(id);
-    const name = escapeHtml(p.name);
+    const name = local(p.name);
+    const label = (key) => escapeHtml(t(key, { name }));
     return `
       <li class="cart-item">
         <div class="thumb media">
@@ -202,17 +470,17 @@ function renderCart() {
           <img src="${escapeHtml(p.image)}" alt="" data-fallback>
         </div>
         <div class="item-info">
-          <h3>${name}</h3>
-          <p>${formatPrice(p.price)} each</p>
+          <h3>${escapeHtml(name)}</h3>
+          <p>${t("each", { price: formatPrice(p.price) })}</p>
           <div class="qty">
-            <button type="button" data-action="decrease" data-id="${escapeHtml(id)}" aria-label="Decrease ${name}">−</button>
+            <button type="button" data-action="decrease" data-id="${escapeHtml(id)}" aria-label="${label("decrease")}">−</button>
             <span>${qty}</span>
-            <button type="button" data-action="increase" data-id="${escapeHtml(id)}" aria-label="Increase ${name}">+</button>
+            <button type="button" data-action="increase" data-id="${escapeHtml(id)}" aria-label="${label("increase")}">+</button>
           </div>
         </div>
         <div class="item-side">
           <strong>${formatPrice(p.price * qty)}</strong>
-          <button type="button" class="remove" data-action="remove" data-id="${escapeHtml(id)}" aria-label="Remove ${name}">Remove</button>
+          <button type="button" class="remove" data-action="remove" data-id="${escapeHtml(id)}" aria-label="${label("removeLabel")}">${t("remove")}</button>
         </div>
       </li>`;
   }).join("");
@@ -221,7 +489,7 @@ function renderCart() {
 
   const count = cart.reduce((sum, item) => sum + item.qty, 0);
   $("#cartCount").textContent = count;
-  $("#cartButton").setAttribute("aria-label", `Open cart, ${count} items`);
+  $("#cartButton").setAttribute("aria-label", t("openCart", { count }));
   $("#subtotal").textContent = formatPrice(cartTotal());
   $("#total").textContent = formatPrice(cartTotal());
   $("#cartEmpty").hidden = count > 0;
@@ -278,7 +546,7 @@ function closeNav() {
   $("#nav").classList.remove("open");
   $("#header").classList.remove("nav-open");
   $("#burger").setAttribute("aria-expanded", "false");
-  $("#burger").setAttribute("aria-label", "Open menu");
+  $("#burger").setAttribute("aria-label", t("openMenu"));
   document.body.classList.remove("nav-locked");
 }
 
@@ -288,7 +556,7 @@ function toggleNav() {
   $("#nav").classList.add("open");
   $("#header").classList.add("nav-open");
   $("#burger").setAttribute("aria-expanded", "true");
-  $("#burger").setAttribute("aria-label", "Close menu");
+  $("#burger").setAttribute("aria-label", t("closeMenu"));
   document.body.classList.add("nav-locked");
 }
 
@@ -296,9 +564,9 @@ function toggleNav() {
 function buildOrderText() {
   const lines = cart.map(({ id, qty }, index) => {
     const p = findProduct(id);
-    return `${index + 1}. ${p.name}\n   ${qty} × ${formatPrice(p.price)} = ${formatPrice(p.price * qty)}`;
+    return `${index + 1}. ${local(p.name)}\n   ${qty} × ${formatPrice(p.price)} = ${formatPrice(p.price * qty)}`;
   });
-  return `Hello MARY-BAKERY! I would like to order:\n\n${lines.join("\n")}\n\nTotal: ${formatPrice(cartTotal())}`;
+  return `${t("greeting")}\n\n${lines.join("\n")}\n\n${t("total")}: ${formatPrice(cartTotal())}`;
 }
 
 // Copies with a hidden text box. It works instantly, inside the click itself
@@ -329,9 +597,7 @@ function copyText(text) {
 }
 
 function showCopyResult(success) {
-  $("#modalStatus").textContent = success
-    ? "Your order is copied. Paste it into Instagram Direct."
-    : "Automatic copy did not work. Press and hold the order below, select all and copy it.";
+  $("#modalStatus").textContent = t(success ? "copied" : "copyFailed");
   $("#modalStatus").classList.toggle("error", !success);
 }
 
@@ -347,7 +613,7 @@ function checkout() {
   closeCart();
   lastFocus = $("#cartButton");
   setPageInert(true);
-  $("#modalStatus").textContent = "Copying your order…";
+  $("#modalStatus").textContent = t("copying");
   $("#orderModal").hidden = false;
   $("#modalClose").focus();
   copying.then(showCopyResult);
@@ -390,9 +656,7 @@ function setupReveal() {
 
 /* --- Start --- */
 function init() {
-  renderFilters();
-  renderProducts();
-  renderCart();
+  applyLanguage();
   setupImageFallbacks(document);
   setupReveal();
 
@@ -402,16 +666,17 @@ function init() {
   $("#filters").addEventListener("click", (event) => {
     const button = event.target.closest(".filter");
     if (!button) return;
+    activeCategory = button.dataset.category;
     document.querySelectorAll(".filter").forEach((f) =>
       f.setAttribute("aria-pressed", String(f === button)));
-    renderProducts(button.dataset.category);
+    renderProducts(activeCategory);
   });
 
   $("#productGrid").addEventListener("click", (event) => {
     const button = event.target.closest("[data-add]");
     if (!button) return;
     changeCart(button.dataset.add, "add");
-    showToast(`${findProduct(button.dataset.add).name} added to your cart`);
+    showToast(t("added", { name: local(findProduct(button.dataset.add).name) }));
   });
 
   $("#cartItems").addEventListener("click", (event) => {
@@ -423,6 +688,11 @@ function init() {
     const again = [...document.querySelectorAll("#cartItems [data-action]")]
       .find((b) => b.dataset.id === id && b.dataset.action === action);
     (again || $("#cartClose")).focus();
+  });
+
+  $("#languages").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-lang]");
+    if (button) setLanguage(button.dataset.lang);
   });
 
   $("#cartButton").addEventListener("click", openCart);
@@ -437,7 +707,7 @@ function init() {
   $("#copyAgain").addEventListener("click", () => {
     copyText($("#orderText").value).then((success) => {
       showCopyResult(success);
-      if (success) showToast("Order copied");
+      if (success) showToast(t("copiedToast"));
     });
   });
   $("#modalClose").addEventListener("click", closeModal);
@@ -466,6 +736,7 @@ function init() {
   // Keep the cart the same if the site is open in two tabs
   window.addEventListener("storage", (event) => {
     if (event.key === STORAGE_KEY) { cart = loadCart(); renderCart(); }
+    if (event.key === LANGUAGE_KEY) { language = loadLanguage(); applyLanguage(); }
   });
 }
 
