@@ -1,6 +1,7 @@
 
 /* =========================================================
    MARY-BAKERY — COMPLETE SCRIPT.JS
+   MOBILE CATEGORY CAROUSELS
    ========================================================= */
 
 /* ---------- SETTINGS ---------- */
@@ -14,11 +15,7 @@ const defaultLanguage = "hy";
 const cakes = [
   {
     id: "mini-bento",
-    name: {
-      hy: "Մուսային տորթ",
-      ru: "Муссовый торт",
-      en: "Mousse Cake"
-    },
+    name: { hy: "Մուսային տորթ", ru: "Муссовый торт", en: "Mousse Cake" },
     category: "Cakes",
     description: {
       hy: "Փոքրիկ, նրբաճաշակ տորթ՝ պատրաստված սիրով։",
@@ -27,19 +24,11 @@ const cakes = [
     },
     price: 5000,
     image: "images/moos.png",
-    badge: {
-      hy: "Նորույթ",
-      ru: "Новинка",
-      en: "New"
-    }
+    badge: { hy: "Նորույթ", ru: "Новинка", en: "New" }
   },
   {
     id: "mochi-cake",
-    name: {
-      hy: "Mochi Cake",
-      ru: "Mochi Cake",
-      en: "Mochi Cake"
-    },
+    name: { hy: "Mochi Cake", ru: "Mochi Cake", en: "Mochi Cake" },
     category: "Cakes",
     description: {
       hy: "8 կտորից բաղկացած նուրբ և յուրահատուկ Mochi Cake։",
@@ -48,19 +37,11 @@ const cakes = [
     },
     price: 12000,
     image: "images/mochi-cake.jpg",
-    badge: {
-      hy: "Հատուկ առաջարկ",
-      ru: "Особое предложение",
-      en: "Special"
-    }
+    badge: { hy: "Հատուկ առաջարկ", ru: "Особое предложение", en: "Special" }
   },
   {
     id: "frambini",
-    name: {
-      hy: "Ֆրամբինի",
-      ru: "Фрамбини",
-      en: "Frambini"
-    },
+    name: { hy: "Ֆրամբինի", ru: "Фрамбини", en: "Frambini" },
     category: "Cakes",
     description: {
       hy: "Ընտրեք ձեր նախընտրած չափը։ 5–7 անձ՝ 6,000 դրամ։ 10–13 անձ՝ 12,000 դրամ։ 18–20 անձ՝ 19,000 դրամ։",
@@ -69,19 +50,11 @@ const cakes = [
     },
     price: 6000,
     image: "images/frambini-cake.png",
-    badge: {
-      hy: "Ընտրեք չափը",
-      ru: "Выберите размер",
-      en: "Choose size"
-    }
+    badge: { hy: "Ընտրեք չափը", ru: "Выберите размер", en: "Choose size" }
   },
   {
     id: "bento",
-    name: {
-      hy: "Bento",
-      ru: "Бенто",
-      en: "Bento"
-    },
+    name: { hy: "Bento", ru: "Бенто", en: "Bento" },
     category: "Cakes",
     description: {
       hy: "Անհատական ձևավորմամբ փոքրիկ բենտո տորթ։ Գինը՝ 3,000–4,000 դրամ։",
@@ -661,15 +634,13 @@ const MAX_QTY = 99;
 const $ = (selector) => document.querySelector(selector);
 
 const escapeHtml = (text) =>
-  String(text).replace(/[&<>"']/g, (c) =>
-    ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[c])
-  );
+  String(text).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 
 let language = defaultLanguage;
 let activeCategory = "All";
@@ -732,17 +703,16 @@ function applyLanguage() {
   });
 
   document.querySelectorAll("[data-lang]").forEach((button) => {
-    button.setAttribute(
-      "aria-pressed",
-      String(button.dataset.lang === language)
-    );
+    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
   });
 
   const burger = $("#burger");
-  if (burger) {
+  const nav = $("#nav");
+
+  if (burger && nav) {
     burger.setAttribute(
       "aria-label",
-      t($("#nav").classList.contains("open") ? "closeMenu" : "openMenu")
+      t(nav.classList.contains("open") ? "closeMenu" : "openMenu")
     );
   }
 
@@ -799,65 +769,92 @@ function renderFilters() {
   `).join("");
 }
 
-/* ---------- PRODUCT CARDS ---------- */
+/* ---------- PRODUCT CARDS — CATEGORY CAROUSELS ---------- */
 
 function renderProducts(category = "All") {
   const grid = $("#productGrid");
   if (!grid) return;
 
-  const list = category === "All"
-    ? products
-    : products.filter((p) => p.category === category);
+  const categories = ["Cakes", "Mochi", "Desserts"];
 
-  grid.innerHTML = list.map((product, index) => `
-    <article class="card" style="animation-delay:${index * 70}ms">
-      <div class="card-media media">
-        <div class="fallback" aria-hidden="true">
-          ${artwork[product.category] || artwork.Desserts}
-          <span>${escapeHtml(local(product.name))}</span>
+  const visibleCategories = category === "All"
+    ? categories
+    : categories.filter((item) => item === category);
+
+  grid.innerHTML = visibleCategories.map((cat) => {
+    const list = products.filter((product) => product.category === cat);
+
+    if (!list.length) return "";
+
+    const itemLabel =
+      language === "hy" ? "ապրանք" :
+      language === "ru" ? "товаров" : "items";
+
+    return `
+      <section class="product-group" data-group="${cat}">
+
+        <div class="product-group-heading">
+          <h2>${escapeHtml(categoryName(cat))}</h2>
+          <span>${list.length} ${itemLabel}</span>
         </div>
 
-        <img
-          src="${escapeHtml(product.image)}"
-          alt="${escapeHtml(local(product.name))}"
-          loading="lazy"
-          data-fallback
-        >
+        <div class="product-track">
+          ${list.map((product, index) => `
+            <article class="card" style="animation-delay:${index * 70}ms">
 
-        ${product.badge
-          ? `<span class="badge">${escapeHtml(local(product.badge))}</span>`
-          : ""}
-      </div>
+              <div class="card-media media">
+                <div class="fallback" aria-hidden="true">
+                  ${artwork[product.category] || artwork.Desserts}
+                  <span>${escapeHtml(local(product.name))}</span>
+                </div>
 
-      <div class="card-body">
-        <p class="card-category">
-          ${escapeHtml(categoryName(product.category))}
-        </p>
+                <img
+                  src="${escapeHtml(product.image)}"
+                  alt="${escapeHtml(local(product.name))}"
+                  loading="lazy"
+                  data-fallback
+                >
 
-        <div class="card-title">
-          <h3>${escapeHtml(local(product.name))}</h3>
+                ${product.badge
+                  ? `<span class="badge">${escapeHtml(local(product.badge))}</span>`
+                  : ""}
+              </div>
 
-          <span class="price">
-            ${product.oldPrice
-              ? `<del class="old-price">${formatPrice(product.oldPrice)}</del>`
-              : ""}
-            <strong>${formatPrice(product.price)}</strong>
-          </span>
+              <div class="card-body">
+                <p class="card-category">
+                  ${escapeHtml(categoryName(product.category))}
+                </p>
+
+                <div class="card-title">
+                  <h3>${escapeHtml(local(product.name))}</h3>
+
+                  <span class="price">
+                    ${product.oldPrice
+                      ? `<del class="old-price">${formatPrice(product.oldPrice)}</del>`
+                      : ""}
+                    <strong>${formatPrice(product.price)}</strong>
+                  </span>
+                </div>
+
+                <p class="card-description">
+                  ${escapeHtml(local(product.description))}
+                </p>
+
+                <button type="button"
+                  class="button button-outline button-full"
+                  data-add="${escapeHtml(product.id)}"
+                  aria-label="${escapeHtml(t("addLabel", {
+                    name: local(product.name)
+                  }))}">
+                  ${t("addToCart")}
+                </button>
+              </div>
+            </article>
+          `).join("")}
         </div>
-
-        <p class="card-description">
-          ${escapeHtml(local(product.description))}
-        </p>
-
-        <button type="button"
-          class="button button-outline button-full"
-          data-add="${escapeHtml(product.id)}"
-          aria-label="${escapeHtml(t("addLabel", { name: local(product.name) }))}">
-          ${t("addToCart")}
-        </button>
-      </div>
-    </article>
-  `).join("");
+      </section>
+    `;
+  }).join("");
 
   setupImageFallbacks(grid);
 }
@@ -946,14 +943,21 @@ function renderCart() {
 
   const count = cart.reduce((sum, item) => sum + item.qty, 0);
 
-  $("#cartCount").textContent = count;
-  $("#cartButton").setAttribute("aria-label", t("openCart", { count }));
-  $("#subtotal").textContent = formatPrice(cartTotal());
-  $("#total").textContent = formatPrice(cartTotal());
+  const cartCount = $("#cartCount");
+  const cartButton = $("#cartButton");
+  const subtotal = $("#subtotal");
+  const total = $("#total");
+  const cartEmpty = $("#cartEmpty");
+  const cartFoot = $("#cartFoot");
 
-  $("#cartEmpty").hidden = count > 0;
+  if (cartCount) cartCount.textContent = count;
+  if (cartButton) cartButton.setAttribute("aria-label", t("openCart", { count }));
+  if (subtotal) subtotal.textContent = formatPrice(cartTotal());
+  if (total) total.textContent = formatPrice(cartTotal());
+
+  if (cartEmpty) cartEmpty.hidden = count > 0;
   list.hidden = count === 0;
-  $("#cartFoot").hidden = count === 0;
+  if (cartFoot) cartFoot.hidden = count === 0;
 }
 
 function changeCart(id, action) {
@@ -1017,25 +1021,37 @@ function closeCart() {
 }
 
 function closeNav() {
-  $("#nav").classList.remove("open");
-  $("#header").classList.remove("nav-open");
+  const nav = $("#nav");
+  const header = $("#header");
+  const burger = $("#burger");
 
-  $("#burger").setAttribute("aria-expanded", "false");
-  $("#burger").setAttribute("aria-label", t("openMenu"));
+  if (!nav || !header || !burger) return;
+
+  nav.classList.remove("open");
+  header.classList.remove("nav-open");
+
+  burger.setAttribute("aria-expanded", "false");
+  burger.setAttribute("aria-label", t("openMenu"));
 
   document.body.classList.remove("nav-locked");
 }
 
 function toggleNav() {
-  const open = !$("#nav").classList.contains("open");
+  const nav = $("#nav");
+  const header = $("#header");
+  const burger = $("#burger");
+
+  if (!nav || !header || !burger) return;
+
+  const open = !nav.classList.contains("open");
 
   if (!open) return closeNav();
 
-  $("#nav").classList.add("open");
-  $("#header").classList.add("nav-open");
+  nav.classList.add("open");
+  header.classList.add("nav-open");
 
-  $("#burger").setAttribute("aria-expanded", "true");
-  $("#burger").setAttribute("aria-label", t("closeMenu"));
+  burger.setAttribute("aria-expanded", "true");
+  burger.setAttribute("aria-label", t("closeMenu"));
 
   document.body.classList.add("nav-locked");
 }
@@ -1135,6 +1151,8 @@ let toastTimer;
 
 function showToast(message) {
   const toast = $("#toast");
+  if (!toast) return;
+
   toast.textContent = message;
   toast.classList.add("show");
 
@@ -1172,83 +1190,97 @@ function init() {
   setupImageFallbacks(document);
   setupReveal();
 
-  $("#year").textContent = new Date().getFullYear();
+  const year = $("#year");
+  if (year) year.textContent = new Date().getFullYear();
 
   document.querySelectorAll(".instagram-link").forEach((link) => {
     link.href = instagramUrl;
   });
 
-  $("#filters").addEventListener("click", (event) => {
-    const button = event.target.closest(".filter");
-    if (!button) return;
+  const filters = $("#filters");
+  if (filters) {
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest(".filter");
+      if (!button) return;
 
-    activeCategory = button.dataset.category;
+      activeCategory = button.dataset.category;
 
-    document.querySelectorAll(".filter").forEach((filter) => {
-      filter.setAttribute("aria-pressed", String(filter === button));
+      document.querySelectorAll(".filter").forEach((filter) => {
+        filter.setAttribute("aria-pressed", String(filter === button));
+      });
+
+      renderProducts(activeCategory);
     });
+  }
 
-    renderProducts(activeCategory);
-  });
+  const productGrid = $("#productGrid");
+  if (productGrid) {
+    productGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
 
-  $("#productGrid").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-add]");
-    if (!button) return;
+      const id = button.dataset.add;
+      changeCart(id, "add");
 
-    const id = button.dataset.add;
-    changeCart(id, "add");
+      const product = findProduct(id);
+      if (product) {
+        showToast(t("added", { name: local(product.name) }));
+      }
+    });
+  }
 
-    showToast(t("added", {
-      name: local(findProduct(id).name)
-    }));
-  });
+  const cartItems = $("#cartItems");
+  if (cartItems) {
+    cartItems.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
 
-  $("#cartItems").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-action]");
-    if (!button) return;
+      const { id, action } = button.dataset;
 
-    const { id, action } = button.dataset;
+      changeCart(id, action);
 
-    changeCart(id, action);
+      const again = [...document.querySelectorAll("#cartItems [data-action]")]
+        .find((b) => b.dataset.id === id && b.dataset.action === action);
 
-    const again = [...document.querySelectorAll("#cartItems [data-action]")]
-      .find((b) => b.dataset.id === id && b.dataset.action === action);
+      (again || $("#cartClose"))?.focus();
+    });
+  }
 
-    (again || $("#cartClose")).focus();
-  });
+  const languages = $("#languages");
+  if (languages) {
+    languages.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-lang]");
+      if (button) setLanguage(button.dataset.lang);
+    });
+  }
 
-  $("#languages").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-lang]");
-    if (button) setLanguage(button.dataset.lang);
-  });
+  $("#cartButton")?.addEventListener("click", openCart);
+  $("#cartClose")?.addEventListener("click", closeCart);
+  $("#overlay")?.addEventListener("click", closeCart);
 
-  $("#cartButton").addEventListener("click", openCart);
-  $("#cartClose").addEventListener("click", closeCart);
-  $("#overlay").addEventListener("click", closeCart);
-
-  $("#browseButton").addEventListener("click", () => {
+  $("#browseButton")?.addEventListener("click", () => {
     closeCart();
-    $("#menu").scrollIntoView();
+    $("#menu")?.scrollIntoView();
   });
 
-  $("#checkoutButton").addEventListener("click", checkout);
+  $("#checkoutButton")?.addEventListener("click", checkout);
 
-  $("#copyAgain").addEventListener("click", () => {
+  $("#copyAgain")?.addEventListener("click", () => {
     copyText($("#orderText").value).then((success) => {
       showCopyResult(success);
       if (success) showToast(t("copiedToast"));
     });
   });
 
-  $("#modalClose").addEventListener("click", closeModal);
+  $("#modalClose")?.addEventListener("click", closeModal);
 
-  $("#orderModal").addEventListener("click", (event) => {
+  $("#orderModal")?.addEventListener("click", (event) => {
     if (event.target === $("#orderModal")) closeModal();
   });
 
-  $("#burger").addEventListener("click", toggleNav);
+  $("#burger")?.addEventListener("click", toggleNav);
 
-  $("#nav").addEventListener("click", (event) => {
+  $("#nav")?.addEventListener("click", (event) => {
     if (event.target.closest("a")) closeNav();
   });
 
@@ -1260,8 +1292,12 @@ function init() {
     closeNav();
   });
 
+  const header = $("#header");
+
   const onScroll = () => {
-    $("#header").classList.toggle("scrolled", window.scrollY > 40);
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 40);
+    }
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
