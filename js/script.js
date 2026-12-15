@@ -112,7 +112,7 @@ const cakes = [
       en: "Choose your preferred size. Serves 5–7: 6,000 AMD. Serves 10–13: 12,000 AMD. Serves 18–20: 19,000 AMD."
     },
     price: 6000,
-    image: "images/frambinii-cake.png",
+    image: "images/frambinii-cake.jpg",
     badge: { hy: "Ընտրեք չափը", ru: "Выберите размер", en: "Choose size" }
   },
   {
