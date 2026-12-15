@@ -442,19 +442,7 @@ const desserts = [
     image: "images/raspberry.jpg",
     badge: ""
   },
-  {
-    id: "caramel-dessert",
-    name: { hy: "Աղի կարամելով դեսերտ", ru: "Десерт с солёной карамелью", en: "Salted Caramel Cup" },
-    category: "Desserts",
-    description: {
-      hy: "Կրեմի, թխվածքաբլիթի փշրանքի և աղի կարամելի շերտեր։",
-      ru: "Слои крема, бисквитной крошки и солёной карамели.",
-      en: "Layers of cream, biscuit crumb and salted caramel."
-    },
-    price: 2200,
-    image: "images/caramel.jpg",
-    badge: ""
-  }
+ 
 ];
 
 const products = [...cakes, ...mochiProducts, ...desserts];
