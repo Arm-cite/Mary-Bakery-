@@ -35,24 +35,24 @@ const cakes = [
   }
 },
    {
-  "id": "candy-cane-cake",
-  "name": {
-    "hy": "Ամանորյա ձեռնափայտ տորթ",
-    "ru": "Новогодний торт «Карамельная трость»",
-    "en": "Candy Cane Cake"
+  id: "candy-cane-cake",
+  name: {
+    hy: "Ամանորյա ձեռնափայտ տորթ",
+    ru: "Новогодний торт «Карамельная трость»",
+    en: "Candy Cane Cake"
   },
-  "category": "Cakes",
-  "description": {
-    "hy": "Տոնական սպիտակ ու կարմիր շերտերով ձեռնափայտի ձևավորմամբ նրբաճաշակ տորթ՝ զարդարված կարմիր ժապավենով, փաթիլներով և հատապտղային դետալներով։ Նախատեսված է 8–10 անձի համար։",
-    "ru": "Изысканный праздничный торт в форме полосатого леденца-трости с красным бантом, снежинками и ягодными деталями. Рассчитан на 8–10 человек.",
-    "en": "An elegant festive red-and-white striped candy cane cake decorated with a red bow, snowflakes, and berry details. Serves 8–10 people."
+  category: "Cakes",
+  description: {
+    hy: "Տոնական սպիտակ ու կարմիր շերտերով ձեռնափայտի ձևավորմամբ նրբաճաշակ տորթ՝ զարդարված կարմիր ժապավենով, փաթիլներով և հատապտղային դետալներով։ Նախատեսված է 8–10 անձի համար։",
+    ru: "Изысканный праздничный торт в форме полосатого леденца-трости с красным бантом, снежинками и ягодными деталями. Рассчитан на 8–10 человек.",
+    en: "An elegant festive red-and-white striped candy cane cake decorated with a red bow, snowflakes, and berry details. Serves 8–10 people."
   },
-  "price": 9000,
-  "image": "images/palka.jpg",
-  "badge": {
-    "hy": "Ամանորյա հավաքածու",
-    "ru": "Новогодняя коллекция",
-    "en": "Christmas Collection"
+  price: 9000,
+  image: "images/palka.jpg",
+  badge: {
+    hy: "Ամանորյա հավաքածու",
+    ru: "Новогодняя коллекция",
+    en: "Christmas Collection"
   }
 }
   {
