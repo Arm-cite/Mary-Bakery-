@@ -13,7 +13,6 @@ const defaultLanguage = "hy";
 /* ---------- PRODUCTS ---------- */
 
 const cakes = [
-const cakes = [
   {
     id: "christmas-tree-cake",
     name: {
@@ -54,27 +53,6 @@ const cakes = [
       hy: "Ամանորյա հավաքածու",
       ru: "Новогодняя коллекция",
       en: "Christmas Collection"
-    }
-  },
-  {
-    id: "mini-bento",
-    name: {
-      hy: "Մուսային տորթ",
-      ru: "Муссовый торт",
-      en: "Mousse Cake"
-    },
-    category: "Cakes",
-    description: {
-      hy: "Փոքրիկ, նրբաճաշակ տորթ՝ պատրաստված սիրով։",
-      ru: "Небольшой изысканный торт, приготовленный с любовью.",
-      en: "A small, elegant cake made with love."
-    },
-    price: 5000,
-    image: "images/moos.png",
-    badge: {
-      hy: "Նորույթ",
-      ru: "Новинка",
-      en: "New"
     }
   },
   {
