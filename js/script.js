@@ -114,7 +114,7 @@ const mochiProducts = [
       en: "A delightful chocolate and wafer combination in soft mochi."
     },
     price: 1800,
-    image: "images/kitkat-mochi.svg"
+    image: "images/kitkat.jpg"
   },
   {
     id: "twix-mochi",
@@ -126,7 +126,7 @@ const mochiProducts = [
       en: "Caramel and chocolate filling with delicate wafer notes."
     },
     price: 1800,
-    image: "images/twix-mochi.svg"
+    image: "images/twix.jpg"
   },
   {
     id: "babyfox-mochi",
@@ -138,7 +138,7 @@ const mochiProducts = [
       en: "Soft and delicate mochi with a sweet chocolate filling."
     },
     price: 1800,
-    image: "images/babyfox-mochi.svg"
+    image: "images/babyfox.jpg"
   },
   {
     id: "milky-way-mochi",
@@ -150,7 +150,7 @@ const mochiProducts = [
       en: "A smooth milk chocolate flavor with a delicate filling."
     },
     price: 1800,
-    image: "images/milkyway-mochi.svg"
+    image: "images/milkyway.jpg"
   },
   {
     id: "m-and-ms-mochi",
