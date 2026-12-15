@@ -70,7 +70,7 @@ const cakes = [
 const mochiProducts = [
   {
     id: "mars-mochi",
-    name: { hy: "Mars Մոչի", ru: "Моти Mars", en: "Mars Mochi" },
+    name: { hy: "Mars Մոչի Տորթ", ru: "Моти Mars", en: "Mars Mochi" },
     category: "Mochi",
     description: {
       hy: "Փափուկ մոչի՝ Mars-ի շոկոլադի և կարամելի համադրությամբ։",
@@ -82,7 +82,7 @@ const mochiProducts = [
   },
   {
     id: "snickers-mochi",
-    name: { hy: "Snickers Մոչի", ru: "Моти Snickers", en: "Snickers Mochi" },
+    name: { hy: "Snickers Մոչի Տորթ", ru: "Моти Snickers", en: "Snickers Mochi" },
     category: "Mochi",
     description: {
       hy: "Շոկոլադի, կարամելի և գետնանուշի համեղ համադրություն։",
@@ -94,7 +94,7 @@ const mochiProducts = [
   },
   {
     id: "bounty-mochi",
-    name: { hy: "Bounty Մոչի", ru: "Моти Bounty", en: "Bounty Mochi" },
+    name: { hy: "Bounty Մոչի Տորթ", ru: "Моти Bounty", en: "Bounty Mochi" },
     category: "Mochi",
     description: {
       hy: "Նուրբ կոկոսային միջուկ՝ փափուկ մոչիի մեջ։",
@@ -106,7 +106,7 @@ const mochiProducts = [
   },
   {
     id: "kitkat-mochi",
-    name: { hy: "KitKat Մոչի", ru: "Моти KitKat", en: "KitKat Mochi" },
+    name: { hy: "KitKat Մոչի Տորթ", ru: "Моти KitKat", en: "KitKat Mochi" },
     category: "Mochi",
     description: {
       hy: "Շոկոլադի և վաֆլիի համադրություն՝ մոչիի նուրբ հյուսվածքով։",
@@ -118,7 +118,7 @@ const mochiProducts = [
   },
   {
     id: "twix-mochi",
-    name: { hy: "Twix Մոչի", ru: "Моти Twix", en: "Twix Mochi" },
+    name: { hy: "Twix Մոչի Տորթ", ru: "Моти Twix", en: "Twix Mochi" },
     category: "Mochi",
     description: {
       hy: "Կարամելային և շոկոլադային միջուկ՝ վաֆլիի նուրբ համով։",
@@ -130,7 +130,7 @@ const mochiProducts = [
   },
   {
     id: "babyfox-mochi",
-    name: { hy: "Baby Fox Մոչի", ru: "Моти Baby Fox", en: "Baby Fox Mochi" },
+    name: { hy: "Baby Fox Մոչի Տորթ", ru: "Моти Baby Fox", en: "Baby Fox Mochi" },
     category: "Mochi",
     description: {
       hy: "Շոկոլադային քաղցր միջուկով փափուկ և նուրբ մոչի։",
@@ -142,7 +142,7 @@ const mochiProducts = [
   },
   {
     id: "milky-way-mochi",
-    name: { hy: "Milky Way Մոչի", ru: "Моти Milky Way", en: "Milky Way Mochi" },
+    name: { hy: "Milky Way Մոչի Տորթ", ru: "Моти Milky Way", en: "Milky Way Mochi" },
     category: "Mochi",
     description: {
       hy: "Կաթնային և շոկոլադային նուրբ համ՝ քնքուշ միջուկով։",
@@ -154,7 +154,7 @@ const mochiProducts = [
   },
   {
     id: "m-and-ms-mochi",
-    name: { hy: "M&M's Մոչի", ru: "Моти M&M's", en: "M&M's Mochi" },
+    name: { hy: "M&M's Մոչի Տորթ", ru: "Моти M&M's", en: "M&M's Mochi" },
     category: "Mochi",
     description: {
       hy: "Շոկոլադային մոչի՝ գունավոր M&M's կոնֆետների ոգեշնչմամբ։",
@@ -166,7 +166,7 @@ const mochiProducts = [
   },
   {
     id: "blueberry-mochi",
-    name: { hy: "Հապալաս Մոչի", ru: "Черничное моти", en: "Blueberry Mochi" },
+    name: { hy: "Հապալաս Մոչի Տորթ", ru: "Черничное моти", en: "Blueberry Mochi" },
     category: "Mochi",
     description: {
       hy: "Նուրբ հապալասային միջուկ՝ հաճելի մրգային քաղցրությամբ։",
@@ -179,7 +179,7 @@ const mochiProducts = [
   },
   {
     id: "orange-mochi",
-    name: { hy: "Նարինջ Մոչի", ru: "Апельсиновое моти", en: "Orange Mochi" },
+    name: { hy: "Նարինջ Մոչի Տորթ", ru: "Апельсиновое моти", en: "Orange Mochi" },
     category: "Mochi",
     description: {
       hy: "Թարմացնող նարնջային միջուկ՝ թեթև ցիտրուսային համով։",
@@ -192,7 +192,7 @@ const mochiProducts = [
   },
   {
     id: "caramel-mochi",
-    name: { hy: "Կարամել Մոչի", ru: "Карамельное моти", en: "Caramel Mochi" },
+    name: { hy: "Կարամել Մոչի Տորթ", ru: "Карамельное моти", en: "Caramel Mochi" },
     category: "Mochi",
     description: {
       hy: "Հարուստ կարամելային միջուկ՝ մեղմ և քաղցր համով։",
@@ -205,7 +205,7 @@ const mochiProducts = [
   },
   {
     id: "frambini-mochi",
-    name: { hy: "Ֆրամբինի Մոչի", ru: "Моти Фрамбини", en: "Frambini Mochi" },
+    name: { hy: "Ֆրամբինի Մոչի Տորթ", ru: "Моти Фрамбини", en: "Frambini Mochi" },
     category: "Mochi",
     description: {
       hy: "Հատապտղային նուրբ միջուկ՝ հաճելի քաղցրաթթվային համով։",
@@ -218,7 +218,7 @@ const mochiProducts = [
   },
   {
     id: "oreo-mochi",
-    name: { hy: "Oreo Մոչի", ru: "Моти Oreo", en: "Oreo Mochi" },
+    name: { hy: "Oreo Մոչի Տորթ", ru: "Моти Oreo", en: "Oreo Mochi" },
     category: "Mochi",
     description: {
       hy: "Oreo թխվածքաբլիթի շոկոլադային և կրեմային համադրություն։",
@@ -231,7 +231,7 @@ const mochiProducts = [
   },
   {
     id: "mango-maracuya-mochi",
-    name: { hy: "Մանգո Մարակույա Մոչի", ru: "Моти Манго-Маракуйя", en: "Mango Maracuya Mochi" },
+    name: { hy: "Մանգո Մարակույա Մոչի Տորթ", ru: "Моти Манго-Маракуйя", en: "Mango Maracuya Mochi" },
     category: "Mochi",
     description: {
       hy: "Արևադարձային մանգոյի և մարակույայի մրգային համադրություն։",
@@ -244,7 +244,7 @@ const mochiProducts = [
   },
   {
     id: "nutella-mochi",
-    name: { hy: "Nutella Մոչի", ru: "Моти Nutella", en: "Nutella Mochi" },
+    name: { hy: "Nutella Մոչի Տորթ", ru: "Моти Nutella", en: "Nutella Mochi" },
     category: "Mochi",
     description: {
       hy: "Շոկոլադա-պնդուկային Nutella միջուկ՝ փափուկ մոչիի մեջ։",
@@ -257,7 +257,7 @@ const mochiProducts = [
   },
   {
     id: "strawberry-mochi",
-    name: { hy: "Ելակ Մոչի", ru: "Клубничное моти", en: "Strawberry Mochi" },
+    name: { hy: "Ելակ Մոչի Տորթ", ru: "Клубничное моти", en: "Strawberry Mochi" },
     category: "Mochi",
     description: {
       hy: "Քաղցր ելակային միջուկ՝ հաճելի մրգային բույրով։",
@@ -270,7 +270,7 @@ const mochiProducts = [
   },
   {
     id: "raspberry-mochi",
-    name: { hy: "Ազնվամորի Մոչի", ru: "Малиновое моти", en: "Raspberry Mochi" },
+    name: { hy: "Ազնվամորի Մոչի Տորթ", ru: "Малиновое моти", en: "Raspberry Mochi" },
     category: "Mochi",
     description: {
       hy: "Ազնվամորու արտահայտիչ համ՝ նուրբ հատապտղային միջուկով։",
@@ -283,7 +283,7 @@ const mochiProducts = [
   },
   {
     id: "kinder-mochi",
-    name: { hy: "Kinder Մոչի", ru: "Моти Kinder", en: "Kinder Mochi" },
+    name: { hy: "Kinder Մոչի Տորթ", ru: "Моти Kinder", en: "Kinder Mochi" },
     category: "Mochi",
     description: {
       hy: "Կաթնային կրեմի և շոկոլադի նուրբ համադրություն։",
@@ -296,7 +296,7 @@ const mochiProducts = [
   },
   {
     id: "peanut-mochi",
-    name: { hy: "Գետնանուշ Մոչի", ru: "Моти с арахисом", en: "Peanut Mochi" },
+    name: { hy: "Գետնանուշ Մոչի Տորթ", ru: "Моти с арахисом", en: "Peanut Mochi" },
     category: "Mochi",
     description: {
       hy: "Գետնանուշային միջուկ՝ հարուստ ընկուզային համով։",
@@ -309,7 +309,7 @@ const mochiProducts = [
   },
   {
     id: "pistachio-mochi",
-    name: { hy: "Պիստակ Մոչի", ru: "Фисташковое моти", en: "Pistachio Mochi" },
+    name: { hy: "Պիստակ Մոչի Տորթ", ru: "Фисташковое моти", en: "Pistachio Mochi" },
     category: "Mochi",
     description: {
       hy: "Նուրբ պիստակային կրեմ՝ յուրահատուկ ընկուզային համով։",
@@ -322,7 +322,7 @@ const mochiProducts = [
   },
   {
     id: "hazelnut-mochi",
-    name: { hy: "Պնդուկ Մոչի", ru: "Моти с фундуком", en: "Hazelnut Mochi" },
+    name: { hy: "Պնդուկ Մոչի Տորթ", ru: "Моти с фундуком", en: "Hazelnut Mochi" },
     category: "Mochi",
     description: {
       hy: "Պնդուկային նուրբ միջուկ՝ մեղմ քաղցրությամբ։",
@@ -335,7 +335,7 @@ const mochiProducts = [
   },
   {
     id: "rafaello-mochi",
-    name: { hy: "Raffaello Մոչի", ru: "Моти Raffaello", en: "Raffaello Mochi" },
+    name: { hy: "Raffaello Մոչի Տորթ", ru: "Моти Raffaello", en: "Raffaello Mochi" },
     category: "Mochi",
     description: {
       hy: "Կոկոսի և նուրբ կրեմի համադրություն՝ Raffaello-ի ոգեշնչմամբ։",
@@ -348,7 +348,7 @@ const mochiProducts = [
   },
   {
     id: "coffee-mochi",
-    name: { hy: "Սուրճ Մոչի", ru: "Кофейное моти", en: "Coffee Mochi" },
+    name: { hy: "Սուրճ Մոչի Տորթ", ru: "Кофейное моти", en: "Coffee Mochi" },
     category: "Mochi",
     description: {
       hy: "Սուրճի հարուստ բույրով և նուրբ կրեմային միջուկով։",
@@ -361,7 +361,7 @@ const mochiProducts = [
   },
   {
     id: "lemon-mochi",
-    name: { hy: "Կիտրոն Մոչի", ru: "Лимонное моти", en: "Lemon Mochi" },
+    name: { hy: "Կիտրոն Մոչի Տորթ", ru: "Лимонное моти", en: "Lemon Mochi" },
     category: "Mochi",
     description: {
       hy: "Թարմացնող կիտրոնային միջուկ՝ հաճելի ցիտրուսային համով։",
