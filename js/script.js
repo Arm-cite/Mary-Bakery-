@@ -112,7 +112,7 @@ const cakes = [
       en: "Choose your preferred size. Serves 5–7: 6,000 AMD. Serves 10–13: 12,000 AMD. Serves 18–20: 19,000 AMD."
     },
     price: 6000,
-    image: "images/frambinii-cake.jpg",
+    image: "images/frambinii.jpg",
     badge: { hy: "Ընտրեք չափը", ru: "Выберите размер", en: "Choose size" }
   },
   {
@@ -450,19 +450,27 @@ const mochiProducts = [
 ];
 
 const desserts = [
-  {
-    id: "raspberry-tart",
-    name: { hy: "Ազնվամորիով տարտ", ru: "Тарт с малиной", en: "Raspberry Tart" },
-    category: "Desserts",
-    description: {
-      hy: "Կարագային խմոր, վանիլային կրեմ և հյութեղ ազնվամորի։",
-      ru: "Песочное тесто, ванильный крем и яркая малина.",
-      en: "Buttery pastry, vanilla custard and bright raspberries."
-    },
-    price: 2400,
-    image: "images/raspberry.jpg",
-    badge: ""
+{
+  "id": "raspberry-chocolate-trifle",
+  "name": {
+    "hy": "Տրայֆլ «Մալինա շոկոլադում»",
+    "ru": "Трайфл «Малина в шоколаде»",
+    "en": "Raspberry Chocolate Trifle"
   },
+  "category": "Desserts",
+  "description": {
+    "hy": "Նրբահամ տրայֆլ շերտավորված շոկոլադե բիսկվիթով, նուրբ սերուցքային կրեմով, թարմ մալինայի միջուկով և թավշյա շոկոլադե մուսով՝ զարդարված սառեցրած-չորացրած մալինայի հատիկներով։",
+    "ru": "Нежный порционный трайфл со слоями шоколадного бисквита, сливочного крема, малинового конфи и бархатистого шоколадного мусса с сублимированной малиной.",
+    "en": "A delicate layered dessert featuring chocolate sponge, rich cream cheese, luscious raspberry compote, and smooth chocolate mousse topped with freeze-dried raspberries."
+  },
+  "price": 1900,
+  "image": "images/mini-frambini.jpg",
+  "badge": {
+    "hy": "Հանրաճանաչ",
+    "ru": "Популярное",
+    "en": "Popular"
+  }
+}
  
 ];
 
