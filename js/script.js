@@ -13,6 +13,27 @@ const defaultLanguage = "hy";
 /* ---------- PRODUCTS ---------- */
 
 const cakes = [
+   {
+  "id": "christmas-mochi-cake",
+  "name": {
+    "hy": "Ամանորյա մոչի տորթ",
+    "ru": "Новогодний моти-торт",
+    "en": "Christmas Mochi Cake"
+  },
+  "category": "Cakes",
+  "description": {
+    "hy": "Տոնական տորթ-ասորտի՝ կազմված նուրբ ու ձգվող մոչիի ամանորյա կտորներից՝ զարդարված տոնածառիկներով, փաթիլներով և հատապտուղներով։ Նախատեսված է 8–10 անձի համար։",
+    "ru": "Праздничный торт-ассорти из нежных порционных кусочков моти в новогоднем стиле: с ёлочками, снежинками и ягодами. Рассчитан на 8–10 человек.",
+    "en": "A festive assorti cake made of soft and chewy Christmas-themed mochi slices decorated with mini trees, snowflakes, and holiday toppings. Serves 8–10 people."
+  },
+  "price": 12000,
+  "image": "images/mochi-christmas.jpg",
+  "badge": {
+    "hy": "Ամանորյա հավաքածու",
+    "ru": "Новогодняя коллекция",
+    "en": "Christmas Collection"
+  }
+}
   {
     id: "christmas-tree-cake",
     name: {
