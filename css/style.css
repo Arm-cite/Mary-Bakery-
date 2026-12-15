@@ -500,34 +500,35 @@ section {
   animation: rise .7s var(--ease) both;
 }
 
-/* =========================================
-   MARY-BAKERY — CLEAN LUXURY PRODUCT IMAGES
-========================================= */
+/* =========================================================
+   MARY-BAKERY — EQUAL CLEAN PRODUCT IMAGES (NO OVERLAY TEXT/LOGO)
+   ========================================================= */
 
 .media,
 .card-media,
 .product-track .card-media {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
   height: auto;
   overflow: hidden;
   border: none !important;
   border-radius: 0 !important;
-  background: transparent !important;
+  background: var(--cream) !important;
   box-shadow: none !important;
   padding: 0 !important;
 }
 
 .card-media img,
-.product-track .card-media img {
+.product-track .card-media img,
+.media img {
+  position: relative;
+  z-index: 1;
   width: 100% !important;
   height: 100% !important;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   padding: 0 !important;
   margin: 0;
@@ -535,12 +536,26 @@ section {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   transition: transform .6s ease;
 }
 
 .card:hover .card-media img {
   transform: scale(1.035);
+}
+
+/* Hide any accidental text/logo overlays inside card images */
+.card-media .logo,
+.card-media .watermark,
+.card-media .overlay-text,
+.card-media .img-label,
+.card-media .caption,
+.media .logo,
+.media .watermark,
+.media .overlay-text,
+.media .img-label,
+.media .caption {
+  display: none !important;
 }
 
 /* Image fallback */
@@ -685,6 +700,12 @@ section {
   border-radius: 300px 300px 2px 2px;
   overflow: hidden;
   position: relative;
+}
+
+.about-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .about-figure .fallback {
@@ -901,14 +922,13 @@ section {
   border-radius: 40px 40px 2px 2px;
   overflow: hidden;
   position: relative;
-  background: transparent;
+  background: var(--cream);
 }
 
 .thumb img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+  object-fit: cover;
 }
 
 .thumb .fallback {
@@ -1218,7 +1238,7 @@ section {
 
   .product-track .card-media {
     aspect-ratio: 4 / 5 !important;
-    background: transparent !important;
+    background: var(--cream) !important;
     border: none !important;
   }
 
@@ -1226,7 +1246,7 @@ section {
     width: 100% !important;
     height: 100% !important;
     padding: 0 !important;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
   }
 }
@@ -1384,15 +1404,13 @@ section {
 
   .product-track .card-media {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 5;
     height: auto;
     border-radius: 0 !important;
     overflow: hidden;
-    background: transparent !important;
+    background: var(--cream) !important;
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
@@ -1401,11 +1419,11 @@ section {
   .product-track .card-media img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
     padding: 0 !important;
     background: transparent !important;
-    mix-blend-mode: multiply;
+    mix-blend-mode: normal;
   }
 
   .product-track .card-body {
