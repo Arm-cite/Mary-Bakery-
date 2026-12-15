@@ -1580,7 +1580,7 @@ section {
   }
 
   .product-track {
-    gap: 24px 9px;
+    gap: 24px 50px;
   }
 
   .product-track .card-title h3 {
