@@ -555,7 +555,7 @@ const desserts = [
     en: "A delicate and airy Christmas Cloud Cake with a rich, delicious filling, festive decoration, and a light velvety texture."
   },
   price: 2700,
-  image: "images/amanor-cloud-cake.jpg",
+  image: "images/amanor-cloud.jpg",
   badge: {
     hy: "Ամանորյա հավաքածու",
     ru: "Новогодняя коллекция",
