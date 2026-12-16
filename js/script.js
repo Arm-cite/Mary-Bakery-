@@ -451,27 +451,91 @@ const mochiProducts = [
 
 const desserts = [
 {
-  "id": "raspberry-chocolate-trifle",
-  "name": {
-    "hy": "Տրայֆլ «Մալինա շոկոլադում»",
-    "ru": "Трайфл «Малина в шоколаде»",
-    "en": "Raspberry Chocolate Trifle"
+  id: "raspberry-chocolate-trifle",
+  name: {
+    hy: "Տրայֆլ «Մալինա շոկոլադում»",
+    ru: "Трайфл «Малина в шоколаде»",
+    en: "Raspberry Chocolate Trifle"
   },
-  "category": "Desserts",
-  "description": {
-    "hy": "Նրբահամ տրայֆլ շերտավորված շոկոլադե բիսկվիթով, նուրբ սերուցքային կրեմով, թարմ մալինայի միջուկով և թավշյա շոկոլադե մուսով՝ զարդարված սառեցրած-չորացրած մալինայի հատիկներով։",
-    "ru": "Нежный порционный трайфл со слоями шоколадного бисквита, сливочного крема, малинового конфи и бархатистого шоколадного мусса с сублимированной малиной.",
-    "en": "A delicate layered dessert featuring chocolate sponge, rich cream cheese, luscious raspberry compote, and smooth chocolate mousse topped with freeze-dried raspberries."
+  category: "Desserts",
+  description: {
+    hy: "Նրբահամ տրայֆլ շերտավորված շոկոլադե բիսկվիթով, նուրբ սերուցքային կրեմով, թարմ մալինայի միջուկով և թավշյա շոկոլադե մուսով՝ զարդարված սառեցրած-չորացրած մալինայի հատիկներով։",
+    ru: "Нежный порционный трайфл со слоями шоколадного бисквита, сливочного крема, малинового конфи и бархатистого шоколадного мусса с сублимированной малиной.",
+    en: "A delicate layered dessert featuring chocolate sponge, rich cream cheese, luscious raspberry compote, and smooth chocolate mousse topped with freeze-dried raspberries."
   },
-  "price": 1900,
-  "image": "images/mini-frambini.jpg",
-  "badge": {
-    "hy": "Հանրաճանաչ",
-    "ru": "Популярное",
-    "en": "Popular"
+  price: 1900,
+  image: "images/mini-frambini.jpg",
+  badge: {
+    hy: "Հանրաճանաչ",
+    ru: "Популярное",
+    en: "Popular"
   }
+},
+   {
+  id: "cloud-cake",
+  name: {
+    hy: "Քլաուդ Քեյք",
+    ru: "Клауд Кейк",
+    en: "Cloud Cake"
+  },
+  category: "Desserts",
+  description: {
+    hy: "Նուրբ և թեթև Cloud Cake՝ փափուկ կառուցվածքով և հաճելի համով։",
+    ru: "Нежный и воздушный Cloud Cake с мягкой текстурой и приятным вкусом.",
+    en: "A delicate and airy Cloud Cake with a soft texture and delightful taste."
+  },
+  price: 2500,
+  image: "images/cloud-elak.jpg"
+},
+   {
+  "id": "chocolate-cloud-cake",
+  "name": {
+    "hy": "Շոկոլադե Քլաուդ Քեյք",
+    "ru": "Шоколадный Клауд Кейк",
+    "en": "Chocolate Cloud Cake"
+  },
+  category": "Desserts",
+  description: {
+    hy: "Նուրբ, թեթև և օդային շոկոլադե քլաուդ քեյք՝ հարուստ շոկոլադային համով և թավշյա կառուցվածքով։",
+    ru: "Нежный, лёгкий и воздушный шоколадный клауд кейк с насыщенным шоколадным вкусом и бархатистой текстурой.",
+    en: "A delicate, light and airy chocolate cloud cake with a rich chocolate flavor and velvety texture."
+  },
+  price: 2200,
+  image: "images/chocolate-cloud.jpg"
+},
+{
+  id: "mango-maracuya",
+  name: {
+    hy: "Մանգո Մարակույա",
+    ru: "Манго Маракуйя",
+    en: "Mango Maracuya"
+  },
+  category: "Desserts",
+  description: {
+    hy: "Նուրբ և թեթև մանգո-մարակույա դեսերտ՝ արևադարձային մրգերի արտահայտիչ համով և թարմացնող նրբությամբ։",
+    ru: "Нежный и лёгкий десерт с манго и маракуйей, с ярким вкусом тропических фруктов и освежающими нотками.",
+    en: "A delicate and light mango and passion fruit dessert with vibrant tropical flavors and refreshing notes."
+  },
+  price: 2500,
+  image: "images/mango-maracuya-cloud.jpg"
+},
+{
+  id: "raspberry -cloud-cake",
+  name: {
+    hy: "Հապալասով Քլաուդ Քեյք",
+    ru: "Клауд Кейк с черникой",
+    en: "Blueberry Cloud Cake"
+  },
+  category: "Desserts",
+  description: {
+    hy: "Նուրբ, թեթև և օդային Քլաուդ Քեյք՝ ազնվամորու  համով։",
+    ru: "Нежный, лёгкий и воздушный клауд кейк с нежным ягодным вкусом малины .",
+    en: "A delicate, light and airy cloud cake with a delicious raspberry  flavor."
+  },
+  price: 2500,
+  image: "images/raspberry-cloud-cake.jpg"
 }
- 
+
 ];
 
 const products = [...cakes, ...mochiProducts, ...desserts];
