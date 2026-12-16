@@ -534,7 +534,7 @@ const desserts = [
   },
   category: "Desserts",
   description: {
-    hy: "Նուրբ, թեթև և օդային Քլաուդ Քեյք՝ ազնվամորու հաճելի քաղցրաթթվային համով։",
+    hy: "Նուրբ, թեթև  Քլաուդ Քեյք՝ ազնվամորու հաճելի քաղցրաթթվային համով։",
     ru: "Нежный, лёгкий и воздушный клауд кейк с приятным кисло-сладким вкусом малины.",
     en: "A delicate, light and airy cloud cake with a delicious sweet and tangy raspberry flavor."
   },
