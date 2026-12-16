@@ -540,7 +540,29 @@ const desserts = [
   },
   price: 2500,
   image: "images/raspberry-cloud-cake.jpg"
+},
+   {
+  id: "amanorya-cloud-cake",
+  name: {
+    hy: "Ամանորյա Քլաուդ Քեյք",
+    ru: "Новогодний Клауд Кейк",
+    en: "Christmas Cloud Cake"
+  },
+  category: "Desserts",
+  description: {
+    hy: "Նուրբ և օդային ամանորյա Քլաուդ Քեյք՝ հարուստ ու նրբահամ միջուկով, տոնական ձևավորմամբ և թեթև, թավշյա կառուցվածքով։",
+    ru: "Нежный и воздушный новогодний Клауд Кейк с насыщенной и изысканной начинкой, праздничным оформлением и лёгкой бархатистой текстурой.",
+    en: "A delicate and airy Christmas Cloud Cake with a rich, delicious filling, festive decoration, and a light velvety texture."
+  },
+  price: 2700,
+  image: "images/amanor-cloud-cake.jpg",
+  badge: {
+    hy: "Ամանորյա հավաքածու",
+    ru: "Новогодняя коллекция",
+    en: "Christmas Collection"
+  }
 }
+
 
 
 ];
