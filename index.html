@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -6,177 +7,409 @@
   <title>MARY-BAKERY — Քաղցրության արվեստը</title>
   <meta name="description" content="MARY-BAKERY — տորթեր, մոչի և դեսերտներ։ Ընտրեք և պատվիրեք Instagram-ով։">
   <meta name="theme-color" content="#F3E8D9">
+
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236B302F'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' fill='%23F3E8D9' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Armenian:wght@400;500;600&family=Noto+Serif+Armenian:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <a class="skip-link" href="#menu" data-i18n="skip">Անցնել մենյուին</a>
 
   <!-- ========== HEADER ========== -->
+
   <header class="header" id="header">
-    <a href="#home" class="logo">MARY-BAKERY</a>
+
+    <a href="#about" class="logo">MARY-BAKERY</a>
 
     <nav class="nav" id="nav" aria-label="Գլխավոր ընտրացանկ" data-i18n-label="navLabel">
-      <a href="#home" data-i18n="navHome">Գլխավոր</a>
+      <a href="#about" data-i18n="navHome">Գլխավոր</a>
       <a href="#menu" data-i18n="navMenu">Մենյու</a>
       <a href="#about" data-i18n="navAbout">Մեր մասին</a>
       <a href="#contact" data-i18n="navContact">Կապ</a>
     </nav>
 
     <div class="header-actions">
+
       <div class="languages" id="languages" role="group" aria-label="Լեզու" data-i18n-label="language">
         <button type="button" data-lang="hy" lang="hy" aria-pressed="true">ՀԱՅ</button>
         <button type="button" data-lang="ru" lang="ru" aria-pressed="false">РУ</button>
         <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
       </div>
+
       <button class="cart-button" id="cartButton" type="button" aria-label="Open cart" aria-controls="cart">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 8h14l-1 12H6L5 8Z"/>
+          <path d="M9 10V7a3 3 0 0 1 6 0v3"/>
+        </svg>
         <span class="cart-count" id="cartCount">0</span>
       </button>
+
       <button class="burger" id="burger" type="button" aria-label="Բացել ընտրացանկը" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span>
+        <span></span>
+        <span></span>
       </button>
+
     </div>
   </header>
 
+
   <main>
-    <!-- ========== HOME / HERO ========== -->
-    <section class="hero" id="home">
-      <!-- Background photo: replace images/hero.jpg. If missing, the dark cherry design stays. -->
-      <img class="hero-image" src="images/hero.jpg" alt="" data-fallback>
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <h1>MARY-BAKERY</h1>
-        <p class="hero-tagline" data-i18n="tagline">Քաղցրության արվեստը</p>
-        <p class="hero-text" data-i18n="heroText">Տորթեր, մոչի և դեսերտներ այն պահերի համար, որոնք արժե վայելել առանց շտապելու։</p>
-        <a href="#menu" class="button button-light" data-i18n="shopNow">Գնել հիմա</a>
-      </div>
-    </section>
-    
-  
 
-    <!-- ========== MENU ========== -->
-    <section class="section menu" id="menu">
-      <div class="section-head reveal">
-        <h2 data-i18n="menuTitle">Մեր մենյուն</h2>
-        <p data-i18n="menuText">Ընտրեք ձեր սիրելի քաղցրավենիքը, ավելացրեք զամբյուղ և ուղարկեք պատվերը մեզ Instagram-ով։</p>
-      </div>
+    <!-- ========== ABOUT — FIRST SECTION ========== -->
 
-      <!-- Filter buttons are created by script.js from the product categories -->
-      <div class="filters" id="filters" role="group" aria-label="Ֆիլտրել ըստ տեսակի" data-i18n-label="filterLabel"></div>
-
-      <!-- Product cards are created by script.js -->
-      <div class="grid" id="productGrid"></div>
-
-      <noscript><p class="noscript" data-i18n="noscript">Մենյուն տեսնելու համար միացրեք JavaScript-ը։</p></noscript>
-    </section>
-
-    <!-- ========== ABOUT ========== -->
     <section class="about" id="about">
-     <figure class="about-figure media reveal">
-  <img
-    src="./images/about.jpg"
-    alt="MARY-BAKERY"
-    loading="eager"
-    style="display:block; width:100%; height:100%; object-fit:cover;"
-  >
-</figure>
+
+      <figure class="about-figure media reveal">
+        <img
+          src="./images/about.jpg"
+          alt="MARY-BAKERY"
+          loading="eager"
+          style="display:block; width:100%; height:100%; object-fit:cover;"
+        >
+      </figure>
 
       <div class="about-text reveal">
+
         <h2 data-i18n="aboutTitle">Քաղցրությունը՝ որպես արվեստ</h2>
-        <p class="lead" data-i18n="aboutLead">MARY-BAKERY-ն սկսվեց մի պարզ համոզմունքից․ դեսերտը պետք է նվերի զգացողություն տա, նույնիսկ երբ այն գնում եք ձեզ համար։</p>
-        <p data-i18n="aboutText1">Մեզ համար կարևոր է ամբողջ պահը՝ առաջին փափուկ պատառը, համերի հավասարակշռությունը և վերևի նուրբ դետալը։ Ոչ մի ավելորդ բան, ոչ մի շտապողականություն։</p>
-        <p data-i18n="aboutText2">Լինի դա տոնական տորթ, թե մոչիի փոքրիկ տուփ սովորական երեքշաբթի օրվա համար, ուզում ենք, որ այն ձեր օրը մի փոքր ավելի առանձնահատուկ դարձնի։</p>
-        <p class="signature" data-i18n="signature">Սիրով՝ Mary-Bakery</p>
+
+        <p class="lead" data-i18n="aboutLead">
+          MARY-BAKERY-ն սկսվեց մի պարզ համոզմունքից․ դեսերտը պետք է նվերի զգացողություն տա, նույնիսկ երբ այն գնում եք ձեզ համար։
+        </p>
+
+        <p data-i18n="aboutText1">
+          Մեզ համար կարևոր է ամբողջ պահը՝ առաջին փափուկ պատառը, համերի հավասարակշռությունը և վերևի նուրբ դետալը։ Ոչ մի ավելորդ բան, ոչ մի շտապողականություն։
+        </p>
+
+        <p data-i18n="aboutText2">
+          Լինի դա տոնական տորթ, թե մոչիի փոքրիկ տուփ սովորական երեքշաբթի օրվա համար, ուզում ենք, որ այն ձեր օրը մի փոքր ավելի առանձնահատուկ դարձնի։
+        </p>
+
+        <p class="signature" data-i18n="signature">
+          Սիրով՝ Mary-Bakery
+        </p>
+
       </div>
     </section>
 
-    <!-- ========== CONTACT ========== -->
-    <section class="section contact" id="contact">
+
+    <!-- ========== HOME / HERO ========== -->
+
+    <section class="hero" id="home">
+
+      <img class="hero-image" src="images/hero.jpg" alt="" data-fallback>
+
+      <div class="hero-shade"></div>
+
+      <div class="hero-content">
+
+        <h1>MARY-BAKERY</h1>
+
+        <p class="hero-tagline" data-i18n="tagline">
+          Քաղցրության արվեստը
+        </p>
+
+        <p class="hero-text" data-i18n="heroText">
+          Տորթեր, մոչի և դեսերտներ այն պահերի համար, որոնք արժե վայելել առանց շտապելու։
+        </p>
+
+        <a href="#menu" class="button button-light" data-i18n="shopNow">
+          Գնել հիմա
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- ========== MENU ========== -->
+
+    <section class="section menu" id="menu">
+
       <div class="section-head reveal">
+
+        <h2 data-i18n="menuTitle">Մեր մենյուն</h2>
+
+        <p data-i18n="menuText">
+          Ընտրեք ձեր սիրելի քաղցրավենիքը, ավելացրեք զամբյուղ և ուղարկեք պատվերը մեզ Instagram-ով։
+        </p>
+
+      </div>
+
+      <div class="filters"
+        id="filters"
+        role="group"
+        aria-label="Ֆիլտրել ըստ տեսակի"
+        data-i18n-label="filterLabel">
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+
+      <noscript>
+        <p class="noscript" data-i18n="noscript">
+          Մենյուն տեսնելու համար միացրեք JavaScript-ը։
+        </p>
+      </noscript>
+
+    </section>
+
+
+    <!-- ========== CONTACT ========== -->
+
+    <section class="section contact" id="contact">
+
+      <div class="section-head reveal">
+
         <h2 data-i18n="contactTitle">Գրեք մեզ</h2>
-        <p data-i18n="contactText">Պատվերների և հարցերի համար գրեք մեզ Instagram Direct։</p>
+
+        <p data-i18n="contactText">
+          Պատվերների և հարցերի համար գրեք մեզ Instagram Direct։
+        </p>
+
       </div>
 
       <div class="contact-list reveal">
+
         <div class="contact-item">
+
           <h3>Instagram</h3>
-          <p><a href="https://www.instagram.com/mary_.bakery_/" class="instagram-link" target="_blank" rel="noopener noreferrer">@mary_.bakery_</a></p>
+
+          <p>
+            <a
+              href="https://www.instagram.com/mary_.bakery_/"
+              class="instagram-link"
+              target="_blank"
+              rel="noopener noreferrer">
+              @mary_.bakery_
+            </a>
+          </p>
+
         </div>
+
         <div class="contact-item">
+
           <h3 data-i18n="howTitle">Ինչպես պատվիրել</h3>
-          <p data-i18n="howText">Լցրեք զամբյուղը, պատճենեք պատվերը և տեղադրեք այն մեր Direct-ում։</p>
+
+          <p data-i18n="howText">
+            Լցրեք զամբյուղը, պատճենեք պատվերը և տեղադրեք այն մեր Direct-ում։
+          </p>
+
         </div>
+
         <div class="contact-item">
+
           <h3 data-i18n="detailsTitle">Մանրամասներ</h3>
-          <p data-i18n="detailsText">Առկայությունը, օրը, ստանալու կամ առաքման եղանակը և վճարումը հաստատում ենք նամակագրությամբ։</p>
+
+          <p data-i18n="detailsText">
+            Առկայությունը, օրը, ստանալու կամ առաքման եղանակը և վճարումը հաստատում ենք նամակագրությամբ։
+          </p>
+
         </div>
+
       </div>
 
       <div class="contact-cta reveal">
-        <a href="https://www.instagram.com/mary_.bakery_/" class="button instagram-link" target="_blank" rel="noopener noreferrer" data-i18n="visit">Այցելել Instagram</a>
+
+        <a
+          href="https://www.instagram.com/mary_.bakery_/"
+          class="button instagram-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="visit">
+          Այցելել Instagram
+        </a>
+
       </div>
+
     </section>
+
   </main>
 
+
+  <!-- ========== FOOTER ========== -->
+
   <footer class="footer">
+
     <p class="logo">MARY-BAKERY</p>
+
     <p data-i18n="tagline">Քաղցրության արվեստը</p>
-    <p class="footer-small">© <span id="year">2026</span> MARY-BAKERY</p>
+
+    <p class="footer-small">
+      © <span id="year">2026</span> MARY-BAKERY
+    </p>
+
   </footer>
 
+
   <!-- ========== CART DRAWER ========== -->
+
   <div class="overlay" id="overlay"></div>
 
-  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" inert>
+  <aside
+    class="cart"
+    id="cart"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartTitle"
+    inert>
+
     <div class="cart-head">
-      <h2 id="cartTitle" data-i18n="cartTitle">Ձեր զամբյուղը</h2>
-      <button type="button" class="close" id="cartClose" aria-label="Փակել զամբյուղը" data-i18n-label="closeCart">×</button>
+
+      <h2 id="cartTitle" data-i18n="cartTitle">
+        Ձեր զամբյուղը
+      </h2>
+
+      <button
+        type="button"
+        class="close"
+        id="cartClose"
+        aria-label="Փակել զամբյուղը"
+        data-i18n-label="closeCart">
+        ×
+      </button>
+
     </div>
 
+
     <div class="cart-empty" id="cartEmpty">
-      <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M20 78h80M28 78V52c0-18 14-30 32-30s32 12 32 30v26"/><circle cx="60" cy="16" r="6"/><path d="M28 56c6 8 12 8 16 0 5 8 11 8 16 0 5 8 11 8 16 0 4 8 10 8 16 0"/></svg>
-      <h3 data-i18n="emptyTitle">Զամբյուղը դատարկ է</h3>
-      <p data-i18n="emptyText">Ավելացրեք որևէ քաղցր բան մեր մենյուից։</p>
-      <button type="button" class="button" id="browseButton" data-i18n="browse">Դիտել մենյուն</button>
+
+      <svg viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M20 78h80M28 78V52c0-18 14-30 32-30s32 12 32 30v26"/>
+        <circle cx="60" cy="16" r="6"/>
+        <path d="M28 56c6 8 12 8 16 0 5 8 11 8 16 0 5 8 11 8 16 0 4 8 10 8 16 0"/>
+      </svg>
+
+      <h3 data-i18n="emptyTitle">
+        Զամբյուղը դատարկ է
+      </h3>
+
+      <p data-i18n="emptyText">
+        Ավելացրեք որևէ քաղցր բան մեր մենյուից։
+      </p>
+
+      <button type="button" class="button" id="browseButton" data-i18n="browse">
+        Դիտել մենյուն
+      </button>
+
     </div>
+
 
     <ul class="cart-items" id="cartItems"></ul>
 
+
     <div class="cart-foot" id="cartFoot">
-      <div class="row"><span data-i18n="subtotal">Ենթագումար</span><span id="subtotal"></span></div>
-      <div class="row row-total"><span data-i18n="total">Ընդամենը</span><span id="total"></span></div>
-      <p class="cart-note" data-i18n="cartNote">Առաքումը, եթե անհրաժեշտ է, պայմանավորվում ենք Direct-ում, և այն ներառված չէ գումարի մեջ։</p>
-      <button type="button" class="button button-full" id="checkoutButton" data-i18n="checkout">Պատվիրել Instagram-ով</button>
+
+      <div class="row">
+        <span data-i18n="subtotal">Ենթագումար</span>
+        <span id="subtotal"></span>
+      </div>
+
+      <div class="row row-total">
+        <span data-i18n="total">Ընդամենը</span>
+        <span id="total"></span>
+      </div>
+
+      <p class="cart-note" data-i18n="cartNote">
+        Առաքումը, եթե անհրաժեշտ է, պայմանավորվում ենք Direct-ում, և այն ներառված չէ գումարի մեջ։
+      </p>
+
+      <button
+        type="button"
+        class="button button-full"
+        id="checkoutButton"
+        data-i18n="checkout">
+        Պատվիրել Instagram-ով
+      </button>
+
     </div>
+
   </aside>
 
+
   <!-- ========== ORDER WINDOW ========== -->
-  <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+
+  <div
+    class="modal"
+    id="orderModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden>
+
     <div class="modal-box">
-      <button type="button" class="close modal-close" id="modalClose" aria-label="Փակել" data-i18n-label="close">×</button>
-      <h2 id="modalTitle" data-i18n="modalTitle">Մնաց վերջին քայլը</h2>
+
+      <button
+        type="button"
+        class="close modal-close"
+        id="modalClose"
+        aria-label="Փակել"
+        data-i18n-label="close">
+        ×
+      </button>
+
+      <h2 id="modalTitle" data-i18n="modalTitle">
+        Մնաց վերջին քայլը
+      </h2>
+
       <p class="modal-status" id="modalStatus" role="status"></p>
+
       <ol>
-        <li data-i18n-html="step1">Բացեք մեր Instagram-ի էջը և սեղմեք <strong>Message</strong>։</li>
-        <li data-i18n-html="step2"><strong>Տեղադրեք</strong> (Paste) պատվերը նամակի դաշտում։</li>
-        <li data-i18n-html="step3">Սեղմեք <strong>Send</strong>։ Մինչ այդ պատվերն ուղարկված չէ։</li>
+
+        <li data-i18n-html="step1">
+          Բացեք մեր Instagram-ի էջը և սեղմեք <strong>Message</strong>։
+        </li>
+
+        <li data-i18n-html="step2">
+          <strong>Տեղադրեք</strong> (Paste) պատվերը նամակի դաշտում։
+        </li>
+
+        <li data-i18n-html="step3">
+          Սեղմեք <strong>Send</strong>։ Մինչ այդ պատվերն ուղարկված չէ։
+        </li>
+
       </ol>
-      <label for="orderText" data-i18n="yourOrder">Ձեր պատվերը</label>
+
+      <label for="orderText" data-i18n="yourOrder">
+        Ձեր պատվերը
+      </label>
+
       <textarea id="orderText" rows="8" readonly></textarea>
+
       <div class="modal-actions">
-        <button type="button" class="button button-outline" id="copyAgain" data-i18n="copyOrder">Պատճենել պատվերը</button>
-        <a class="button instagram-link" id="openInstagram" href="https://www.instagram.com/mary_.bakery_/" target="_blank" rel="noopener noreferrer" data-i18n="openInstagram">Բացել Instagram-ը</a>
+
+        <button
+          type="button"
+          class="button button-outline"
+          id="copyAgain"
+          data-i18n="copyOrder">
+          Պատճենել պատվերը
+        </button>
+
+        <a
+          class="button instagram-link"
+          id="openInstagram"
+          href="https://www.instagram.com/mary_.bakery_/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="openInstagram">
+          Բացել Instagram-ը
+        </a>
+
       </div>
+
     </div>
+
   </div>
+
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/script.js"></script>
+
 </body>
 </html>
