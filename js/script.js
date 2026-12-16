@@ -499,7 +499,7 @@ const desserts = [
     },
     category: "Desserts",
     description: {
-      hy: "Նուրբ, թեթև և օդային շոկոլադե քլաուդ քեյք՝ հարուստ շոկոլադային համով և թավշյա կառուցվածքով։",
+      hy: "Նուրբ, թեթև և շոկոլադե քլաուդ քեյք՝ հարուստ շոկոլադային համով և թավշյա կառուցվածքով։",
       ru: "Нежный, лёгкий и воздушный шоколадный клауд кейк с насыщенным шоколадным вкусом и бархатистой текстурой.",
       en: "A delicate, light and airy chocolate cloud cake with a rich chocolate flavor and velvety texture."
     },
