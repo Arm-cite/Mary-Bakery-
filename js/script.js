@@ -98,7 +98,7 @@ const cakes = [
       ru: "Нежный и необычный Mochi Cake из 8 кусочков.",
       en: "A delicate and unique Mochi Cake with 8 pieces."
     },
-    price: 15000,
+    price: 12000+3000,
     image: "images/mochi-cake.jpg",
     badge: { hy: "Հատուկ առաջարկ", ru: "Особое предложение", en: "Special" }
   },
