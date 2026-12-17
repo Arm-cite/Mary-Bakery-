@@ -476,7 +476,7 @@ const desserts = [
   {
     id: "cloud-cake",
     name: {
-      hy: "Քլաուդ Քեյք",
+      hy: "Քլաուդ Քեյք Ելակ",
       ru: "Клауд Кейк",
       en: "Cloud Cake"
     },
@@ -510,7 +510,7 @@ const desserts = [
   {
     id: "mango-maracuya",
     name: {
-      hy: "Մանգո Մարակույա",
+      hy: "Մանգո Մարակույա Քլաուդ Քեյք",
       ru: "Манго Маракуйя",
       en: "Mango Maracuya"
     },
