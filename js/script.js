@@ -26,7 +26,7 @@ const cakes = [
     ru: "Праздничный торт-ассорти из нежных порционных кусочков моти в новогоднем стиле: с ёлочками, снежинками и ягодами. Рассчитан на 8–10 человек.",
     en: "A festive assorti cake made of soft and chewy Christmas-themed mochi slices decorated with mini trees, snowflakes, and holiday toppings. Serves 8–10 people."
   },
-  price: 12000,
+  price: 15000,
   image: "images/mochi-christmas.jpg",
   badge: {
     hy: "Ամանորյա հավաքածու",
